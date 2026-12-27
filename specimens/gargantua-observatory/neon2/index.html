@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GARGANTUA × COOPER STATION // 星际穿越 · 卡冈图雅黑洞引力透镜 × 库珀旋转圆柱生态站</title>
+    <style>
+      :root {
+        --bg-obsidian: #06080d;
+        --glass-bg: rgba(9, 12, 19, 0.72);
+        --glass-bg-strong: rgba(11, 15, 24, 0.86);
+        --border-subtle: rgba(244, 238, 226, 0.14);
+        --border-gold: rgba(242, 168, 59, 0.42);
+        --ivory: #f4eee2;
+        --ivory-dim: rgba(244, 238, 226, 0.66);
+        --ivory-faint: rgba(244, 238, 226, 0.42);
+        --gold: #f2a83b;
+        --gold-bright: #ffd48a;
+        --ice: #6bc6ff;
+        --coral: #e0622d;
+        --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+        --font-serif: "Songti SC", "STSong", "Georgia", "Times New Roman", serif;
+        --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg-obsidian);
+        color: var(--ivory);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        user-select: none;
+      }
+
+      #app {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      canvas.webgl-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* HUD Overlay Root */
+      #hud-root {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 20;
+        transition: opacity 0.35s ease;
+      }
+
+      #hud-root.hud-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      #hud-root.hud-hidden * {
+        pointer-events: none !important;
+      }
+
+      /* Top-Left Museum Title Plaque */
+      .plaque-top-left {
+        position: absolute;
+        top: 18px;
+        left: 20px;
+        max-width: 392px;
+        padding: 10px 14px 9px;
+        background: var(--glass-bg);
+        border: 1px solid var(--border-subtle);
+        border-left: 2px solid var(--gold);
+        border-radius: 6px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+      }
+
+      .plaque-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 4px;
+      }
+
+      .plaque-dot {
+        width: 5.5px;
+        height: 5.5px;
+        border-radius: 50%;
+        background: var(--gold);
+        box-shadow: 0 0 8px var(--gold);
+        flex-shrink: 0;
+      }
+
+      .plaque-title-en {
+        font-family: var(--font-serif);
+        font-size: 15.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--ivory);
+        line-height: 1.18;
+      }
+
+      .plaque-title-zh {
+        font-size: 11.5px;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        color: var(--ivory-dim);
+        margin-top: 2px;
+      }
+
+      .plaque-telemetry {
+        margin-top: 7px;
+        padding-top: 6px;
+        border-top: 1px solid rgba(244, 238, 226, 0.1);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px 12px;
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        color: var(--ivory-dim);
+        letter-spacing: 0.03em;
+      }
+
+      .plaque-telemetry span b {
+        color: var(--ivory);
+        font-weight: 600;
+      }
+
+      .plaque-telemetry .accent-ice b {
+        color: var(--ice);
+      }
+
+      .plaque-telemetry .accent-gold b {
+        color: var(--gold-bright);
+      }
+
+      /* Top-Right Utility Controls */
+      .util-top-right {
+        position: absolute;
+        top: 20px;
+        right: 22px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        pointer-events: auto;
+      }
+
+      .mood-pill-indicator {
+        padding: 7px 12px;
+        background: var(--glass-bg);
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        font-size: 11px;
+        color: var(--ivory-dim);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .mood-pill-indicator strong {
+        color: var(--gold-bright);
+        font-weight: 600;
+      }
+
+      .mood-pill-indicator.mode-blueshift strong {
+        color: var(--ice);
+      }
+
+      .mood-pill-indicator.mode-night strong {
+        color: var(--gold);
+      }
+
+      .util-btn {
+        appearance: none;
+        cursor: pointer;
+        padding: 7px 11px;
+        background: var(--glass-bg);
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: var(--ivory-dim);
+        font-family: var(--font-sans);
+        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+      }
+
+      .util-btn:hover {
+        border-color: var(--border-gold);
+        color: var(--ivory);
+      }
+
+      .util-btn.active {
+        border-color: var(--gold);
+        color: var(--gold-bright);
+        background: rgba(242, 168, 59, 0.14);
+      }
+
+      .keycap {
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        padding: 1px 5px;
+        border-radius: 3px;
+        border: 1px solid rgba(244, 238, 226, 0.22);
+        background: rgba(244, 238, 226, 0.06);
+        color: var(--ivory);
+        line-height: 1.35;
+      }
+
+      /* Bottom-Center Control Dock */
+      .dock-bottom {
+        position: absolute;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 9px;
+        background: var(--glass-bg);
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.52);
+        pointer-events: auto;
+        white-space: nowrap;
+      }
+
+      .dock-group {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .dock-divider {
+        width: 1px;
+        height: 22px;
+        background: rgba(244, 238, 226, 0.14);
+        margin: 0 3px;
+      }
+
+      .dock-btn {
+        appearance: none;
+        cursor: pointer;
+        padding: 7px 11px;
+        border-radius: 6px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--ivory-dim);
+        font-family: var(--font-sans);
+        font-size: 11.5px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s ease;
+      }
+
+      .dock-btn:hover {
+        color: var(--ivory);
+        background: rgba(244, 238, 226, 0.06);
+        border-color: rgba(244, 238, 226, 0.12);
+      }
+
+      .dock-btn.active {
+        color: var(--ivory);
+        background: rgba(242, 168, 59, 0.16);
+        border-color: var(--gold);
+        box-shadow: 0 0 14px rgba(242, 168, 59, 0.16);
+      }
+
+      .dock-btn.active .keycap {
+        border-color: var(--gold);
+        color: var(--gold-bright);
+        background: rgba(242, 168, 59, 0.18);
+      }
+
+      .dock-btn.btn-mood {
+        border-color: rgba(107, 198, 255, 0.26);
+        color: var(--ivory);
+        background: rgba(107, 198, 255, 0.08);
+      }
+
+      .dock-btn.btn-mood:hover {
+        border-color: var(--ice);
+        background: rgba(107, 198, 255, 0.16);
+      }
+
+      .dock-btn.btn-slingshot {
+        border-color: rgba(224, 98, 45, 0.45);
+        background: linear-gradient(135deg, rgba(242, 168, 59, 0.18), rgba(224, 98, 45, 0.22));
+        color: var(--gold-bright);
+      }
+
+      .dock-btn.btn-slingshot:hover {
+        border-color: var(--gold);
+        background: linear-gradient(135deg, rgba(242, 168, 59, 0.28), rgba(224, 98, 45, 0.32));
+        color: #fff6e4;
+      }
+
+      .dock-btn.btn-slingshot.firing {
+        border-color: #ffd48a;
+        background: linear-gradient(135deg, rgba(242, 168, 59, 0.42), rgba(224, 98, 45, 0.44));
+        box-shadow: 0 0 22px rgba(242, 168, 59, 0.42);
+        color: #ffffff;
+      }
+
+      /* Slingshot Banner Toast */
+      .slingshot-banner {
+        position: absolute;
+        top: 22px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-10px);
+        padding: 7px 16px;
+        background: rgba(16, 11, 8, 0.82);
+        border: 1px solid rgba(242, 168, 59, 0.55);
+        border-radius: 999px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        color: var(--gold-bright);
+        opacity: 0;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .slingshot-banner.visible {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .slingshot-pulse {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--coral);
+        box-shadow: 0 0 10px var(--gold);
+      }
+
+      /* Explode CAD Callouts Layer */
+      #cad-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 15;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      #cad-layer.visible {
+        opacity: 1;
+      }
+
+      #cad-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .cad-card {
+        position: absolute;
+        width: 244px;
+        padding: 8px 11px 8px 10px;
+        background: var(--glass-bg-strong);
+        border: 1px solid rgba(244, 238, 226, 0.18);
+        border-left: 2px solid var(--gold);
+        border-radius: 5px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+        transform: translate3d(0, 0, 0);
+        will-change: transform;
+      }
+
+      .cad-card.accent-ice {
+        border-left-color: var(--ice);
+      }
+
+      .cad-card.accent-coral {
+        border-left-color: var(--coral);
+      }
+
+      .cad-card-head {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+      }
+
+      .cad-idx {
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        font-weight: 700;
+        color: var(--gold);
+        letter-spacing: 0.08em;
+      }
+
+      .cad-card.accent-ice .cad-idx {
+        color: var(--ice);
+      }
+
+      .cad-card.accent-coral .cad-idx {
+        color: var(--coral);
+      }
+
+      .cad-zh {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--ivory);
+        letter-spacing: 0.03em;
+      }
+
+      .cad-en {
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        color: var(--ivory-dim);
+        margin-top: 2px;
+        letter-spacing: 0.03em;
+      }
+
+      .cad-spec {
+        font-family: var(--font-mono);
+        font-size: 9px;
+        color: var(--ivory-faint);
+        margin-top: 3px;
+        padding-top: 3px;
+        border-top: 1px solid rgba(244, 238, 226, 0.09);
+      }
+
+      .hint-subtle {
+        position: absolute;
+        bottom: 22px;
+        right: 22px;
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        color: var(--ivory-faint);
+        letter-spacing: 0.05em;
+      }
+
+      @media (max-width: 1120px) {
+        .hint-subtle {
+          display: none;
+        }
+        .dock-bottom {
+          flex-wrap: wrap;
+          max-width: 96vw;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="hud-root">
+      <div class="plaque-top-left">
+        <div class="plaque-eyebrow">
+          <span class="plaque-dot"></span>
+          <span>INTERSTELLAR MEGASCALE DIORAMA · 1.0G CENTRIFUGAL</span>
+        </div>
+        <div class="plaque-title-en">GARGANTUA × COOPER STATION</div>
+        <div class="plaque-title-zh">卡冈图雅黑洞引力透镜 · 库珀旋转圆柱生态站</div>
+        <div class="plaque-telemetry">
+          <span class="accent-gold">SHADOW <b>2.598 Rₛ</b></span>
+          <span class="accent-ice">CYLINDER <b>26 × 13.6 km</b></span>
+          <span>SPIN <b id="hud-spin-rate">0.14 rad/s</b></span>
+          <span>T-DILATION <b id="hud-dilation">1h = 7.0y</b></span>
+        </div>
+      </div>
+
+      <div class="slingshot-banner" id="slingshot-banner">
+        <span class="slingshot-pulse"></span>
+        <span>SLINGSHOT MANEUVER ENGAGED // 引力弹弓相对论跃迁</span>
+      </div>
+
+      <div class="util-top-right">
+        <div class="mood-pill-indicator" id="mood-indicator">
+          <span>光学态</span>
+          <strong id="mood-indicator-name">卡冈图雅金环</strong>
+        </div>
+        <button class="util-btn" id="btn-audio" type="button" title="切换管风琴音景 (M)">
+          <span id="audio-label">管风琴声景 OFF</span>
+          <span class="keycap">M</span>
+        </button>
+        <button class="util-btn" id="btn-orbit" type="button" title="切换缓慢环绕 (O)">
+          <span id="orbit-label">自动环绕</span>
+          <span class="keycap">O</span>
+        </button>
+        <button class="util-btn" id="btn-hud" type="button" title="隐藏界面 (H)">
+          <span>净屏</span>
+          <span class="keycap">H</span>
+        </button>
+      </div>
+
+      <div id="cad-layer">
+        <svg id="cad-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="dock-bottom">
+        <div class="dock-group">
+          <button class="dock-btn active" data-view="hero" type="button">
+            <span class="keycap">1</span>
+            <span>黑洞与圆柱全景</span>
+          </button>
+          <button class="dock-btn" data-view="detail" type="button">
+            <span class="keycap">2</span>
+            <span>翻转大地内壁特写</span>
+          </button>
+          <button class="dock-btn" data-view="explode" type="button">
+            <span class="keycap">4</span>
+            <span>空间站轴向拆解</span>
+          </button>
+        </div>
+        <div class="dock-divider"></div>
+        <div class="dock-group">
+          <button class="dock-btn btn-mood" id="btn-mood" type="button">
+            <span class="keycap">3</span>
+            <span id="btn-mood-text">氛围 · 卡冈图雅金环</span>
+          </button>
+          <button class="dock-btn btn-slingshot" id="btn-slingshot" type="button">
+            <span class="keycap">Space</span>
+            <span>引力弹弓跃迁</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hint-subtle">DRAG ORBIT · SCROLL ZOOM · R RESET</div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -9,14 +9,15 @@
 
 ## Overview
 
-- **EN**: A warm-cream studio soft-body material study built in one pass by both GPT-6.3 Astra (max) and Gemini 4 Neon (XHigh) from the exact same zero-asset brief. Poke the calm chubby dwarf puffer to inflate it into a 2.5x luminous crystal spike balloon, toss it to bounce and squash across the tabletop, fizz out a stream of soap bubbles to deflate, or drop a pastel clam to watch it crunch happily. Astra (44m 10s, 594 KB) nails liquid-glass gold-rimmed eyes, 191 translucent dermal spines and rosy ^ ^ happy squints; Neon (24m 15s, 594 KB) delivers a snappy 134-spine balloon with dramatic 38% impact squash.
-- **ZH**: 暖奶白影棚风格「MATERIAL STUDIES」原创萌物实测：同一份《果冻小河豚气球》单轮规格书同台实测 GPT-6.3 Astra (max) 与 Gemini 4 Neon (XHigh)。平时是一条圆嘟嘟、眨着超大水润眼珠的迷你果冻小河豚，戳一下瞬间充气膨成 2.5 倍大的圆滚滚水晶刺球，拎起来摔在桌上 Q 弹蹦跳，点泄气还会“噗——”地吐出一串彩虹泡泡。Astra 6.3 的金边水润大眼、191 根半透明水晶软刺与吃贝壳后的 ^ ^ 脸红笑眼质感直逼日系高端扭蛋实拍；Neon 用 24m 15s 交出同样可爱顺滑的 134 根刺球与 38% 落地压扁弹跳。
+- **EN**: A warm-cream studio soft-body material study built in one pass across GPT-6.3 Astra (max), preview Gemini 4 Neon 2 (XHigh) and prior Gemini 4 Neon (XHigh) from the exact same zero-asset brief. Astra (44m 10s, 594 KB) nails liquid-glass eyes and 191 translucent spines; preview Neon 2 finishes in just 16m 17s (622 KB, 110k tris, 144 spines) with a huge optical leap over prior Neon—luminous caramel-amber jelly translucency, softbox speculars, tabletop caustic glow and ^ ^ clam-crunch expressions; prior Neon (24m 15s, 594 KB, 134 spines) stays alongside for comparison.
+- **ZH**: 暖奶白影棚风格「MATERIAL STUDIES」原创萌物实测：同一份《果冻小河豚气球》单轮规格书同台实测 GPT-6.3 Astra (max)、灰测 Gemini 4 Neon 2 (XHigh) 与旧版 Gemini 4 Neon (XHigh)。Astra (44m 10s · 594 KB) 的金边水润大眼、191 根水晶软刺与杂志排版直逼日系扭蛋实拍；2026-12-27 灰测 Neon 2 仅用 16m 17s（622 KB · 109.6K 面 · 144 根软刺）实现质变跃升，焦糖琥珀/樱花/冰蓝果冻通透感、柔光箱高光、桌面焦散光斑与吃贝壳 ^ ^ 开心眼全面拉满；旧版 Neon (24m 15s · 594 KB · 134 根刺) 保留作同门对比。
 
 ## Model Builds
 
 | Model | Mode / Timing | Bundle | Source | Live |
 | :--- | :--- | :--- | :--- | :--- |
 | **GPT-6.3 Astra** | max · 1-Pass · 44m 10s | 594 KB | [`astra/`](./astra/) (12 files) | [Play EN](https://lab.finiyang.com/en/#puffer-jelly) · [中文](https://lab.finiyang.com/#puffer-jelly) |
+| **Gemini 4 Neon 2** | XHigh preview · 1-Pass · 144 Spines | 622 KB | [`neon2/`](./neon2/) (16 files) | [Play EN](https://lab.finiyang.com/en/#puffer-jelly:neon2) · [中文](https://lab.finiyang.com/#puffer-jelly:neon2) |
 | **Gemini 4 Neon** | XHigh · 1-Pass · 24m 15s | 594 KB | [`neon/`](./neon/) (14 files) | [Play EN](https://lab.finiyang.com/en/#puffer-jelly:neon) · [中文](https://lab.finiyang.com/#puffer-jelly:neon) |
 
 ## Original Prompt

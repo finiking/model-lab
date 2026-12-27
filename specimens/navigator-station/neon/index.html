@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>流浪地球 · 领航员号国际空间站 | UEGC-ISS Navigator Megastructure</title>
+  </head>
+  <body>
+    <div id="canvas-wrap"></div>
+
+    <!-- SVG CAD Leader Lines for 8 Explode Callouts -->
+    <svg id="cad-leaders" aria-hidden="true"></svg>
+
+    <!-- 8 Explode CAD Callout Cards Container -->
+    <div id="cad-callouts" aria-hidden="true"></div>
+
+    <!-- Aerospace Obsidian Editorial HUD -->
+    <div id="hud-root">
+      <!-- Top-Left Aerospace Plaque -->
+      <header id="plaque" class="hud-panel">
+        <div class="plaque-eyebrow">
+          <span class="plaque-dot"></span>
+          <span>UEGC · NAVIGATOR INTERNATIONAL SPACE STATION</span>
+        </div>
+        <h1 class="plaque-title">流浪地球 · 领航员号国际空间站</h1>
+        <div class="plaque-telemetry">
+          <span>全长 2.5km</span>
+          <span class="sep">·</span>
+          <span>双对转离心重力环</span>
+          <span class="sep">·</span>
+          <span>550W 领航核心</span>
+          <span class="sep">·</span>
+          <span id="telemetry-orbit">木星洛希极限 70,000km</span>
+        </div>
+        <div class="plaque-status-row">
+          <span id="atmosphere-badge" class="status-badge badge-jupiter">木星洛希极限</span>
+          <span id="ignition-badge" class="status-badge badge-ignition hidden">领航员过载 · 点燃木星序列</span>
+        </div>
+      </header>
+
+      <!-- Top-Right Atmosphere & Utility Pills -->
+      <nav id="top-controls" aria-label="Orbital Atmosphere and Utilities">
+        <div class="pill-group" role="group" aria-label="轨道天象切换">
+          <button class="pill-btn active" data-weather="jupiter" title="快捷键 3 循环切换">
+            <span class="pill-dot dot-jupiter"></span>木星洛希极限
+          </button>
+          <button class="pill-btn" data-weather="earth" title="快捷键 3 循环切换">
+            <span class="pill-dot dot-earth"></span>领航低轨极光
+          </button>
+          <button class="pill-btn" data-weather="flare" title="快捷键 3 循环切换">
+            <span class="pill-dot dot-flare"></span>太阳氦闪警报
+          </button>
+        </div>
+        <div class="pill-group util-group">
+          <button id="btn-audio" class="pill-btn util-btn" title="切换深空环境原声 [M]">
+            <span class="kbd">M</span><span id="audio-label">深空原声</span>
+          </button>
+          <button id="btn-hud" class="pill-btn util-btn" title="隐藏/显示界面 [H]">
+            <span class="kbd">H</span>隐界
+          </button>
+        </div>
+      </nav>
+
+      <!-- Bottom Control Dock -->
+      <footer id="bottom-dock" class="hud-panel" role="toolbar" aria-label="视角与指令控制">
+        <button class="dock-btn active" data-view="hero">
+          <span class="kbd">1</span>巨构全景
+        </button>
+        <button class="dock-btn" data-view="detail">
+          <span class="kbd">2</span>离心环与 MOSS 特写
+        </button>
+        <button class="dock-btn" data-view="explode">
+          <span class="kbd">4</span>空间站轴向拆解
+        </button>
+        <div class="dock-divider"></div>
+        <button id="btn-ignite" class="dock-btn dock-ignite">
+          <span class="kbd kbd-ignite">Space</span>点燃木星
+        </button>
+      </footer>
+    </div>
+
+    <!-- Floating Restore HUD Hint when HUD hidden -->
+    <button id="btn-hud-restore" class="hud-restore hidden" title="恢复界面 [H]">
+      <span class="kbd">H</span> 显界
+    </button>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

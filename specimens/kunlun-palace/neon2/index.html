@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>昆仑悬空天宫 · Celestial Kunlun Palace</title>
+    <style>
+      :root {
+        --ink: #09090e;
+        --ink-panel: rgba(9, 9, 14, 0.72);
+        --ink-hover: rgba(24, 21, 30, 0.88);
+        --ivory: #f5efe2;
+        --ivory-muted: rgba(245, 239, 226, 0.68);
+        --gold: #e8b64a;
+        --gold-soft: rgba(232, 182, 74, 0.32);
+        --vermilion: #d9452e;
+        --azure: #6bb8ff;
+        --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "Georgia", serif;
+        --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--ink);
+        color: var(--ivory);
+        font-family: var(--font-sans);
+      }
+
+      #canvas-wrap {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      #canvas-wrap canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      #hud-root {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 10;
+        transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      #hud-root.hud-hidden {
+        opacity: 0;
+      }
+
+      #hud-root.hud-hidden * {
+        pointer-events: none !important;
+      }
+
+      /* Top-left Imperial Title Plaque */
+      .title-seal {
+        position: absolute;
+        top: 22px;
+        left: 26px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 18px 12px 14px;
+        background: linear-gradient(135deg, rgba(9, 9, 14, 0.74), rgba(16, 14, 22, 0.56));
+        border: 1px solid var(--gold-soft);
+        border-radius: 6px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 10px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(245, 239, 226, 0.08);
+      }
+
+      .seal-stamp {
+        width: 34px;
+        height: 34px;
+        border: 1.5px solid var(--vermilion);
+        background: linear-gradient(160deg, rgba(217, 69, 46, 0.92), rgba(164, 38, 22, 0.92));
+        border-radius: 3px;
+        display: grid;
+        place-items: center;
+        font-family: var(--font-serif);
+        font-size: 13px;
+        line-height: 1.08;
+        font-weight: 700;
+        color: var(--ivory);
+        letter-spacing: 0.04em;
+        box-shadow: 0 2px 10px rgba(217, 69, 46, 0.35);
+        flex-shrink: 0;
+      }
+
+      .title-text h1 {
+        font-family: var(--font-serif);
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        color: var(--ivory);
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+        line-height: 1.2;
+      }
+
+      .title-text .subtitle {
+        margin-top: 3px;
+        font-size: 10.5px;
+        letter-spacing: 0.14em;
+        color: var(--gold);
+        text-transform: uppercase;
+        opacity: 0.9;
+      }
+
+      /* Top-right Minimal Utility Strip */
+      .utility-bar {
+        position: absolute;
+        top: 22px;
+        right: 26px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        pointer-events: auto;
+      }
+
+      .util-btn {
+        appearance: none;
+        border: 1px solid rgba(232, 182, 74, 0.28);
+        background: var(--ink-panel);
+        color: var(--ivory);
+        font-family: var(--font-sans);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        padding: 7px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .util-btn:hover {
+        border-color: var(--gold);
+        background: var(--ink-hover);
+        color: #fffaf0;
+      }
+
+      .util-btn.active {
+        border-color: var(--gold);
+        background: rgba(232, 182, 74, 0.18);
+        color: var(--gold);
+      }
+
+      .util-btn .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(245, 239, 226, 0.35);
+        transition: background 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .util-btn.active .dot {
+        background: var(--gold);
+        box-shadow: 0 0 8px var(--gold);
+      }
+
+      /* Bottom Floating Imperial Control Dock */
+      .bottom-dock {
+        position: absolute;
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        background: linear-gradient(180deg, rgba(12, 12, 18, 0.78), rgba(9, 9, 14, 0.88));
+        border: 1px solid var(--gold-soft);
+        border-radius: 8px;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(232, 182, 74, 0.14);
+        pointer-events: auto;
+        max-width: calc(100vw - 36px);
+        flex-wrap: nowrap;
+      }
+
+      .dock-group {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .dock-divider {
+        width: 1px;
+        height: 22px;
+        background: linear-gradient(180deg, transparent, rgba(232, 182, 74, 0.35), transparent);
+        flex-shrink: 0;
+      }
+
+      .dock-btn {
+        appearance: none;
+        border: 1px solid transparent;
+        background: rgba(245, 239, 226, 0.04);
+        color: var(--ivory-muted);
+        font-family: var(--font-sans);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        padding: 6px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.22s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .dock-btn:hover {
+        background: rgba(232, 182, 74, 0.12);
+        border-color: rgba(232, 182, 74, 0.32);
+        color: var(--ivory);
+      }
+
+      .dock-btn.active {
+        background: linear-gradient(180deg, rgba(232, 182, 74, 0.22), rgba(232, 182, 74, 0.1));
+        border-color: var(--gold);
+        color: var(--ivory);
+        box-shadow: 0 0 12px rgba(232, 182, 74, 0.18);
+      }
+
+      .dock-btn .kbd {
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--gold);
+        border: 1px solid rgba(232, 182, 74, 0.42);
+        border-radius: 3px;
+        padding: 1px 4px;
+        line-height: 1.25;
+        background: rgba(9, 9, 14, 0.55);
+      }
+
+      .dock-btn.mood-btn.active[data-mood="night"] {
+        border-color: var(--azure);
+        background: linear-gradient(180deg, rgba(107, 184, 255, 0.22), rgba(107, 184, 255, 0.08));
+        box-shadow: 0 0 12px rgba(107, 184, 255, 0.22);
+      }
+
+      .dock-btn.mood-btn.active[data-mood="ink"] {
+        border-color: var(--ivory);
+        background: linear-gradient(180deg, rgba(245, 239, 226, 0.2), rgba(107, 184, 255, 0.1));
+      }
+
+      .dock-btn.resonance-btn {
+        border-color: rgba(217, 69, 46, 0.55);
+        background: linear-gradient(180deg, rgba(217, 69, 46, 0.22), rgba(140, 34, 22, 0.18));
+        color: var(--ivory);
+        font-weight: 500;
+      }
+
+      .dock-btn.resonance-btn:hover {
+        border-color: var(--gold);
+        background: linear-gradient(180deg, rgba(232, 182, 74, 0.28), rgba(217, 69, 46, 0.26));
+      }
+
+      .dock-btn.resonance-btn.active {
+        border-color: var(--gold);
+        background: linear-gradient(135deg, rgba(232, 182, 74, 0.36), rgba(217, 69, 46, 0.42));
+        color: #fffdf6;
+        box-shadow: 0 0 18px rgba(232, 182, 74, 0.45), inset 0 0 8px rgba(232, 182, 74, 0.28);
+      }
+
+      .dock-btn.resonance-btn .kbd {
+        border-color: rgba(245, 239, 226, 0.45);
+        color: var(--ivory);
+      }
+
+      /* Subtle corner hint when HUD hidden */
+      #hud-restore-hint {
+        position: fixed;
+        bottom: 14px;
+        right: 18px;
+        z-index: 12;
+        font-size: 11px;
+        color: rgba(245, 239, 226, 0.55);
+        background: rgba(9, 9, 14, 0.55);
+        border: 1px solid rgba(232, 182, 74, 0.22);
+        padding: 4px 9px;
+        border-radius: 4px;
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+
+      #hud-restore-hint.visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      @media (max-width: 1180px) {
+        .bottom-dock {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 6px;
+        }
+        .dock-divider {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas-wrap"></div>
+    <div id="hud-root">
+      <div class="title-seal">
+        <div class="seal-stamp">昆<br />仑</div>
+        <div class="title-text">
+          <h1>昆仑悬空天宫</h1>
+          <div class="subtitle">CELESTIAL KUNLUN PALACE · 九霄浑天星阵</div>
+        </div>
+      </div>
+
+      <div class="utility-bar">
+        <button class="util-btn" id="btn-audio" title="切换雅乐音效 (S)">
+          <span class="dot"></span>
+          <span>雅乐</span>
+        </button>
+        <button class="util-btn active" id="btn-orbit" title="切换缓行环绕 (O)">
+          <span class="dot"></span>
+          <span>环绕</span>
+        </button>
+        <button class="util-btn" id="btn-hud" title="隐藏界面 (H)">
+          <span>隐藏 H</span>
+        </button>
+      </div>
+
+      <div class="bottom-dock">
+        <div class="dock-group" id="view-group">
+          <button class="dock-btn active" data-view="hero"><span class="kbd">1</span>九霄天宫全景</button>
+          <button class="dock-btn" data-view="gate"><span class="kbd">2</span>南天玉桥仰望</button>
+          <button class="dock-btn" data-view="eaves"><span class="kbd">3</span>飞檐星环近景</button>
+          <button class="dock-btn" data-view="zenith"><span class="kbd">4</span>云巅星阵俯瞰</button>
+        </div>
+
+        <div class="dock-divider"></div>
+
+        <div class="dock-group" id="mood-group">
+          <button class="dock-btn mood-btn active" data-mood="dawn">朝霞金海天宫</button>
+          <button class="dock-btn mood-btn" data-mood="night">星汉玉宇灯夜</button>
+          <button class="dock-btn mood-btn" data-mood="ink">青墨仙雾水墨</button>
+        </div>
+
+        <div class="dock-divider"></div>
+
+        <div class="dock-group">
+          <button class="dock-btn resonance-btn" id="btn-resonance">
+            <span class="kbd">Space</span>浑天星阵共鸣
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="hud-restore-hint">按 H 恢复界面</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -3,8 +3,8 @@
   "liveZh": "https://lab.finiyang.com/",
   "liveEn": "https://lab.finiyang.com/en/",
   "updatedAt": "2026-12-27",
-  "topicCount": 45,
-  "buildCount": 79,
+  "topicCount": 46,
+  "buildCount": 86,
   "demos": [
     {
       "id": "penglai-immortal-isles",
@@ -47,6 +47,63 @@
           "fileCount": 15,
           "liveUrlZh": "https://lab.finiyang.com/#penglai-immortal-isles:neon",
           "liveUrlEn": "https://lab.finiyang.com/en/#penglai-immortal-isles:neon"
+        }
+      ]
+    },
+    {
+      "id": "gargantua-observatory",
+      "date": "2026-12-27",
+      "title_zh": "星际穿越 · 卡冈图雅黑洞与库珀空间站",
+      "title_en": "Gargantua Black Hole & Cooper Station",
+      "category_zh": "同题横评",
+      "category_en": "Same-prompt comparison",
+      "summary_zh": "同一份《星际穿越 · 卡冈图雅黑洞引力透镜 × 库珀旋转圆柱生态站》单轮规格书，三模型零外部资产同台直出：GPT-6.3 Astra (ultra · 19m 47s · 591 KB · 96 万面) 雕出高密度田园水岸树林与电影感管风琴星际氛围；灰测 Gemini 4 Neon 2 (XHigh · 21m 14s · 629 KB · 113K 面 · 1,968 内壁实例) 相比旧版 Neon (25m 29s · 656 KB) 彻底去掉特写黄雾遮罩，内壁翻转农庄、天空河、游骑兵穿梭机与星夜灯火清澈锐利，三版均支持卡冈图雅金环/蓝移/内壁星夜切换、轴向拆解与空格「引力弹弓跃迁」。",
+      "summary_en": "Same-prompt 3-model pure-code Interstellar benchmark uniting a real-time GLSL gravitational-lensing black hole with a cutaway rotating O'Neill cylinder habitat. GPT-6.3 Astra (ultra, 19m 47s, 591 KB, 960k tris) delivers dense pastoral riverbanks and cathedral-organ atmosphere; preview Gemini 4 Neon 2 (XHigh, 21m 14s, 629 KB, 113k tris, 1,968 inward-oriented interior instances) eliminates the old Neon's hazy yellow interior glare for razor-sharp inverted farms, sky-river, Ranger shuttle and crisp starry nightfall; prior Gemini 4 Neon (25m 29s, 656 KB) stays alongside for direct generational comparison.",
+      "fanTribute": true,
+      "preview": "previews/gargantua-observatory.jpg",
+      "liveUrlZh": "https://lab.finiyang.com/#gargantua-observatory:split",
+      "liveUrlEn": "https://lab.finiyang.com/en/#gargantua-observatory:split",
+      "xPostUrl": null,
+      "specimenPath": "specimens/gargantua-observatory",
+      "variants": [
+        {
+          "key": "astra",
+          "label": "GPT-6.3 Astra",
+          "tier_zh": "ultra · 1-Pass · 960K Tris",
+          "tier_en": "ultra · 1-Pass · 960K Tris",
+          "elapsed_zh": "19m 47s",
+          "elapsed_en": "19m 47s",
+          "bundleSize": "591 KB",
+          "path": "specimens/gargantua-observatory/astra",
+          "fileCount": 13,
+          "liveUrlZh": "https://lab.finiyang.com/#gargantua-observatory",
+          "liveUrlEn": "https://lab.finiyang.com/en/#gargantua-observatory"
+        },
+        {
+          "key": "neon2",
+          "label": "Gemini 4 Neon 2",
+          "tier_zh": "XHigh preview · 1-Pass · 113K Tris",
+          "tier_en": "XHigh preview · 1-Pass · 113K Tris",
+          "elapsed_zh": "21m 14s",
+          "elapsed_en": "21m 14s",
+          "bundleSize": "629 KB",
+          "path": "specimens/gargantua-observatory/neon2",
+          "fileCount": 13,
+          "liveUrlZh": "https://lab.finiyang.com/#gargantua-observatory:neon2",
+          "liveUrlEn": "https://lab.finiyang.com/en/#gargantua-observatory:neon2"
+        },
+        {
+          "key": "neon",
+          "label": "Gemini 4 Neon",
+          "tier_zh": "XHigh · 1-Pass · 25m 29s",
+          "tier_en": "XHigh · 1-Pass · 25m 29s",
+          "elapsed_zh": "25m 29s",
+          "elapsed_en": "25m 29s",
+          "bundleSize": "656 KB",
+          "path": "specimens/gargantua-observatory/neon",
+          "fileCount": 15,
+          "liveUrlZh": "https://lab.finiyang.com/#gargantua-observatory:neon",
+          "liveUrlEn": "https://lab.finiyang.com/en/#gargantua-observatory:neon"
         }
       ]
     },
@@ -706,8 +763,8 @@
       "title_en": "Puffer Jelly",
       "category_zh": "同题横评",
       "category_en": "Same-prompt comparison",
-      "summary_zh": "暖奶白影棚风格「MATERIAL STUDIES」原创萌物实测：同一份《果冻小河豚气球》单轮规格书同台实测 GPT-6.3 Astra (max) 与 Gemini 4 Neon (XHigh)。平时是一条圆嘟嘟、眨着超大水润眼珠的迷你果冻小河豚，戳一下瞬间充气膨成 2.5 倍大的圆滚滚水晶刺球，拎起来摔在桌上 Q 弹蹦跳，点泄气还会“噗——”地吐出一串彩虹泡泡。Astra 6.3 的金边水润大眼、191 根半透明水晶软刺与吃贝壳后的 ^ ^ 脸红笑眼质感直逼日系高端扭蛋实拍；Neon 用 24m 15s 交出同样可爱顺滑的 134 根刺球与 38% 落地压扁弹跳。",
-      "summary_en": "A warm-cream studio soft-body material study built in one pass by both GPT-6.3 Astra (max) and Gemini 4 Neon (XHigh) from the exact same zero-asset brief. Poke the calm chubby dwarf puffer to inflate it into a 2.5x luminous crystal spike balloon, toss it to bounce and squash across the tabletop, fizz out a stream of soap bubbles to deflate, or drop a pastel clam to watch it crunch happily. Astra (44m 10s, 594 KB) nails liquid-glass gold-rimmed eyes, 191 translucent dermal spines and rosy ^ ^ happy squints; Neon (24m 15s, 594 KB) delivers a snappy 134-spine balloon with dramatic 38% impact squash.",
+      "summary_zh": "暖奶白影棚风格「MATERIAL STUDIES」原创萌物实测：同一份《果冻小河豚气球》单轮规格书同台实测 GPT-6.3 Astra (max)、灰测 Gemini 4 Neon 2 (XHigh) 与旧版 Gemini 4 Neon (XHigh)。Astra (44m 10s · 594 KB) 的金边水润大眼、191 根水晶软刺与杂志排版直逼日系扭蛋实拍；2026-12-27 灰测 Neon 2 仅用 16m 17s（622 KB · 109.6K 面 · 144 根软刺）实现质变跃升，焦糖琥珀/樱花/冰蓝果冻通透感、柔光箱高光、桌面焦散光斑与吃贝壳 ^ ^ 开心眼全面拉满；旧版 Neon (24m 15s · 594 KB · 134 根刺) 保留作同门对比。",
+      "summary_en": "A warm-cream studio soft-body material study built in one pass across GPT-6.3 Astra (max), preview Gemini 4 Neon 2 (XHigh) and prior Gemini 4 Neon (XHigh) from the exact same zero-asset brief. Astra (44m 10s, 594 KB) nails liquid-glass eyes and 191 translucent spines; preview Neon 2 finishes in just 16m 17s (622 KB, 110k tris, 144 spines) with a huge optical leap over prior Neon—luminous caramel-amber jelly translucency, softbox speculars, tabletop caustic glow and ^ ^ clam-crunch expressions; prior Neon (24m 15s, 594 KB, 134 spines) stays alongside for comparison.",
       "fanTribute": false,
       "preview": "previews/puffer-jelly.jpg",
       "liveUrlZh": "https://lab.finiyang.com/#puffer-jelly:split",
@@ -727,6 +784,19 @@
           "fileCount": 12,
           "liveUrlZh": "https://lab.finiyang.com/#puffer-jelly",
           "liveUrlEn": "https://lab.finiyang.com/en/#puffer-jelly"
+        },
+        {
+          "key": "neon2",
+          "label": "Gemini 4 Neon 2",
+          "tier_zh": "XHigh preview · 1-Pass · 144 Spines",
+          "tier_en": "XHigh preview · 1-Pass · 144 Spines",
+          "elapsed_zh": "16m 17s",
+          "elapsed_en": "16m 17s",
+          "bundleSize": "622 KB",
+          "path": "specimens/puffer-jelly/neon2",
+          "fileCount": 16,
+          "liveUrlZh": "https://lab.finiyang.com/#puffer-jelly:neon2",
+          "liveUrlEn": "https://lab.finiyang.com/en/#puffer-jelly:neon2"
         },
         {
           "key": "neon",
@@ -750,8 +820,8 @@
       "title_en": "Celestial Kunlun Palace",
       "category_zh": "同题横评",
       "category_en": "Same-prompt comparison",
-      "summary_zh": "同一份《昆仑悬空天宫》纯动态奇观规格书，一轮直出同台实测 GPT-6.3 Astra (max) 与 Gemini 4 Neon (XHigh)，跑出了截然不同的两种东方美学。Astra 在 584 KB 单文件里雕出 141.5 万三角面（仅 89 Draw Calls），以宋明山水长卷般的青灰淡雾远山、纤细鎏金浑天环、穿南天门红柱大灯笼仰望玉阶主殿的电影构图和掠檐白鹤实现全场景零过曝；Neon 用 24m 47s 交出 49.3 万面的华丽国漫仙侠 CG——烈焰金霞、星汉灯海与粗壮巨环极具视觉冲击，两版均支持朝霞/灯夜/水墨三境切换与空格「浑天星阵共鸣」。",
-      "summary_en": "One zero-asset brief for a floating Kunlun palace above a sea of clouds produced two distinct schools of Eastern aesthetics. GPT-6.3 Astra (max) packs 1.41 million triangles into 584 KB at just 89 draw calls, painting Song-Ming mist layers, slender gilded armillary sky-rings, a red-pillar gate framing the jade staircase and a crane skimming the golden eaves with zero highlight clipping. Gemini 4 Neon (XHigh) finished in 24m 47s with 493k triangles of vivid xianxia spectacle: blazing crimson dawn clouds, starry lantern skies and bold glowing rings.",
+      "summary_zh": "同一份《昆仑悬空天宫》纯动态奇观规格书，同台实测 GPT-6.3 Astra (max)、灰测 Gemini 4 Neon 2 (XHigh) 与旧版 Gemini 4 Neon (XHigh)。Astra 在 584 KB 单文件里雕出 141.5 万三角面（仅 89 Draw Calls），实现宋明山水长卷般的青金撞色与零过曝构图；2026-12-27 灰测 Neon 2 (30m 37s · 648 KB · 313.5K 面) 彻底解决旧版飞檐泛光过曝问题，「凌霄宝殿」金字匾额、和玺彩画、汉白玉龙纹丹陛与水墨卷轴氛围清晰锐利；旧版 Neon (24m 47s · 665 KB · 493K 面) 呈现浓烈国漫仙侠金霞风格，三版均支持朝霞/灯夜/水墨三境与空格「浑天星阵共鸣」。",
+      "summary_en": "One zero-asset brief for a floating Kunlun palace above a sea of clouds across three frontier models. GPT-6.3 Astra (max, 584 KB) packs 1.41M triangles at just 89 draw calls with Song-Ming mineral-blue mist and zero glare; preview Gemini 4 Neon 2 (XHigh, 30m 37s, 648 KB, 314k tris) fixes the prior Neon's blown-out eave bloom with crisp golden roof tiles, legible Lingxiao Hall plaque, Hexi painted beams and serene ink-scroll mood; prior Gemini 4 Neon (24m 47s, 665 KB, 493k tris) remains alongside for direct comparison.",
       "fanTribute": false,
       "preview": "previews/kunlun-palace.jpg",
       "liveUrlZh": "https://lab.finiyang.com/#kunlun-palace:split",
@@ -773,6 +843,19 @@
           "liveUrlEn": "https://lab.finiyang.com/en/#kunlun-palace"
         },
         {
+          "key": "neon2",
+          "label": "Gemini 4 Neon 2",
+          "tier_zh": "XHigh preview · 1-Pass · 314K Tris",
+          "tier_en": "XHigh preview · 1-Pass · 314K Tris",
+          "elapsed_zh": "30m 37s",
+          "elapsed_en": "30m 37s",
+          "bundleSize": "648 KB",
+          "path": "specimens/kunlun-palace/neon2",
+          "fileCount": 15,
+          "liveUrlZh": "https://lab.finiyang.com/#kunlun-palace:neon2",
+          "liveUrlEn": "https://lab.finiyang.com/en/#kunlun-palace:neon2"
+        },
+        {
           "key": "neon",
           "label": "Gemini 4 Neon",
           "tier_zh": "XHigh · 1-Pass · 24m 47s",
@@ -792,14 +875,14 @@
       "date": "2026-12-06",
       "title_zh": "流浪地球 · 领航员号国际空间站",
       "title_en": "Navigator International Space Station",
-      "category_zh": "单轮极限",
-      "category_en": "Single-pass build",
-      "summary_zh": "GPT-6.3 Astra (max) 单条提示词零人工介入直出《流浪地球》2.5 公里级领航员号国际空间站（1:1000 离线单文件 636 KB）。左下角冰封地球亮着密密麻麻的行星发动机微光，大气被木星洛希极限撕成一道光流直奔大红斑；空间站双层离心重力环正反方向稳稳对转，近景直怼 MOSS 550W 光学核心与褶皱金箔燃料球，模型甚至自写连续旋转扫掠净空校验，61.8 万三角面零干涉稳锁 60 FPS，按空格即可触发「点燃木星」冲击波与程序合成铜管低音。",
-      "summary_en": "Built in a single pass by GPT-6.3 Astra (max) with zero external assets (636 KB offline HTML). Two counter-rotating centrifuge rings spin at 618,000 triangles and 60 FPS with a self-authored swept-volume clearance verifier. A frozen Earth trails a Roche-limit atmospheric stream straight into Jupiter’s Great Red Spot, close-ups reveal the crimson MOSS 550W optical lens and crinkled gold-foil tanks, and Space triggers a Jovian ignition shockwave with procedural WebAudio brass.",
+      "category_zh": "同题横评",
+      "category_en": "Same-prompt comparison",
+      "summary_zh": "同一份《流浪地球 · 领航员号国际空间站》2.5 公里级零外部资产单轮规格书，同台对照 GPT-6.3 Astra (max)、灰测 Gemini 4 Neon 2 (XHigh) 与旧版 Gemini 4 Neon (XHigh)。Astra (42m 57s · 636 KB) 交出 61.8 万三角面与硬表面 550W 工业涂装；2026-12-27 灰测 Neon 2 (17m 55s · 670 KB) 比旧版快 5 分钟、面数涨五成至 13.8 万面稳锁 60 FPS，木星弧面与洛希极限气柱层次干净利落、8 张轴向拆解卡不再截字；旧版 Neon (22m 57s · 648 KB) 保留作为同门代际对照，三版均支持木星/极光/氦闪三氛围与空格「点燃木星」。",
+      "summary_en": "Same-prompt 3-model single-pass benchmark of the 2.5 km Navigator International Space Station with zero external assets. GPT-6.3 Astra (max, 42m 57s, 636 KB) builds 618k triangles of dense hard-surface industrial greebling; preview Gemini 4 Neon 2 (XHigh, 17m 55s, 670 KB) runs 5 minutes faster than prior Neon while lifting geometry 50% to 138k triangles at 60 FPS with cleaner Jovian Roche-limit gas stream framing, angled solar wings, sharper MOSS 550W turret and zero truncated CAD callouts; prior Gemini 4 Neon (22m 57s, 648 KB, 92k tris) stays alongside for direct comparison.",
       "fanTribute": true,
       "preview": "previews/navigator-station.jpg",
-      "liveUrlZh": "https://lab.finiyang.com/#navigator-station",
-      "liveUrlEn": "https://lab.finiyang.com/en/#navigator-station",
+      "liveUrlZh": "https://lab.finiyang.com/#navigator-station:split",
+      "liveUrlEn": "https://lab.finiyang.com/en/#navigator-station:split",
       "xPostUrl": "https://x.com/FiniYang/status/2129454274044133750",
       "specimenPath": "specimens/navigator-station",
       "variants": [
@@ -815,6 +898,32 @@
           "fileCount": 13,
           "liveUrlZh": "https://lab.finiyang.com/#navigator-station",
           "liveUrlEn": "https://lab.finiyang.com/en/#navigator-station"
+        },
+        {
+          "key": "neon2",
+          "label": "Gemini 4 Neon 2",
+          "tier_zh": "XHigh preview · 1-Pass · 138K Tris",
+          "tier_en": "XHigh preview · 1-Pass · 138K Tris",
+          "elapsed_zh": "17m 55s",
+          "elapsed_en": "17m 55s",
+          "bundleSize": "670 KB",
+          "path": "specimens/navigator-station/neon2",
+          "fileCount": 15,
+          "liveUrlZh": "https://lab.finiyang.com/#navigator-station:neon2",
+          "liveUrlEn": "https://lab.finiyang.com/en/#navigator-station:neon2"
+        },
+        {
+          "key": "neon",
+          "label": "Gemini 4 Neon",
+          "tier_zh": "XHigh · 1-Pass · 92K Tris",
+          "tier_en": "XHigh · 1-Pass · 92K Tris",
+          "elapsed_zh": "22m 57s",
+          "elapsed_en": "22m 57s",
+          "bundleSize": "648 KB",
+          "path": "specimens/navigator-station/neon",
+          "fileCount": 14,
+          "liveUrlZh": "https://lab.finiyang.com/#navigator-station:neon",
+          "liveUrlEn": "https://lab.finiyang.com/en/#navigator-station:neon"
         }
       ]
     },

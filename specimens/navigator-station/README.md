@@ -1,17 +1,17 @@
 # Navigator International Space Station
 
-> **流浪地球 · 领航员号国际空间站** · `2026-12-06` · Single-pass build (单轮极限)
+> **流浪地球 · 领航员号国际空间站** · `2026-12-06` · Same-prompt comparison (同题横评)
 
 ![Navigator International Space Station](../../previews/navigator-station.jpg)
 
-- **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#navigator-station) · [中文实测台](https://lab.finiyang.com/#navigator-station)
+- **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#navigator-station:split) · [中文实测台](https://lab.finiyang.com/#navigator-station:split) (Side-by-side A/B comparison)
 - **Original X Post**: https://x.com/FiniYang/status/2129454274044133750
 - **Comparison X Post**: https://x.com/FiniYang/status/2129492154401624361
 
 ## Overview
 
-- **EN**: Built in a single pass by GPT-6.3 Astra (max) with zero external assets (636 KB offline HTML). Two counter-rotating centrifuge rings spin at 618,000 triangles and 60 FPS with a self-authored swept-volume clearance verifier. A frozen Earth trails a Roche-limit atmospheric stream straight into Jupiter’s Great Red Spot, close-ups reveal the crimson MOSS 550W optical lens and crinkled gold-foil tanks, and Space triggers a Jovian ignition shockwave with procedural WebAudio brass.
-- **ZH**: GPT-6.3 Astra (max) 单条提示词零人工介入直出《流浪地球》2.5 公里级领航员号国际空间站（1:1000 离线单文件 636 KB）。左下角冰封地球亮着密密麻麻的行星发动机微光，大气被木星洛希极限撕成一道光流直奔大红斑；空间站双层离心重力环正反方向稳稳对转，近景直怼 MOSS 550W 光学核心与褶皱金箔燃料球，模型甚至自写连续旋转扫掠净空校验，61.8 万三角面零干涉稳锁 60 FPS，按空格即可触发「点燃木星」冲击波与程序合成铜管低音。
+- **EN**: Same-prompt 3-model single-pass benchmark of the 2.5 km Navigator International Space Station with zero external assets. GPT-6.3 Astra (max, 42m 57s, 636 KB) builds 618k triangles of dense hard-surface industrial greebling; preview Gemini 4 Neon 2 (XHigh, 17m 55s, 670 KB) runs 5 minutes faster than prior Neon while lifting geometry 50% to 138k triangles at 60 FPS with cleaner Jovian Roche-limit gas stream framing, angled solar wings, sharper MOSS 550W turret and zero truncated CAD callouts; prior Gemini 4 Neon (22m 57s, 648 KB, 92k tris) stays alongside for direct comparison.
+- **ZH**: 同一份《流浪地球 · 领航员号国际空间站》2.5 公里级零外部资产单轮规格书，同台对照 GPT-6.3 Astra (max)、灰测 Gemini 4 Neon 2 (XHigh) 与旧版 Gemini 4 Neon (XHigh)。Astra (42m 57s · 636 KB) 交出 61.8 万三角面与硬表面 550W 工业涂装；2026-12-27 灰测 Neon 2 (17m 55s · 670 KB) 比旧版快 5 分钟、面数涨五成至 13.8 万面稳锁 60 FPS，木星弧面与洛希极限气柱层次干净利落、8 张轴向拆解卡不再截字；旧版 Neon (22m 57s · 648 KB) 保留作为同门代际对照，三版均支持木星/极光/氦闪三氛围与空格「点燃木星」。
 
 > **Fan / Tribute Notice**: Unofficial non-commercial technical benchmark only. No third-party IP or trademark rights are granted.
 
@@ -20,6 +20,8 @@
 | Model | Mode / Timing | Bundle | Source | Live |
 | :--- | :--- | :--- | :--- | :--- |
 | **GPT-6.3 Astra** | max · 1-Pass · 42m 57s | 636 KB | [`astra/`](./astra/) (13 files) | [Play EN](https://lab.finiyang.com/en/#navigator-station) · [中文](https://lab.finiyang.com/#navigator-station) |
+| **Gemini 4 Neon 2** | XHigh preview · 1-Pass · 138K Tris | 670 KB | [`neon2/`](./neon2/) (15 files) | [Play EN](https://lab.finiyang.com/en/#navigator-station:neon2) · [中文](https://lab.finiyang.com/#navigator-station:neon2) |
+| **Gemini 4 Neon** | XHigh · 1-Pass · 92K Tris | 648 KB | [`neon/`](./neon/) (14 files) | [Play EN](https://lab.finiyang.com/en/#navigator-station:neon) · [中文](https://lab.finiyang.com/#navigator-station:neon) |
 
 ## Original Prompt
 

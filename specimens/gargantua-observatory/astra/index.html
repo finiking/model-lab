@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#06080d">
+  <link rel="icon" href="data:,">
+  <title>星际穿越 · 卡冈图雅与库珀空间站 | Gravity Observatory</title>
+</head>
+<body>
+  <canvas id="space" aria-label="卡冈图雅黑洞与库珀空间站三维展品"></canvas>
+  <main id="interface" aria-label="引力观测站">
+    <header>
+      <div id="brand">
+        <svg viewBox="0 0 70 56" class="brand-icon" fill="none" stroke="currentColor">
+          <g transform="rotate(-23 35 28)">
+            <circle cx="35" cy="28" r="19.3" stroke-width="1.5" stroke-dasharray="51 15 49 6" stroke-dashoffset="4"/>
+            <path d="M15 24C1 25-2 31 17 32C33 34 70 30 68 26C67 24 62 23 55 23"/>
+            <path d="M5 30C18 31 44 31 68 26M10 34Q28 36 53 31M18 24C22 4 49 4 52 24" opacity=".66"/>
+            <path d="M21 24C25 9 45 10 49 23Q47 15 35 15Q26 15 21 24" fill="currentColor" stroke-width=".6"/>
+            <path d="M22 37Q34 51 48 35M27 38Q35 44 44 36" opacity=".82"/>
+          </g>
+          <circle cx="48" cy="9" r="1.6" fill="currentColor" stroke="none"/>
+        </svg>
+        <div><strong>星际穿越</strong><span>INTERSTELLAR</span></div>
+      </div>
+      <div id="tools">
+        <button id="sound" title="管风琴音景  M" aria-label="切换声音" aria-pressed="false">
+          <svg viewBox="0 0 24 22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M2 9v4"/><path d="M6 6v10"/><path d="M10 2v18"/><path d="M14 7v8"/><path d="M18 4v14"/><path d="M22 9v4"/>
+          </svg><span id="soundText">声音关</span>
+        </button>
+        <button id="play" title="暂停 / 播放  P" aria-label="暂停模拟">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path class="pause" d="M6.6 5h3.3v14H6.6zm7.6 0h3.3v14h-3.3z"/>
+            <path class="play" d="M7 4l13 8-13 8z"/>
+          </svg>
+        </button>
+        <button id="full" title="切换全屏  F" aria-label="切换全屏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path class="max" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+            <path class="min" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <section id="labels" aria-label="空间站结构标注" hidden>
+      <svg id="leaders" xmlns="http://www.w3.org/2000/svg"></svg>
+    </section>
+    <section id="caption" aria-live="polite">
+      <div id="caption-en">GARGANTUA <b>×</b> COOPER STATION</div>
+      <h1 id="title">卡冈图雅<span>与</span>库珀空间站</h1>
+    </section>
+    <div id="hint">
+      <svg viewBox="0 0 24 24"><path d="M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4M12 2v20M8 6l4-4 4 4m-8 12 4 4 4-4"/></svg>拖动旋转
+      <svg viewBox="0 0 24 24" class="mouse"><rect x="5.3" y="2" width="13.4" height="20" rx="6.7"/><path d="M12 6v4" stroke-width="2.1"/></svg>滚轮缩放
+    </div>
+    <section id="warp" hidden><i></i>引力弹弓跃迁<i></i></section>
+    <nav aria-label="观测控制">
+      <button data-key="1" data-short="全景" aria-pressed="true">
+        <kbd>1</kbd><span>黑洞与圆柱全景<small>Overview</small></span>
+      </button>
+      <button data-key="2" data-short="内壁">
+        <kbd>2</kbd><span>翻转大地内壁特写<small>Inner valley</small></span>
+      </button>
+      <button data-key="3" data-short="光照" id="mood" title="切换光照环境">
+        <kbd>3</kbd><span><span id="moodText">卡冈图雅金环</span><small>Lighting <i></i><i></i><i></i></small></span>
+      </button>
+      <button data-key="4" data-short="拆解">
+        <kbd>4</kbd><span>空间站轴向拆解<small>Exploded view</small></span>
+      </button>
+      <button data-key=" " data-short="跃迁" id="jump">
+        <kbd>Space</kbd><span>引力弹弓跃迁<small>Slingshot</small></span>
+        <svg viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 3 7 8-7 8" opacity=".38"/><path d="m12 3 7 8-7 8" opacity=".65"/><path d="m21 3 7 8-7 8"/></svg>
+      </button>
+    </nav>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -10,14 +10,15 @@
 
 ## Overview
 
-- **EN**: One zero-asset brief for a floating Kunlun palace above a sea of clouds produced two distinct schools of Eastern aesthetics. GPT-6.3 Astra (max) packs 1.41 million triangles into 584 KB at just 89 draw calls, painting Song-Ming mist layers, slender gilded armillary sky-rings, a red-pillar gate framing the jade staircase and a crane skimming the golden eaves with zero highlight clipping. Gemini 4 Neon (XHigh) finished in 24m 47s with 493k triangles of vivid xianxia spectacle: blazing crimson dawn clouds, starry lantern skies and bold glowing rings.
-- **ZH**: 同一份《昆仑悬空天宫》纯动态奇观规格书，一轮直出同台实测 GPT-6.3 Astra (max) 与 Gemini 4 Neon (XHigh)，跑出了截然不同的两种东方美学。Astra 在 584 KB 单文件里雕出 141.5 万三角面（仅 89 Draw Calls），以宋明山水长卷般的青灰淡雾远山、纤细鎏金浑天环、穿南天门红柱大灯笼仰望玉阶主殿的电影构图和掠檐白鹤实现全场景零过曝；Neon 用 24m 47s 交出 49.3 万面的华丽国漫仙侠 CG——烈焰金霞、星汉灯海与粗壮巨环极具视觉冲击，两版均支持朝霞/灯夜/水墨三境切换与空格「浑天星阵共鸣」。
+- **EN**: One zero-asset brief for a floating Kunlun palace above a sea of clouds across three frontier models. GPT-6.3 Astra (max, 584 KB) packs 1.41M triangles at just 89 draw calls with Song-Ming mineral-blue mist and zero glare; preview Gemini 4 Neon 2 (XHigh, 30m 37s, 648 KB, 314k tris) fixes the prior Neon's blown-out eave bloom with crisp golden roof tiles, legible Lingxiao Hall plaque, Hexi painted beams and serene ink-scroll mood; prior Gemini 4 Neon (24m 47s, 665 KB, 493k tris) remains alongside for direct comparison.
+- **ZH**: 同一份《昆仑悬空天宫》纯动态奇观规格书，同台实测 GPT-6.3 Astra (max)、灰测 Gemini 4 Neon 2 (XHigh) 与旧版 Gemini 4 Neon (XHigh)。Astra 在 584 KB 单文件里雕出 141.5 万三角面（仅 89 Draw Calls），实现宋明山水长卷般的青金撞色与零过曝构图；2026-12-27 灰测 Neon 2 (30m 37s · 648 KB · 313.5K 面) 彻底解决旧版飞檐泛光过曝问题，「凌霄宝殿」金字匾额、和玺彩画、汉白玉龙纹丹陛与水墨卷轴氛围清晰锐利；旧版 Neon (24m 47s · 665 KB · 493K 面) 呈现浓烈国漫仙侠金霞风格，三版均支持朝霞/灯夜/水墨三境与空格「浑天星阵共鸣」。
 
 ## Model Builds
 
 | Model | Mode / Timing | Bundle | Source | Live |
 | :--- | :--- | :--- | :--- | :--- |
 | **GPT-6.3 Astra** | max · 1-Pass · 1.41M Tris | 584 KB | [`astra/`](./astra/) (14 files) | [Play EN](https://lab.finiyang.com/en/#kunlun-palace) · [中文](https://lab.finiyang.com/#kunlun-palace) |
+| **Gemini 4 Neon 2** | XHigh preview · 1-Pass · 314K Tris | 648 KB | [`neon2/`](./neon2/) (15 files) | [Play EN](https://lab.finiyang.com/en/#kunlun-palace:neon2) · [中文](https://lab.finiyang.com/#kunlun-palace:neon2) |
 | **Gemini 4 Neon** | XHigh · 1-Pass · 24m 47s | 665 KB | [`neon/`](./neon/) (16 files) | [Play EN](https://lab.finiyang.com/en/#kunlun-palace:neon) · [中文](https://lab.finiyang.com/#kunlun-palace:neon) |
 
 ## Original Prompt

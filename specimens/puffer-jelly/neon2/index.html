@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MATERIAL STUDIES / NO. 008 — Puffer Jelly.</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="studio-canvas" aria-label="Puffer Jelly interactive 3D material study"></canvas>
+
+      <!-- Editorial Top-Left Masthead -->
+      <header class="masthead" aria-label="Study title">
+        <div class="masthead-kicker">MATERIAL STUDIES / NO. 008</div>
+        <h1 class="masthead-title">Puffer Jelly.</h1>
+        <p class="masthead-sub">果冻小河豚气球 · 充气膨胀与水晶软刺实测</p>
+      </header>
+
+      <!-- Editorial Top-Right Specimen Card -->
+      <aside class="specimen-card" aria-label="Specimen controls">
+        <section class="panel-section">
+          <div class="section-label">COLOURWAY</div>
+          <div class="colourway-grid" id="colourway-grid">
+            <button type="button" class="cw-btn is-active" data-colourway="amber">
+              <span class="cw-swatch cw-swatch--amber"></span>
+              <span class="cw-name">Amber Spot</span>
+            </button>
+            <button type="button" class="cw-btn" data-colourway="sakura">
+              <span class="cw-swatch cw-swatch--sakura"></span>
+              <span class="cw-name">Sakura Pearl</span>
+            </button>
+            <button type="button" class="cw-btn" data-colourway="lagoon">
+              <span class="cw-swatch cw-swatch--lagoon"></span>
+              <span class="cw-name">Lagoon Jelly</span>
+            </button>
+            <button type="button" class="cw-btn" data-colourway="milk">
+              <span class="cw-swatch cw-swatch--milk"></span>
+              <span class="cw-name">Milk Matcha</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-label">MATERIAL</div>
+          <div class="slider-group">
+            <div class="slider-row">
+              <div class="slider-header">
+                <label for="slider-inflation">Inflation</label>
+                <span class="slider-value" id="val-inflation">0%</span>
+              </div>
+              <input
+                id="slider-inflation"
+                class="editorial-slider"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+              />
+            </div>
+            <div class="slider-row">
+              <div class="slider-header">
+                <label for="slider-elasticity">Bounce elasticity</label>
+                <span class="slider-value" id="val-elasticity">78%</span>
+              </div>
+              <input
+                id="slider-elasticity"
+                class="editorial-slider"
+                type="range"
+                min="20"
+                max="100"
+                step="1"
+                value="78"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-label">INTERACTIONS</div>
+          <div class="action-grid">
+            <button type="button" class="action-btn" data-action="poke">
+              <span class="action-text">Poke &amp; Puff</span>
+              <kbd class="action-key">1</kbd>
+            </button>
+            <button type="button" class="action-btn" data-action="deflate">
+              <span class="action-text">Deflate Fizz</span>
+              <kbd class="action-key">2</kbd>
+            </button>
+            <button type="button" class="action-btn" data-action="bounce">
+              <span class="action-text">Toss &amp; Bounce</span>
+              <kbd class="action-key">3</kbd>
+            </button>
+            <button type="button" class="action-btn" data-action="feed">
+              <span class="action-text">Feed Clam</span>
+              <kbd class="action-key">4</kbd>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-section panel-section--playback">
+          <div class="section-label">PLAYBACK</div>
+          <div class="playback-bar">
+            <button type="button" class="pb-btn" id="btn-half-speed" aria-pressed="false">½ speed</button>
+            <button type="button" class="pb-btn" id="btn-show-mesh" aria-pressed="false">Show mesh</button>
+            <button type="button" class="pb-btn" id="btn-sound" aria-pressed="false">Sound</button>
+            <button type="button" class="pb-btn" id="btn-pause" aria-pressed="false">Pause</button>
+            <button type="button" class="pb-btn" id="btn-reset">Reset</button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Bottom-Left Instructions & Telemetry -->
+      <footer class="telemetry-bar" aria-label="Controls and telemetry">
+        <div class="instructions-line">
+          Poke to inflate <span class="dot">·</span> Grab &amp; toss to bounce <span class="dot">·</span> Drag studio to orbit
+        </div>
+        <div class="telemetry-readout">
+          <span>FPS <strong id="tel-fps">60</strong></span>
+          <span class="sep">|</span>
+          <span>Inflation <strong id="tel-inflation">0%</strong></span>
+          <span class="sep">|</span>
+          <span>Spines Erect <strong id="tel-spines">0 / 144</strong></span>
+        </div>
+      </footer>
+
+      <!-- Bottom-Center Studio Scale Rule -->
+      <div class="scale-rule" aria-label="Scale bar 5 centimeters">
+        <div class="scale-line">
+          <span class="scale-tick"></span>
+          <span class="scale-bar"></span>
+          <span class="scale-tick"></span>
+        </div>
+        <div class="scale-label">5 cm</div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

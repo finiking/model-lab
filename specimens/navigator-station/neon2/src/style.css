@@ -1,0 +1,505 @@
+:root {
+  --bg-obsidian: #080b11;
+  --panel-bg: rgba(8, 11, 17, 0.78);
+  --panel-bg-strong: rgba(8, 11, 17, 0.88);
+  --panel-border: rgba(238, 242, 247, 0.14);
+  --panel-border-hi: rgba(238, 242, 247, 0.28);
+  --ivory: #eef2f7;
+  --ivory-muted: rgba(238, 242, 247, 0.64);
+  --ivory-dim: rgba(238, 242, 247, 0.42);
+  --vermilion: #e8562a;
+  --vermilion-soft: rgba(232, 86, 42, 0.22);
+  --cyan: #4cc9ff;
+  --cyan-soft: rgba(76, 201, 255, 0.2);
+  --amber: #f5b656;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-obsidian);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#webgl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.callout-svg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.callout-svg.visible {
+  opacity: 1;
+}
+
+.callout-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.callout-layer.visible {
+  opacity: 1;
+}
+
+.callout-card {
+  position: fixed;
+  width: 248px;
+  padding: 9px 12px 9px 13px;
+  background: rgba(8, 11, 17, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--panel-border);
+  border-radius: 3px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.48);
+  pointer-events: none;
+}
+
+.callout-card[data-side="left"] {
+  border-left: 2.5px solid var(--vermilion);
+}
+
+.callout-card[data-side="right"] {
+  border-right: 2.5px solid var(--cyan);
+}
+
+.callout-card[data-accent="vermilion"][data-side="right"] {
+  border-right-color: var(--vermilion);
+}
+
+.callout-card[data-accent="amber"][data-side="left"] {
+  border-left-color: var(--amber);
+}
+
+.callout-card[data-accent="amber"][data-side="right"] {
+  border-right-color: var(--amber);
+}
+
+.callout-card[data-accent="cyan"][data-side="left"] {
+  border-left-color: var(--cyan);
+}
+
+.callout-card[data-accent="ivory"][data-side="left"] {
+  border-left-color: var(--ivory);
+}
+
+.callout-card[data-accent="ivory"][data-side="right"] {
+  border-right-color: var(--ivory);
+}
+
+.callout-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.callout-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--vermilion);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.callout-card[data-accent="cyan"] .callout-code {
+  color: var(--cyan);
+}
+
+.callout-card[data-accent="amber"] .callout-code {
+  color: var(--amber);
+}
+
+.callout-card[data-accent="ivory"] .callout-code {
+  color: var(--ivory-muted);
+}
+
+.callout-en {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.callout-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ivory);
+  line-height: 1.28;
+  margin-bottom: 3px;
+}
+
+.callout-detail {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--ivory-muted);
+}
+
+/* HUD Root */
+.hud-root {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.hud-root.hud-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hud-root.hud-hidden * {
+  pointer-events: none !important;
+}
+
+/* Top-Left Aerospace Plaque */
+.hud-plaque {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  max-width: 560px;
+  padding: 12px 16px 12px 16px;
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--panel-border);
+  border-left: 3px solid var(--vermilion);
+  border-radius: 3px;
+  pointer-events: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+}
+
+.plaque-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+
+.plaque-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  color: var(--ivory-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.plaque-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  background: var(--vermilion-soft);
+  border: 1px solid rgba(232, 86, 42, 0.45);
+  color: #ffb89f;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.plaque-badge[data-mood="earth"] {
+  background: var(--cyan-soft);
+  border-color: rgba(76, 201, 255, 0.45);
+  color: #baeaff;
+}
+
+.plaque-badge[data-mood="flare"] {
+  background: rgba(232, 62, 42, 0.28);
+  border-color: rgba(255, 107, 74, 0.6);
+  color: #ffd0c4;
+}
+
+.plaque-badge-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  box-shadow: 0 0 8px var(--vermilion);
+}
+
+.plaque-badge[data-mood="earth"] .plaque-badge-dot {
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+.plaque-title {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--ivory);
+  line-height: 1.25;
+  margin-bottom: 5px;
+}
+
+.plaque-telemetry {
+  font-family: var(--font-mono);
+  font-size: 10.8px;
+  letter-spacing: 0.03em;
+  color: var(--ivory-muted);
+  line-height: 1.4;
+}
+
+/* Top-Right Atmosphere & Utility Bar */
+.hud-top-right {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.pill-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--panel-border);
+  border-radius: 3px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+.hud-pill {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ivory-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 6px 11px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+  white-space: nowrap;
+}
+
+.hud-pill:hover {
+  color: var(--ivory);
+  background: rgba(238, 242, 247, 0.07);
+  border-color: rgba(238, 242, 247, 0.14);
+}
+
+.hud-pill.active {
+  color: var(--ivory);
+  background: rgba(232, 86, 42, 0.22);
+  border-color: rgba(232, 86, 42, 0.65);
+}
+
+.hud-pill.active[data-weather="earth"] {
+  background: rgba(76, 201, 255, 0.2);
+  border-color: rgba(76, 201, 255, 0.65);
+}
+
+.hud-pill.active[data-weather="flare"] {
+  background: rgba(232, 62, 42, 0.28);
+  border-color: rgba(255, 112, 74, 0.78);
+}
+
+.hud-pill.utility.active {
+  color: var(--cyan);
+  background: rgba(76, 201, 255, 0.14);
+  border-color: rgba(76, 201, 255, 0.48);
+}
+
+.pill-key {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ivory-dim);
+  padding: 1px 4px;
+  border: 1px solid rgba(238, 242, 247, 0.16);
+  border-radius: 2px;
+  line-height: 1.1;
+}
+
+.hud-pill.active .pill-key {
+  color: var(--ivory);
+  border-color: rgba(238, 242, 247, 0.35);
+}
+
+.pill-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--panel-border);
+  margin: 0 2px;
+}
+
+/* Bottom Control Dock */
+.hud-dock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--panel-bg-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--panel-border);
+  border-radius: 3px;
+  pointer-events: auto;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.52);
+}
+
+.dock-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ivory-muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 7px 13px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.dock-btn:hover {
+  color: var(--ivory);
+  background: rgba(238, 242, 247, 0.08);
+  border-color: rgba(238, 242, 247, 0.16);
+}
+
+.dock-btn.active {
+  color: var(--ivory);
+  background: rgba(76, 201, 255, 0.16);
+  border-color: rgba(76, 201, 255, 0.62);
+}
+
+.dock-btn.ignite-btn {
+  color: #ffd3c4;
+  background: rgba(232, 86, 42, 0.16);
+  border-color: rgba(232, 86, 42, 0.52);
+}
+
+.dock-btn.ignite-btn:hover {
+  color: #ffffff;
+  background: rgba(232, 86, 42, 0.32);
+  border-color: rgba(232, 86, 42, 0.85);
+}
+
+.dock-btn.ignite-btn.igniting {
+  color: #ffffff;
+  background: rgba(232, 86, 42, 0.55);
+  border-color: #ff9d78;
+  box-shadow: 0 0 18px rgba(232, 86, 42, 0.45);
+}
+
+/* Ignition Alert Banner (Subtle non-overlapping telemetry strip above dock) */
+.ignite-status {
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  background: rgba(20, 10, 8, 0.84);
+  border: 1px solid rgba(232, 86, 42, 0.65);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #ffcdb8;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+  white-space: nowrap;
+}
+
+.ignite-status.visible {
+  opacity: 1;
+}
+
+/* Hidden-HUD restore hint */
+.hud-restore-btn {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 15;
+  padding: 6px 11px;
+  background: rgba(8, 11, 17, 0.65);
+  border: 1px solid rgba(238, 242, 247, 0.18);
+  border-radius: 2px;
+  color: var(--ivory-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  display: none;
+  pointer-events: auto;
+}
+
+.hud-restore-btn.visible {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-restore-btn:hover {
+  color: var(--ivory);
+  border-color: rgba(238, 242, 247, 0.4);
+}
