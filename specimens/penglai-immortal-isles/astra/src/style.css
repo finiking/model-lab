@@ -1,0 +1,345 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #090b10;
+  margin: 0;
+  overflow: hidden;
+  color: #f4f0e4;
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', serif;
+  user-select: none;
+}
+canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+canvas:active {
+  cursor: grabbing;
+}
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 15, 24, 0.43),
+    transparent 19%,
+    transparent 74%,
+    rgba(5, 14, 19, 0.16) 82%,
+    rgba(5, 12, 18, 0.84) 100%
+  );
+}
+header,
+footer,
+.tools,
+nav,
+button,
+.brand {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  position: absolute;
+  justify-content: space-between;
+  left: 3.3%;
+  right: 3.3%;
+}
+header {
+  top: 4.7%;
+  align-items: flex-start;
+}
+footer {
+  bottom: 4.8%;
+}
+.brand {
+  position: relative;
+  flex-wrap: wrap;
+  width: 270px;
+  text-shadow: 0 2px 12px #07233180;
+}
+h1 {
+  font-size: clamp(33px, 3.05vw, 55px);
+  font-weight: 900;
+  line-height: 1.16;
+  margin: 0;
+  letter-spacing: 0.16em;
+}
+.brand b {
+  background: #b63223;
+  border: 1px solid #ffe3a5b0;
+  outline: 1px solid #ac3923;
+  box-shadow: 0 2px 9px #69201944;
+  font:
+    700 13px/1 'Songti SC',
+    serif;
+  border-radius: 3px;
+  padding: 3px 2px;
+  transform: rotate(3deg);
+  color: #ffe8bb;
+}
+.brand div {
+  margin-top: 10px;
+  color: #ffe8bb;
+  font:
+    500 10px Georgia,
+    serif;
+  letter-spacing: 2.9px;
+}
+button {
+  appearance: none;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: box-shadow 0.25s;
+  justify-content: center;
+}
+button:focus-visible {
+  outline: 2px solid #e6b84c;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-width: 1.55;
+}
+.tools {
+  gap: 11px;
+}
+.tools > button,
+#moods {
+  background: #0919218c;
+  backdrop-filter: blur(12px);
+  border: 1px solid #f4f0e448;
+  border-radius: 40px;
+  box-shadow: 0 4px 22px #011b2620;
+}
+.tools > button {
+  width: 44px;
+  height: 44px;
+}
+.tools > button:hover,
+#moods button:hover {
+  color: #ffdd92;
+  background: #090b1066;
+}
+#moods {
+  padding: 4px;
+  gap: 1px;
+  margin-right: 4px;
+}
+#moods button {
+  font-weight: 600;
+  letter-spacing: 2px;
+  border-radius: 24px;
+  font-size: 15px;
+  gap: 8px;
+  padding: 0 17px;
+  height: 35px;
+}
+#moods svg {
+  width: 19px;
+  height: 19px;
+}
+#moods button.active {
+  background: linear-gradient(120deg, #ffe7ad, #e6bd6c);
+  color: #322617;
+}
+#audio.active {
+  color: #ffdc96;
+}
+#audio.active #mute {
+  display: none;
+}
+#views {
+  gap: clamp(20px, 3.1vw, 60px);
+}
+#views button {
+  position: relative;
+  gap: 11px;
+  font-size: 17px;
+  padding: 12px 0 14px;
+  font-weight: 600;
+  color: #f2f2e4cc;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 6px #00111d;
+  line-height: 1.5;
+}
+#views button i {
+  font: 400 13px Georgia;
+  letter-spacing: 1px;
+  opacity: 0.84;
+}
+#views button.active,
+#views button:hover {
+  color: #ffdc91;
+}
+#views button:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 1px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.28;
+}
+#views button.active:after {
+  opacity: 1;
+  box-shadow: 0 0 7px #e6b84c;
+}
+#views button.active:before {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: #ffdc91;
+  box-shadow: 0 0 7px #e6b84c;
+}
+#ceremony {
+  border: 1px solid #edc779b5;
+  height: 54px;
+  gap: 14px;
+  padding: 0 18px 0 13px;
+  color: #ffdd95;
+  border-radius: 6px;
+  background: linear-gradient(110deg, #31291ee6, #12191dcd);
+  box-shadow:
+    inset 0 0 18px #e6b84c16,
+    0 4px 22px #03112233;
+}
+#ceremony strong {
+  font-size: 18px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+#ceremony svg {
+  width: 32px;
+  height: 32px;
+}
+kbd {
+  font: 10px Georgia;
+  letter-spacing: 1px;
+  border: 1px solid #f0deb160;
+  border-radius: 4px;
+  padding: 5px 6px 4px;
+  color: #f5ddaf;
+}
+#ceremony:hover,
+#ceremony.active {
+  box-shadow:
+    0 0 24px #ffbd4a70,
+    inset 0 0 28px #e6b84c44;
+  border-color: #f5d386;
+}
+#ceremony.active svg {
+  animation: pulse 0.76s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  to {
+    filter: drop-shadow(0 0 5px #ffe36f);
+    transform: translateY(-3px);
+  }
+}
+@media (min-width: 1650px) {
+  .brand {
+    width: 320px;
+  }
+  .brand div {
+    font-size: 12px;
+    letter-spacing: 3.6px;
+  }
+}
+@media (max-width: 1000px) {
+  #views {
+    gap: 16px;
+  }
+  #views button {
+    font-size: 14px;
+    letter-spacing: 1px;
+    gap: 5px;
+  }
+  #ceremony {
+    gap: 6px;
+    padding: 0 10px;
+    height: 46px;
+  }
+  #ceremony strong {
+    font-size: 15px;
+  }
+  .tools {
+    gap: 5px;
+  }
+  #moods button {
+    padding: 0 10px;
+  }
+  kbd {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .brand {
+    width: 180px;
+  }
+  .brand h1 {
+    font-size: 26px;
+  }
+  .brand b {
+    font-size: 10px;
+  }
+  .brand div {
+    font-size: 7px;
+    letter-spacing: 1.6px;
+  }
+  .tools > button {
+    height: 36px;
+    width: 36px;
+  }
+  #moods button {
+    width: 30px;
+    height: 28px;
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+  }
+  #moods {
+    padding: 3px;
+    margin: 0;
+  }
+  footer {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  #views {
+    justify-content: space-between;
+    width: 100%;
+    gap: 0;
+  }
+  #views button {
+    font-size: 12px;
+    flex-direction: column;
+  }
+  #ceremony {
+    height: 35px;
+  }
+  #ceremony svg {
+    width: 22px;
+  }
+  #fullscreen {
+    display: none;
+  }
+  #ui {
+    background: linear-gradient(#090b1066, transparent 17%, transparent 74%, #090b10cc);
+  }
+}
