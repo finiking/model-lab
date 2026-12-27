@@ -5,6 +5,7 @@
 ![Hallelujah Floating Mountains & Bioluminescent Night](../../previews/hallelujah-floating-mountains.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#hallelujah-floating-mountains:split) · [中文实测台](https://lab.finiyang.com/#hallelujah-floating-mountains:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2131239871096426873
 
 ## Overview
 

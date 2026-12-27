@@ -5,6 +5,7 @@
 ![Hold · 8-Minute Interactive Particle Short Film](../../previews/hold.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#hold) · [中文实测台](https://lab.finiyang.com/#hold)
+- **Original X Post**: https://x.com/FiniYang/status/2135344830968730094
 
 ## Overview
 

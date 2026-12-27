@@ -5,6 +5,7 @@
 ![Taipei 101 · Xinyi Skyline & 2027 NYE Fireworks](../../previews/taipei-101-fireworks.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#taipei-101-fireworks) · [中文实测台](https://lab.finiyang.com/#taipei-101-fireworks)
+- **Original X Post**: https://x.com/FiniYang/status/2134293525198151824
 
 ## Overview
 

@@ -5,6 +5,7 @@
 ![Potala Palace](../../previews/potala-palace.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#potala-palace:split) · [中文实测台](https://lab.finiyang.com/#potala-palace:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2129878188310360174
 
 ## Overview
 

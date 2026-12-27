@@ -5,6 +5,7 @@
 ![Draw a Dragon · Ink-Wash 3D Flight & Calligraphy Twist](../../previews/dragon.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#dragon) · [中文实测台](https://lab.finiyang.com/#dragon)
+- **Original X Post**: https://x.com/FiniYang/status/2135577981745864758
 
 ## Overview
 

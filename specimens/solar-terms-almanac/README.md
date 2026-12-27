@@ -5,6 +5,7 @@
 ![24 Solar Terms Astronomical Almanac · Ecliptic Dial & Gnomon Shadows](../../previews/solar-terms-almanac.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#solar-terms-almanac) · [中文实测台](https://lab.finiyang.com/#solar-terms-almanac)
+- **Original X Post**: https://x.com/FiniYang/status/2135633960105660488
 
 ## Overview
 

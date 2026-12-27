@@ -5,6 +5,7 @@
 ![Lantern Night in Chang’an](../../previews/changan-lantern.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#changan-lantern:split) · [中文实测台](https://lab.finiyang.com/#changan-lantern:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2127324564686332278
 
 ## Overview
 

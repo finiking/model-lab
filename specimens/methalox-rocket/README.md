@@ -5,6 +5,7 @@
 ![Methalox FFSC Rocket Engine · 1:8 Aerospace Cutaway](../../previews/methalox-rocket.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#methalox-rocket:split) · [中文实测台](https://lab.finiyang.com/#methalox-rocket:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2131436404668612838
 
 ## Overview
 

@@ -5,6 +5,7 @@
 ![Halo Ringworld Horizon](../../previews/orbital-halo.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#orbital-halo:split) · [中文实测台](https://lab.finiyang.com/#orbital-halo:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2129849909897531668
 
 ## Overview
 

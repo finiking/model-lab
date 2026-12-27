@@ -5,6 +5,8 @@
 ![Celestial Kunlun Palace](../../previews/kunlun-palace.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#kunlun-palace:split) · [中文实测台](https://lab.finiyang.com/#kunlun-palace:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2130237984490336608
+- **Comparison X Post**: https://x.com/FiniYang/status/2134162410214937049
 
 ## Overview
 

@@ -5,6 +5,7 @@
 ![Arctic Icebreaker](../../previews/polar-icebreaker.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#polar-icebreaker:split) · [中文实测台](https://lab.finiyang.com/#polar-icebreaker:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2124197168915591175
 
 ## Overview
 

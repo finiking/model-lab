@@ -5,6 +5,7 @@
 ![Song Rainbow Bridge & West Lake](../../previews/west-lake.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#west-lake:split) · [中文实测台](https://lab.finiyang.com/#west-lake:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2128776772669866026
 
 ## Overview
 

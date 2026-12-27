@@ -5,6 +5,7 @@
 ![Biolume Abyss](../../previews/biolume-abyss.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#biolume-abyss:split) · [中文实测台](https://lab.finiyang.com/#biolume-abyss:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2125132455032316136
 
 ## Overview
 

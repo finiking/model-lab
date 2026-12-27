@@ -5,6 +5,8 @@
 ![Fuxing through Suzhou](../../previews/jiangnan-fuxing.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#jiangnan-fuxing:split) · [中文实测台](https://lab.finiyang.com/#jiangnan-fuxing:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2126571658836381899
+- **Comparison X Post**: https://x.com/FiniYang/status/2127398316841247063
 
 ## Overview
 

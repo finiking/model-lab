@@ -5,6 +5,7 @@
 ![In Your Palm · Recursive 3D Interactive Short Story](../../previews/palm.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#palm) · [中文实测台](https://lab.finiyang.com/#palm)
+- **Original X Post**: https://x.com/FiniYang/status/2135393674867474623
 
 ## Overview
 

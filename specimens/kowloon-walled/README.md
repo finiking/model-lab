@@ -5,6 +5,7 @@
 ![Kowloon Walled City](../../previews/kowloon-walled.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#kowloon-walled:split) · [中文实测台](https://lab.finiyang.com/#kowloon-walled:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2129047851720474944
 
 ## Overview
 

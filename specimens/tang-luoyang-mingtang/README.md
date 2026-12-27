@@ -5,6 +5,7 @@
 ![High Tang Luoyang · Grand Mingtang, Tiantang & Lantern Fleet](../../previews/tang-luoyang-mingtang.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#tang-luoyang-mingtang) · [中文实测台](https://lab.finiyang.com/#tang-luoyang-mingtang)
+- **Original X Post**: https://x.com/FiniYang/status/2133485848889061664
 
 ## Overview
 

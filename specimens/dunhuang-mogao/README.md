@@ -5,6 +5,7 @@
 ![Mogao Nine-Story Pavilion](../../previews/dunhuang-mogao.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#dunhuang-mogao:split) · [中文实测台](https://lab.finiyang.com/#dunhuang-mogao:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2127679677888401629
 
 ## Overview
 

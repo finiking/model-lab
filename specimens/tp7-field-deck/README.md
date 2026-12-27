@@ -5,6 +5,7 @@
 ![TP-7 Field Recorder](../../previews/tp7-field-deck.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#tp7-field-deck) · [中文实测台](https://lab.finiyang.com/#tp7-field-deck)
+- **Original X Post**: https://x.com/FiniYang/status/2122255731411849691
 
 ## Overview
 

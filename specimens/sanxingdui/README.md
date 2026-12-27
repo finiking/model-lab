@@ -5,6 +5,7 @@
 ![Sanxingdui Bronze Sacred Tree](../../previews/sanxingdui.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#sanxingdui:split) · [中文实测台](https://lab.finiyang.com/#sanxingdui:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2127717393275224425
 
 ## Overview
 

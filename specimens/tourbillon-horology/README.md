@@ -5,6 +5,8 @@
 ![Triple-Axis Tourbillon](../../previews/tourbillon-horology.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#tourbillon-horology:split) · [中文实测台](https://lab.finiyang.com/#tourbillon-horology:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2123247940643000717
+- **Comparison X Post**: https://x.com/FiniYang/status/2123261287253864558
 
 ## Overview
 

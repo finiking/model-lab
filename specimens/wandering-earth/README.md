@@ -5,6 +5,8 @@
 ![Planetary Engine](../../previews/wandering-earth.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#wandering-earth:split) · [中文实测台](https://lab.finiyang.com/#wandering-earth:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2126899882183291193
+- **Comparison X Post**: https://x.com/FiniYang/status/2129403453516423182
 
 ## Overview
 

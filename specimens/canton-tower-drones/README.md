@@ -5,6 +5,7 @@
 ![Canton Tower · Pearl River Skyline & 1,800-Drone Show](../../previews/canton-tower-drones.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#canton-tower-drones) · [中文实测台](https://lab.finiyang.com/#canton-tower-drones)
+- **Original X Post**: https://x.com/FiniYang/status/2135692393189937496
 
 ## Overview
 

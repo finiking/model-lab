@@ -5,6 +5,7 @@
 ![Trisolaran First Fleet · Interstellar Dust Wakes](../../previews/trisolaris-first-fleet.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#trisolaris-first-fleet:split) · [中文实测台](https://lab.finiyang.com/#trisolaris-first-fleet:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2130884047325053314
 
 ## Overview
 

@@ -5,6 +5,7 @@
 ![Xuankong Hanging Temple](../../previews/xuankong-temple.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#xuankong-temple:split) · [中文实测台](https://lab.finiyang.com/#xuankong-temple:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2128430165277511744
 
 ## Overview
 

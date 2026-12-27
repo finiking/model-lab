@@ -5,6 +5,7 @@
 ![Forbidden City Corner Tower](../../previews/forbidden-tower.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#forbidden-tower:split) · [中文实测台](https://lab.finiyang.com/#forbidden-tower:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2126224946619888016
 
 ## Overview
 

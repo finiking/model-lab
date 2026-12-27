@@ -5,6 +5,7 @@
 ![Impasto Cape](../../previews/impasto-cape.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#impasto-cape:split) · [中文实测台](https://lab.finiyang.com/#impasto-cape:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2123807667026264561
 
 ## Overview
 

@@ -5,6 +5,7 @@
 ![Chang’an Lantern Festival · NB3 Paper-Cut Theater](../../previews/nb3-changan-papercut.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#nb3-changan-papercut) · [中文实测台](https://lab.finiyang.com/#nb3-changan-papercut)
+- **Original X Post**: https://x.com/FiniYang/status/2131026833366040993
 
 ## Overview
 

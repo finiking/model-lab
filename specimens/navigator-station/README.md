@@ -5,6 +5,8 @@
 ![Navigator International Space Station](../../previews/navigator-station.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#navigator-station) · [中文实测台](https://lab.finiyang.com/#navigator-station)
+- **Original X Post**: https://x.com/FiniYang/status/2129454274044133750
+- **Comparison X Post**: https://x.com/FiniYang/status/2129492154401624361
 
 ## Overview
 

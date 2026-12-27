@@ -5,6 +5,7 @@
 ![Fusang & The Ten Suns · Mythic Eastern World Tree](../../previews/fusang-ten-suns.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#fusang-ten-suns) · [中文实测台](https://lab.finiyang.com/#fusang-ten-suns)
+- **Original X Post**: https://x.com/FiniYang/status/2132044487329493245
 
 ## Overview
 

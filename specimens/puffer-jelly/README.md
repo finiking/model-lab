@@ -5,6 +5,7 @@
 ![Puffer Jelly](../../previews/puffer-jelly.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#puffer-jelly:split) · [中文实测台](https://lab.finiyang.com/#puffer-jelly:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2129611977307643910
 
 ## Overview
 

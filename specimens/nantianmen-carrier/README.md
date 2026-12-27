@@ -5,6 +5,7 @@
 ![Nantianmen Luanniao Aerospace Carrier · Stratospheric Megastructure](../../previews/nantianmen-carrier.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#nantianmen-carrier) · [中文实测台](https://lab.finiyang.com/#nantianmen-carrier)
+- **Original X Post**: https://x.com/FiniYang/status/2132378551211139416
 
 ## Overview
 

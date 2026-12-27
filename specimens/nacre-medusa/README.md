@@ -5,6 +5,7 @@
 ![Pelagic Atlas · Plicate Medusa](../../previews/nacre-medusa.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#nacre-medusa) · [中文实测台](https://lab.finiyang.com/#nacre-medusa)
+- **Original X Post**: https://x.com/FiniYang/status/2129754671460016167
 
 ## Overview
 

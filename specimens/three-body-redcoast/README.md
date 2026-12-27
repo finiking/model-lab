@@ -5,6 +5,7 @@
 ![Red Coast Base & The Droplet](../../previews/three-body-redcoast.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#three-body-redcoast:split) · [中文实测台](https://lab.finiyang.com/#three-body-redcoast:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2128032410897936473
 
 ## Overview
 

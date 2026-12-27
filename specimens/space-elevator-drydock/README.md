@@ -5,6 +5,7 @@
 ![Equatorial Space Elevator & Dyson Drydock](../../previews/space-elevator-drydock.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#space-elevator-drydock:split) · [中文实测台](https://lab.finiyang.com/#space-elevator-drydock:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2130973288642031721
 
 ## Overview
 

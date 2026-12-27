@@ -5,6 +5,7 @@
 ![Harbin Ice-Snow World · Crystal Kingdom & 500m Ice Slide](../../previews/harbin-ice-world.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#harbin-ice-world) · [中文实测台](https://lab.finiyang.com/#harbin-ice-world)
+- **Original X Post**: https://x.com/FiniYang/status/2136392578283286682
 
 ## Overview
 
