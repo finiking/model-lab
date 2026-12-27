@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050914"><link rel="icon" href="data:,">
+<title>广州塔 · 珠江夜色与千架无人机光影大典</title>
+</head>
+<body>
+<canvas id="view" aria-label="广州塔与珠江夜色，拖动环视，滚轮缩放"></canvas>
+<div id="hud">
+<header>
+<div class="mast">
+ <div class="cn"><h1>广州塔</h1><span class="seal">粤</span><i></i><span>珠江夜色与千架无人机大秀</span></div>
+ <div class="en">CANTON TOWER <b>//</b> PEARL RIVER DRONE SPECTACULAR</div>
+</div>
+<div class="tools">
+<button id="sound" title="珠江原声 · M" aria-pressed="false"><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>珠江原声</span><kbd>M</kbd></button>
+<button id="hide" title="隐藏界面 · H"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg><span>隐藏界面</span><kbd>H</kbd></button>
+</div>
+</header>
+<footer>
+<div class="show">
+ <button id="start" title="启幕无人机大秀 · Space">
+  <svg viewBox="0 0 44 44"><circle r="20" cx="22" cy="22" opacity=".32"/><circle id="elapsed" r="20" cx="22" cy="22" pathLength="1" stroke-dasharray="0 1" transform="rotate(-90 22 22)"/><path fill="currentColor" stroke="none" d="M18 14.8 30 22 18 29.2Z"/></svg>
+  <span><strong><em id="actNum"></em><span id="act"></span></strong><small><kbd>SPACE</kbd> 启幕无人机大秀</small></span>
+ </button>
+</div>
+<nav aria-label="视角">
+ <button data-shot="1"><b>01</b>花城远眺</button>
+ <button data-shot="2"><b>02</b>珠江仰望</button>
+ <button data-shot="3"><b>03</b>摩天轮气泡舱</button>
+ <button data-shot="4"><b>04</b>云端俯瞰</button>
+</nav>
+<div class="weather">
+ <button id="cycle" title="切换天色 · T"><kbd>T</kbd><span id="mood"></span></button>
+ <div class="moods">
+  <button data-mood="0" title="珠江霓虹夜"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 10A7.5 7.5 0 0 1 12 3Z"/><path d="M18.3 2v6m-3-3h6M15 9v3m-1.5-1.5h3"/></svg></button>
+  <button data-mood="1" title="珠水晚霞"><svg viewBox="0 0 24 24"><path d="M2 16h20M5 19h14m-11 3h8M6 16a6 6 0 0 1 12 0M12 2v4m-8 1 2 2m14-2-2 2M2 12l1.5.3M22 12l-1.5.3"/></svg></button>
+  <button data-mood="2" title="岭南烟雨"><svg viewBox="0 0 24 24"><path d="M6 15a4.5 4.5 0 1 1 1-9 6 6 0 0 1 11 2 3.5 3.5 0 1 1 0 7M9 14l-2 5m6-5-3 8m7-8-2 5"/></svg></button>
+ </div>
+</div>
+</footer>
+</div>
+<button id="restore" hidden title="显示界面 · H">H</button>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

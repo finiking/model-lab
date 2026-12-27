@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f1ea">
+    <meta
+      name="description"
+      content="An interactive portrait of a gelatinous dwarf pufferfish. An offline three-dimensional material study."
+    >
+    <link rel="icon" href="data:,">
+    <title>Puffer Jelly. — Softform Lab</title>
+  </head>
+  <body>
+    <svg class="glyphs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="i-controls" viewBox="0 0 24 24">
+          <path d="M4 7h9m5 0h2M4 17h2m5 0h9" />
+          <circle cx="15.5" cy="7" r="2.5" />
+          <circle cx="8.5" cy="17" r="2.5" />
+        </symbol>
+        <symbol id="i-poke" viewBox="0 0 24 24">
+          <path
+            d="M8.5 13.8V7.4a1.8 1.8 0 0 1 3.6 0v4.8l1.1-.8a1.9 1.9 0 0 1 2.6.6 1.9 1.9 0 0 1 2.8 1.1c1.6-.4 2.6.7 2.3 2.4l-.7 3.1c-.4 1.8-2 3.1-3.9 3.1h-3.2a5 5 0 0 1-3.6-1.6l-4.4-4.9a1.6 1.6 0 0 1 2.1-2.3l1.3.9Z"
+          />
+          <path d="m4.5 7.1-2-.5M6.2 3.5 5 1.9M10.4 2V.7" />
+        </symbol>
+        <symbol id="i-fizz" viewBox="0 0 24 24">
+          <circle cx="8" cy="15.4" r="4.7" />
+          <circle cx="16" cy="7.2" r="3.2" />
+          <circle cx="18.9" cy="16.5" r="1.4" />
+          <path d="M6.1 14.8c.2-.8.6-1.2 1.3-1.5M15 6.6l.5-.5M5.7 5.1h.1" />
+        </symbol>
+        <symbol id="i-bounce" viewBox="0 0 24 24">
+          <circle cx="16.8" cy="5.8" r="3.3" />
+          <path d="M3.5 17.8c1.4-6.7 3.6-7.6 5.7-3.9l2.6 4.5c.4-3.4 1.1-5.7 2.5-7.7M3 21h17" />
+        </symbol>
+        <symbol id="i-clam" viewBox="0 0 24 24">
+          <path
+            d="M10.1 19.1C6 18.3 2.6 15.6 2.9 12c0-1.3.7-2.3 1.7-2.7-.1-2 1.5-3.7 3.4-3.5.7-2 3.6-2.8 5.1-1.6 1.8-.9 4.1.2 4.3 2.1 2.2.2 3.4 1.9 3.1 3.8 2 3.5-2.2 7.4-6.2 8.9l.5 1.4h-5.3l.6-1.3Z"
+          />
+          <path d="m7 9.3 3.7 7.5m.2-10.4 1 10.2m5.9-6.4-4.4 6.8m1.7-9.5-2.4 8.9" />
+        </symbol>
+        <symbol id="i-mesh" viewBox="0 0 24 24">
+          <path d="m12 2.8 8.1 4.6v9.2L12 21.2l-8.1-4.6V7.4L12 2.8Z" />
+          <path d="m4 7.5 8 4.6 8-4.6M12 12v9M4 16.4l8-13.5 8 13.5-8-4.3-8 4.3Z" />
+        </symbol>
+        <symbol id="i-audio" viewBox="0 0 24 24">
+          <path d="M3.5 9h4l4.6-4v14l-4.6-4h-4V9Z" />
+          <path d="M15.6 8a6 6 0 0 1 0 8m2.8-10.8a10 10 0 0 1 0 13.6" />
+        </symbol>
+        <symbol id="i-muted" viewBox="0 0 24 24">
+          <path d="M3.5 9h4l4.6-4v14l-4.6-4h-4V9Zm12.3.6 5 5m0-5-5 5" />
+        </symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24">
+          <path d="M8 5.5v13m8-13v13" stroke-width="3.4" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="m7.2 4.5 11 7.5-11 7.5V4.5Z" /></symbol>
+        <symbol id="i-reset" viewBox="0 0 24 24">
+          <path d="M4.1 9.1a8.2 8.2 0 1 1 .4 7.4M3.8 3.8v5.7h5.7" />
+        </symbol>
+        <symbol id="i-mouse" viewBox="0 0 24 24">
+          <rect x="6" y="2.5" width="12" height="19" rx="6" />
+          <path d="M12 6.3v3.4" />
+        </symbol>
+        <symbol id="i-wave" viewBox="0 0 26 19">
+          <path d="M1 10h5l2.6-6.7 4.1 13.4 3.6-12 2.4 5.3H25" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="bar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 46 38" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+            <path
+              d="M3.6 22.5C.6 16.6 10.1 13.8 15.9 8.4 21.1 3.5 23.8 1.1 29.7 3.1c4.6 1.5 3.9 5.1 8.4 8.5 5.8 4.3 7 8.1 2.2 11.5-4.5 3.3-10.8 1.1-16.5 5.2-5.7 4.1-15.9 3-20.2-5.8Z"
+            />
+            <path
+              d="M4 22c5 5.8 13.4 5.4 19.2.7 6.3-5.1 13.4-2.7 18.4-6.7M6.8 18.4c5.3 3.5 11.7 1.9 16.5-2.2 4.2-3.7 9.3-4.2 12.5-4.6M12.2 14.2c5.8 1.3 8.8-2.8 12.2-5.2 2.9-2 4.6-2.6 7.4-2.9"
+            />
+          </g>
+        </svg>
+        <span>Softform <b>Lab</b></span>
+      </div>
+      <div class="studio-status">
+        <span class="status-dot"></span><span id="live-state">Studio live</span><span
+          class="header-divider"
+        ></span><span class="mono webgl">WEBGL 2.0</span>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="stage" aria-label="Interactive three-dimensional specimen">
+        <canvas
+          id="studio"
+          aria-label="Pufferfish in a cream photography studio. Poke or drag the fish. Drag the background to orbit."
+          tabindex="0"
+        ></canvas>
+        <div class="masthead">
+          <p class="eyebrow"><span></span>MATERIAL STUDIES <i>/</i> NO. 008</p>
+          <h1>Puffer <em>Jelly<span>.</span></em></h1>
+          <p class="caption-zh" lang="zh-CN">果冻小河豚气球 <span>·</span> 充气膨胀与水晶软刺实测</p>
+        </div>
+        <div class="annotation" id="annotation" aria-hidden="true">
+          <svg viewBox="0 0 75 62">
+            <path d="M3 59 39 5h34" />
+            <circle cx="3" cy="59" r="2.4" />
+          </svg>
+          <div>
+            <span class="annotation-title">Dermal spines</span><span
+              class="annotation-state"
+              id="spine-state"
+            >RECESSED</span>
+          </div>
+        </div>
+        <div class="figure-caption">
+          <div class="figure-id"><span></span> FIG. 08 <i>/</i> <b id="figure-state">AT REST</b></div>
+          <p>Dwarf pufferfish</p>
+        </div>
+        <div class="scale" aria-label="Five centimeter scale">
+          <span class="scale-ticks"></span><span>5 cm</span>
+        </div>
+      </section>
+      <aside class="panel" aria-label="Specimen controls">
+        <div class="card-heading">
+          <h2>Specimen controls</h2>
+          <svg class="icon"><use href="#i-controls" /></svg>
+        </div>
+        <section class="panel-section editions">
+          <div class="section-head"><h3>Colourway</h3><span id="edition-name">Amber Spot</span></div>
+          <div class="swatches" role="group" aria-label="Jewel editions">
+            <button data-colour="amber" title="Amber Spot" aria-label="Amber Spot" aria-pressed="true">
+              <span class="chip amber"><i></i></span><span>Amber</span>
+            </button>
+            <button
+              data-colour="sakura"
+              title="Sakura Pearl"
+              aria-label="Sakura Pearl"
+              aria-pressed="false"
+            >
+              <span class="chip sakura"><i></i></span><span>Sakura</span>
+            </button>
+            <button
+              data-colour="lagoon"
+              title="Lagoon Jelly"
+              aria-label="Lagoon Jelly"
+              aria-pressed="false"
+            >
+              <span class="chip lagoon"><i></i></span><span>Lagoon</span>
+            </button>
+            <button data-colour="milk" title="Milk Matcha" aria-label="Milk Matcha" aria-pressed="false">
+              <span class="chip milk"><i></i></span><span>Milk</span>
+            </button>
+          </div>
+        </section>
+        <section class="panel-section material">
+          <h3>Material</h3>
+          <label class="slider-row" for="inflation"><span>Inflation</span><output id="inflation-value"
+            >0%</output></label>
+          <input id="inflation" type="range" min="0" max="100" value="0" step="1" aria-label="Inflation">
+          <label class="slider-row" for="elasticity"><span>Bounce elasticity</span><output
+              id="elasticity-value"
+            >76%</output></label>
+          <input
+            id="elasticity"
+            type="range"
+            min="20"
+            max="100"
+            value="76"
+            step="1"
+            aria-label="Bounce elasticity"
+          >
+        </section>
+        <section class="panel-section interaction-section">
+          <h3>Interactions</h3>
+          <div class="actions">
+            <button data-act="poke" aria-keyshortcuts="1">
+              <svg class="icon"><use href="#i-poke" /></svg><kbd>1</kbd><span>Poke &amp; Puff</span>
+            </button>
+            <button data-act="deflate" aria-keyshortcuts="2">
+              <svg class="icon"><use href="#i-fizz" /></svg><kbd>2</kbd><span>Deflate Fizz</span>
+            </button>
+            <button data-act="bounce" aria-keyshortcuts="3">
+              <svg class="icon"><use href="#i-bounce" /></svg><kbd>3</kbd><span>Toss &amp; Bounce</span>
+            </button>
+            <button data-act="feed" aria-keyshortcuts="4 Space">
+              <svg class="icon"><use href="#i-clam" /></svg><kbd>4</kbd><span>Feed Clam</span>
+            </button>
+          </div>
+        </section>
+        <section class="panel-section playback">
+          <h3>Playback</h3>
+          <div class="play-tools">
+            <button id="half" aria-pressed="false" title="Half speed">
+              <strong>½</strong><span>½ speed</span>
+            </button>
+            <button id="mesh" aria-pressed="false" title="Show mesh">
+              <svg class="icon"><use href="#i-mesh" /></svg><span>Show mesh</span>
+            </button>
+            <button id="sound" aria-pressed="true" title="Sound (M)" aria-keyshortcuts="M">
+              <svg class="icon"><use href="#i-audio" /></svg><span>Sound</span>
+            </button>
+            <button id="pause" aria-pressed="false" title="Pause simulation">
+              <svg class="icon"><use href="#i-pause" /></svg><span>Pause</span>
+            </button>
+            <button id="reset" title="Reset study">
+              <svg class="icon"><use href="#i-reset" /></svg><span>Reset</span>
+            </button>
+          </div>
+        </section>
+      </aside>
+    </main>
+    <footer class="foot">
+      <div class="instructions">
+        <svg class="icon"><use href="#i-mouse" /></svg><span>Poke to inflate</span><i>·</i><span>Grab
+          &amp; toss to bounce</span><i>·</i><span>Drag studio to orbit</span>
+      </div>
+      <div class="telemetry" aria-label="Live specimen telemetry">
+        <svg class="icon"><use href="#i-wave" /></svg><span><b id="fps">60</b> FPS</span><i></i><span
+        >Inflation <b id="tele-inflation">0%</b></span><i></i><span>Spines erect <b id="tele-spines"
+          >0</b></span>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

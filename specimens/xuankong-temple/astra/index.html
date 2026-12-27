@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161c1b">
+<meta name="description" content="恒山悬空寺交互式建筑剖面，观察金龙峡绝壁、凌空栈道与二十七根悬臂飞梁。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23222926'/%3E%3Cpath d='M5 24Q16 25 24 10Q32 25 43 24L36 28H12ZM11 36H37M16 28V36M32 28V36' stroke='%23d8bb80' fill='none' stroke-width='2'/%3E%3C/svg%3E">
+<title>恒山悬空寺 · Xuankong Cliff Mechanics</title>
+</head>
+<body>
+<main id="exhibit" data-view="hero" data-weather="dusk">
+  <canvas id="scene" aria-label="可旋转的恒山悬空寺三维建筑剖面" tabindex="0"></canvas>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <div class="identity">
+      <svg class="museum-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="3"/><path d="M6 19c5 1 9-2 14-9 5 7 9 10 14 9l-5 3H11ZM9 26c5 0 7-2 11-5 4 3 6 5 11 5l-3 2H12ZM12 32h16M15 28v4m10-4v4M16 22v3m8-3v3M19 8h2"/></svg>
+      <div class="brand"><span>CLIFF MECHANICS</span><small>中国古建力学图志</small></div>
+    </div>
+    <div class="top-tools">
+      <div class="climate-controls" role="group" aria-label="山地气候（快捷键 3）">
+        <button class="weather active" data-weather="dusk" aria-pressed="true" title="云海暮光 · 快捷键 3"><i data-icon="sun"></i><span>云海暮光</span></button>
+        <button class="weather" data-weather="snow" aria-pressed="false" title="绝壁飞雪 · 快捷键 3"><i data-icon="snow"></i><span>绝壁飞雪</span></button>
+        <button class="weather" data-weather="night" aria-pressed="false" title="山岚夜灯 · 快捷键 3"><i data-icon="moon"></i><span>山岚夜灯</span></button>
+      </div>
+      <button id="audio" aria-pressed="false" title="峡谷原声 (M)"><i data-icon="sound"></i><span>峡谷原声</span><kbd>M</kbd></button>
+    </div>
+  </header>
+  <section class="title-block" aria-label="建筑档案">
+    <div class="location"><span class="goldline"></span>山西浑源<span class="slash">/</span>金龙峡绝壁</div>
+    <div class="title-line"><h1>恒山悬空寺</h1><span class="stamp" aria-hidden="true">恒<br>岳</span></div>
+    <div class="latin-title">Xuankong Hanging Temple</div>
+    <div class="subtitle">绝壁插梁木构解剖</div>
+    <div class="telemetry">
+      <div><span class="value">50<small>m</small></span><label>悬置高度</label></div>
+      <div><span class="value">27<small>根</small></span><label>悬臂插梁</label></div>
+      <div><span class="value">1<span class="ratio">:</span>100</span><label>崖壁比例</label></div>
+    </div>
+  </section>
+  <div class="hero-label" id="pavilion-label"><span class="marker"></span><span class="label-rule"></span><span>三教殿 <small>SANJIAO HALL</small></span></div>
+  <div id="detail-label"><div class="eyebrow">CANTILEVER DETAIL</div><h2>半插飞梁为基</h2><p>铁杉横梁入岩，承托凌空楼阁。</p></div>
+  <svg id="leaders" aria-hidden="true"></svg>
+  <section id="callouts" aria-label="结构拆解标注"></section>
+  <aside class="section-plate" aria-label="飞梁受力剖面图">
+    <div class="plate-heading"><span class="section-symbol">A—A</span><span>飞梁受力剖面</span><i data-icon="section"></i></div>
+    <svg class="section-drawing" viewBox="0 0 185 69" fill="none" aria-label="崖壁、插梁与立木的剖面示意">
+      <defs><pattern id="hatch" width="5.5" height="5.5" patternUnits="userSpaceOnUse"><path d="M-2 2l4-4M0 5.5l5.5-5.5m-2 7.5l4-4" stroke="currentColor" stroke-width=".5" opacity=".49"/></pattern></defs>
+      <path d="M6 5h45l-3 10 5 5-4 8 3 6-4 9 2 9-5 12H6z" fill="url(#hatch)"/>
+      <path d="M51 5l-3 10 5 5-4 8 3 6-4 9 2 9-5 12M50 45h95" stroke="currentColor" stroke-width="1"/>
+      <path d="M25 37h120v5H25zM57 34h83v3H57z" fill="#c2a36f" fill-opacity=".17" stroke="#d1b47c" stroke-width="1.1"/>
+      <path d="M123 42v21m3-21v21M65 33V17m3 16V17m51 16V17m3 16V17M57 17h76M62 15q17-2 32-13 18 12 34 13" stroke="currentColor" stroke-width=".9"/>
+      <path d="M70 23v7m-2-3 2 3 2-3m29-4v7m-2-3 2 3 2-3M111 39H41m4-2-4 2 4 2" stroke="#e0b670"/>
+      <path d="M156 17v26m-3-26h6m-6 26h6" stroke="currentColor" opacity=".6" stroke-width=".7"/>
+      <text x="162" y="32" font-size="7" fill="currentColor" font-family="monospace">F↓</text>
+    </svg>
+    <div class="plate-caption"><span>岩体</span><b></b><span>铁杉插梁</span><b></b><span>立木</span></div>
+  </aside>
+  <div class="scale-widget"><span id="compass"><i data-icon="compass"></i></span><div><span id="scale-legend">1:100</span><span class="scale-rule"></span></div></div>
+  <footer class="foot">
+    <div class="dock" role="group" aria-label="参观控制">
+      <div class="view-group">
+        <button class="view active" data-view="hero" aria-pressed="true"><i data-icon="mountain"></i><span>绝壁全景<small>OVERVIEW</small></span><kbd>1</kbd></button>
+        <button class="view" data-view="detail" aria-pressed="false"><i data-icon="detail"></i><span>飞梁栈道特写<small>BEAM DETAIL</small></span><kbd>2</kbd></button>
+        <button class="view" data-view="explode" aria-pressed="false"><i data-icon="layers"></i><span>悬臂力学拆解<small>EXPLODED VIEW</small></span><kbd>4</kbd></button>
+      </div>
+      <span class="dock-divider"></span>
+      <button id="stress" aria-pressed="false"><i data-icon="flow"></i><span>受力流线演示<small>LOAD PATH</small></span><kbd>Space</kbd></button>
+    </div>
+    <div class="bottom-meta"><span class="live"><b></b><span id="live-climate">云海暮光</span><span class="micro-sep">/</span><span id="live-view">全景观测</span></span><span class="gestures"><i data-icon="mouse"></i>拖动旋转<span>·</span>滚轮缩放</span><span class="edition">1:100 CLIFF MECHANICS</span></div>
+  </footer>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body></html>

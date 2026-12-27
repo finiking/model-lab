@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#080f18" />
+    <link rel="icon" href="data:," />
+    <title>红岸基地 · Red Coast Base | 三体档案馆</title>
+  </head>
+  <body>
+    <main id="exhibit" data-weather="broadcast" data-view="hero">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div id="world" aria-label="可旋转的红岸基地三维工程剖面模型"></div>
+      <header class="masthead">
+        <div class="brand">
+          <svg viewBox="0 0 38 38" fill="none" aria-hidden="true">
+            <path
+              d="M3 30 18.8 3 35 30H3Z"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="M9 26 19 9l10 17M14 25l5-9 5 9M1 34h36"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <circle cx="19" cy="24" r="2" fill="currentColor" /></svg
+          ><strong>三体档案馆</strong><i></i><span>THE THREE-BODY ARCHIVE</span>
+        </div>
+        <div class="system">
+          <span class="online"><b></b> SYSTEM ONLINE</span><i></i
+          ><button id="sound" aria-pressed="false" title="M · 切换红岸原声">
+            <svg class="icon"><use href="#i-audio" /></svg><span>红岸原声</span
+            ><kbd>M</kbd>
+          </button>
+        </div>
+      </header>
+      <section class="atmosphere" aria-label="切换展览气象">
+        <div class="weather-label">ATMOSPHERE <kbd>3</kbd></div>
+        <div class="weather-tabs">
+          <button data-weather="broadcast" aria-pressed="true">
+            <svg class="icon"><use href="#i-sun" /></svg>太阳发射</button
+          ><button data-weather="blizzard" aria-pressed="false">
+            <svg class="icon"><use href="#i-snow" /></svg>极夜暴雪</button
+          ><button data-weather="droplet" aria-pressed="false">
+            <svg class="icon"><use href="#i-drop" /></svg>水滴降临
+          </button>
+        </div>
+      </section>
+      <aside class="catalog">
+        <div class="accession">
+          <span class="bars"></span> COLLECTION 01
+          <span class="slash">/</span> 工程档案
+        </div>
+        <h1>
+          RED COAST<br />
+          BASE<span class="title-dot">.</span>
+        </h1>
+        <h2>红岸基地 <span>·</span> 雷达峰</h2>
+        <div class="rule"><b></b></div>
+        <p class="description">
+          三体 · 红岸基地与水滴探测器<br /><span
+            >大兴安岭深空发射设施垂直剖面</span
+          >
+        </p>
+        <div class="scale-tag">
+          <strong>1:200</strong><span>THREE-BODY SCI-FI DIORAMA</span>
+        </div>
+        <section class="telemetry" aria-label="实时遥测">
+          <div class="panel-heading">
+            <span><i></i>实时遥测</span><small>TELEMETRY</small>
+          </div>
+          <div class="readout">
+            <span>发射频率</span><output>12,000 <em>MHz</em></output>
+          </div>
+          <div class="readout">
+            <span>输出功率</span><output>25 <em>MW</em></output>
+          </div>
+          <div class="readout">
+            <span>水滴距离</span><output id="distance">32.8 <em>m</em></output>
+          </div>
+          <div class="readout">
+            <span>警戒状态</span
+            ><output class="alert"
+              ><b></b><span id="alert">监测中</span></output
+            >
+          </div>
+          <div class="signal">
+            <div><span>信号波形</span><small>TX / 01</small></div>
+            <canvas
+              id="signal"
+              width="492"
+              height="66"
+              aria-label="射频信号波形"
+            ></canvas>
+          </div>
+        </section>
+      </aside>
+      <div id="annotations" aria-hidden="true">
+        <svg id="leaders"></svg>
+        <div id="labels"></div>
+      </div>
+      <div class="orientation" aria-hidden="true">
+        <svg viewBox="0 0 44 42">
+          <path
+            d="m20 27 17 6M20 27 7 34M20 27V7"
+            fill="none"
+            stroke="#738b9d"
+          />
+          <path d="m20 27 17 6" stroke="#e99a60" />
+          <circle cx="20" cy="27" r="2" fill="#b0c1cf" />
+          <g fill="#8ca3b5" font-size="6" font-family="monospace">
+            <text x="37" y="37">X</text>
+            <text x="2" y="38">Z</text>
+            <text x="18" y="6">Y</text>
+          </g></svg
+        ><span>1 : 200</span>
+      </div>
+      <div id="transmission" role="status"></div>
+      <footer>
+        <nav class="dock" aria-label="展示操作">
+          <button data-view="hero" aria-pressed="true">
+            <span class="control-icon"
+              ><svg class="icon"><use href="#i-peak" /></svg></span
+            ><span class="action-label"
+              ><strong>雷达峰全景</strong><small>SUMMIT OVERVIEW</small></span
+            ><kbd>1</kbd>
+          </button>
+          <button data-view="detail" aria-pressed="false">
+            <span class="control-icon"
+              ><svg class="icon"><use href="#i-target" /></svg></span
+            ><span class="action-label"
+              ><strong>水滴与发射台特写</strong
+              ><small>PROBE DETAIL</small></span
+            ><kbd>2</kbd>
+          </button>
+          <button data-view="explode" aria-pressed="false">
+            <span class="control-icon"
+              ><svg class="icon"><use href="#i-layer" /></svg></span
+            ><span class="action-label"
+              ><strong>三层工程拆解</strong><small>EXPLODED VIEW</small></span
+            ><kbd>4</kbd>
+          </button>
+          <button id="fire">
+            <span class="control-icon"
+              ><svg class="icon"><use href="#i-radio" /></svg></span
+            ><span class="action-label"
+              ><strong>发射红岸电波</strong><small>TRANSMIT SIGNAL</small></span
+            ><kbd>SPACE</kbd>
+          </button>
+        </nav>
+        <div class="footline">
+          <span class="location"
+            ><svg class="icon"><use href="#i-pin" /></svg> 大兴安岭
+            <b>/</b> GREATER KHINGAN RANGE</span
+          ><span class="instructions"
+            ><svg class="icon"><use href="#i-orbit" /></svg> 拖动环绕
+            <b>·</b> 滚轮缩放</span
+          ><span class="plate">RCB — 001 <b>/</b> SECTION A–A</span>
+        </div>
+      </footer>
+    </main>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+    >
+      <defs>
+        <symbol id="i-peak" viewBox="0 0 24 24">
+          <path d="m2 19 8-13 5 8 2-3 5 8H2Z M7 11l3 2 2-2" />
+        </symbol>
+        <symbol id="i-target" viewBox="0 0 24 24">
+          <path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5" />
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 5v2m0 10v2M5 12h2m10 0h2" />
+        </symbol>
+        <symbol id="i-layer" viewBox="0 0 24 24">
+          <path d="m2 8 10-5 10 5-10 5L2 8Zm0 5 10 5 10-5M2 17l10 5 10-5" />
+        </symbol>
+        <symbol id="i-radio" viewBox="0 0 24 24">
+          <circle cx="12" cy="9" r="1.7" />
+          <path
+            d="m9 21 3-10 3 10m-5-3h4M8 5a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8M5 2a10 10 0 0 0 0 14M19 2a10 10 0 0 1 0 14"
+          />
+        </symbol>
+        <symbol id="i-audio" viewBox="0 0 24 24">
+          <path d="M2 10v4m4-8v12m4-15v18m4-15v12m4-10v8m4-6v4" />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M20 4l-2 2M6 18l-2 2"
+          />
+        </symbol>
+        <symbol id="i-snow" viewBox="0 0 24 24">
+          <path
+            d="M12 2v20M3.4 7l17.2 10M3.4 17 20.6 7M9 4l3 2 3-2m-6 16 3-2 3 2M4 10l3-1V6m10 0v3l3 1M4 14l3 1v3m10 0v-3l3-1"
+          />
+        </symbol>
+        <symbol id="i-drop" viewBox="0 0 24 24">
+          <path
+            d="M12 2c-1.5 4.5-7 9.7-7 13a7 7 0 0 0 14 0c0-3.4-5.5-8.6-7-13Z"
+          />
+          <path d="M9 16c0 1.5 1.2 2.5 2.5 2.5" />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+          <path d="M19 10c0 6-7 11-7 11S5 16 5 10a7 7 0 1 1 14 0Z" />
+          <circle cx="12" cy="10" r="2" />
+        </symbol>
+        <symbol id="i-orbit" viewBox="0 0 24 24">
+          <ellipse
+            cx="12"
+            cy="12"
+            rx="10"
+            ry="5"
+            transform="rotate(-28 12 12)"
+          />
+          <circle cx="12" cy="12" r="1.5" />
+        </symbol>
+      </defs>
+    </svg>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

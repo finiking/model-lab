@@ -1,0 +1,42 @@
+:root{color-scheme:dark;--gold:#ffda97;--side:clamp(24px,3.4vw,68px);font-family:Baskerville,"Times New Roman",serif;color:#fff2de;background:#0d0f20}
+*{box-sizing:border-box;user-select:none}
+html,body,#hud,#view,#veil{position:fixed;inset:0;margin:0;width:100%;height:100%;overflow:hidden}
+#view{touch-action:none;cursor:grab;display:block;outline:0}
+#view:active{cursor:grabbing}
+#hud{pointer-events:none;background:linear-gradient(180deg,#06061457,transparent 17%,transparent 75%,#09061128 83%,#080713bc);text-shadow:0 2px 10px #140c11cc;transition:opacity .42s}
+#hud.hidden{opacity:0;visibility:hidden}
+header,footer{position:absolute;left:var(--side);right:var(--side);display:flex;justify-content:space-between;align-items:center}
+header{top:clamp(24px,4.45vh,58px);align-items:flex-start}
+footer{bottom:clamp(24px,4.4vh,54px)}
+#identity,.tools,nav,button,.season{display:flex;align-items:center}
+#seal{width:37px;color:#ffdbb3;margin-right:16px;filter:drop-shadow(0 2px 6px #22091540)}
+h1{font:500 32px/1.04 "Songti SC","STSong","SimSun",serif;letter-spacing:.24em;margin:0 0 10px}
+.latin{font:10px/1 "Times New Roman",serif;letter-spacing:2.8px}
+.latin span{color:var(--gold);margin:0 1px}
+button{font:inherit;outline-offset:4px;cursor:pointer;pointer-events:auto;background:none;border:0;padding:0;color:inherit;justify-content:center;text-shadow:inherit;transition:color .24s,opacity .24s,background .24s;white-space:nowrap}
+button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1px 4px #06030b70)}
+.tools button,#seasons button{width:36px;height:36px;border-radius:50%}
+.tools{gap:9px}
+.tools button:hover,#seasons button:hover{background:#fff2cb1c;color:white}
+.tools i{width:1px;height:19px;background:#fff5d959;display:block;margin:0 6px}
+#audio{width:auto;padding:0 9px;gap:9px;border-radius:22px}
+#audio span,#season-name{font:11px/1.1 "Times New Roman",serif;letter-spacing:1.9px;text-transform:uppercase}
+#release[aria-pressed=true],#audio[aria-pressed=true]{color:var(--gold)}
+#presets{gap:clamp(16px,2.7vw,56px)}
+#presets button{gap:10px;opacity:.75;position:relative;height:41px;font-size:16px;letter-spacing:.42px}
+#presets b{color:var(--gold);font:12px/1 "Times New Roman",serif;letter-spacing:1px}
+#presets [aria-pressed=true],#presets button:hover{opacity:1;color:var(--gold)}
+#presets button:before{position:absolute;content:"";height:1px;background:linear-gradient(to right,#eecd91 0%,#eecd91b0 72%,#eecd9138 100%);left:3px;right:0;bottom:0;transform:scaleX(0);transform-origin:left;transition:transform .42s}
+#presets button:after{content:"";width:5px;height:5px;transform:rotate(45deg);background:var(--gold);position:absolute;bottom:-2px;left:1px;opacity:0}
+#presets [aria-pressed=true]:before{transform:scaleX(1)}
+#presets [aria-pressed=true]:after{opacity:1}
+#seasons{gap:7px}
+#seasons button{opacity:.77;border:1px solid transparent}
+#seasons button[aria-pressed=true]{color:var(--gold);border-color:#fdd696af;opacity:1;background:#ffdfae13}
+#season-name{margin-right:20px;font-size:11px;letter-spacing:1.7px}
+#veil{display:grid;align-content:center;justify-items:center;background:#121324;color:#f9d49c;transition:opacity .68s;pointer-events:none;font:26px "Songti SC",serif}
+#veil small{letter-spacing:5px;margin-top:12px;font:10px Georgia,serif;letter-spacing:5px}
+#veil.ready{opacity:0}
+@media(max-width:1050px){#season-name{display:none}#presets button{font-size:14px}}
+@media(max-width:760px){#presets button:not([aria-pressed=true]) span{display:none}#presets button{gap:6px}#presets{gap:20px}.tools{gap:3px}#seasons{gap:1px}#audio span,.tools i{display:none}#seal{width:28px;margin-right:10px}h1{font-size:24px;margin-bottom:6px}.latin{font-size:8px;letter-spacing:2px}}
+@media(max-width:490px){#full{display:none}:root{--side:17px}#presets{gap:16px}#presets b{font-size:13px}#presets button span{display:none}#seasons{gap:5px}}

@@ -1,0 +1,347 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0e14;
+  color: #f3ece0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#scene-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.callout-svg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.callout-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 14;
+}
+
+.hud-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Top-Left Museum Header */
+.hud-header {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 16px 10px;
+  background: linear-gradient(135deg, rgba(16, 14, 13, 0.78), rgba(24, 19, 16, 0.64));
+  border: 1px solid rgba(212, 169, 102, 0.32);
+  border-left: 3px solid #c9462c;
+  border-radius: 6px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
+  max-width: 440px;
+}
+
+.hud-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  color: #d9b174;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hud-title {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #faf3e6;
+  line-height: 1.22;
+}
+
+.hud-telemetry {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+  font-size: 11px;
+  color: rgba(235, 224, 206, 0.84);
+}
+
+.telemetry-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.telemetry-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e09c4a;
+  box-shadow: 0 0 6px rgba(224, 156, 74, 0.7);
+}
+
+.telemetry-val {
+  color: #f3cf8b;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Top-Right Climate & Audio Pills */
+.hud-top-right {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(15, 14, 13, 0.74);
+  border: 1px solid rgba(212, 169, 102, 0.28);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+}
+
+.hud-pill {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(242, 232, 214, 0.78);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.hud-pill:hover {
+  color: #fff6e6;
+  background: rgba(217, 177, 116, 0.14);
+}
+
+.hud-pill.active {
+  color: #1a120b;
+  background: linear-gradient(135deg, #e7be7c, #c98f46);
+  border-color: rgba(255, 233, 192, 0.5);
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(209, 145, 68, 0.35);
+}
+
+.audio-pill {
+  background: rgba(15, 14, 13, 0.74);
+  border: 1px solid rgba(212, 169, 102, 0.3);
+  backdrop-filter: blur(10px);
+  padding: 8px 13px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+}
+
+.audio-pill.active {
+  color: #fff3dd;
+  background: linear-gradient(135deg, rgba(188, 63, 39, 0.88), rgba(145, 42, 24, 0.88));
+  border-color: rgba(244, 185, 118, 0.55);
+}
+
+.key-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f3cf8b;
+  border: 1px solid rgba(217, 177, 116, 0.32);
+}
+
+.hud-pill.active .key-badge,
+.dock-btn.active .key-badge {
+  background: rgba(24, 15, 8, 0.22);
+  color: #1a1109;
+  border-color: rgba(24, 15, 8, 0.25);
+}
+
+.audio-pill.active .key-badge {
+  background: rgba(255, 243, 221, 0.18);
+  color: #fff3dd;
+  border-color: rgba(255, 243, 221, 0.35);
+}
+
+/* Bottom Control Dock */
+.hud-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: rgba(14, 13, 12, 0.8);
+  border: 1px solid rgba(212, 169, 102, 0.32);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.dock-btn {
+  appearance: none;
+  border: 1px solid rgba(212, 169, 102, 0.18);
+  background: rgba(34, 29, 25, 0.55);
+  color: rgba(245, 236, 222, 0.88);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.dock-btn:hover {
+  background: rgba(217, 177, 116, 0.16);
+  border-color: rgba(217, 177, 116, 0.45);
+  color: #fff8eb;
+}
+
+.dock-btn.active {
+  background: linear-gradient(135deg, #e7be7c, #c88d42);
+  color: #191109;
+  border-color: rgba(255, 236, 198, 0.6);
+  font-weight: 700;
+  box-shadow: 0 3px 14px rgba(212, 149, 68, 0.38);
+}
+
+.dock-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(212, 169, 102, 0.24);
+  margin: 0 2px;
+}
+
+.dock-btn.stress-active {
+  background: linear-gradient(135deg, rgba(214, 124, 38, 0.92), rgba(182, 62, 34, 0.92));
+  color: #fff7e8;
+  border-color: rgba(255, 212, 134, 0.65);
+  font-weight: 700;
+  box-shadow: 0 0 16px rgba(226, 136, 44, 0.42);
+}
+
+.dock-btn.stress-active .key-badge {
+  background: rgba(255, 245, 225, 0.2);
+  color: #fff7e8;
+  border-color: rgba(255, 245, 225, 0.35);
+}
+
+/* CAD Structural Callout Cards (Explode Mode) */
+.callout-card {
+  position: fixed;
+  width: 228px;
+  padding: 8px 11px 9px;
+  background: linear-gradient(135deg, rgba(16, 15, 14, 0.86), rgba(26, 21, 17, 0.78));
+  border: 1px solid rgba(219, 174, 102, 0.44);
+  border-radius: 6px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+  transition: opacity 0.25s ease;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.callout-card.left {
+  border-right: 3px solid #dfb165;
+}
+
+.callout-card.right {
+  border-left: 3px solid #dfb165;
+}
+
+.callout-card.visible {
+  visibility: visible;
+}
+
+.callout-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.callout-title {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fae8c8;
+  letter-spacing: 0.04em;
+}
+
+.callout-code {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(219, 174, 102, 0.16);
+  color: #e6bf7a;
+  border: 1px solid rgba(219, 174, 102, 0.34);
+  flex-shrink: 0;
+}
+
+.callout-sub {
+  font-size: 11px;
+  line-height: 1.38;
+  color: rgba(235, 225, 208, 0.84);
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111b1d"><link rel="icon" href="data:,"><title>Kowloon Walled City — Strata 城市剖面档案</title></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true"><defs>
+<symbol id="i-mark" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m4 11 12-7 12 7-12 7z"/><path d="m4 16 12 7 12-7M4 21l12 7 12-7"/><path d="m10 8 12 7"/></g></symbol>
+<symbol id="i-hero" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol id="i-detail" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M7 16v-5l5-4 5 4v5m-6 0v-4h2v4"/></symbol>
+<symbol id="i-explode" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="m21.4 2.7-1.2.2-5.4 4.5-9.3-1.8-1.7 1.5 7.7 3.6-4.9 5.1-3.5-.4-1.3 1.2 4.8 2.1 2.1 3.4 1.2-1.1-.2-3 5-4.8 3.4 7.5 1.5-1.6-1.6-8.9 3.4-4.7z"/></symbol>
+<symbol id="i-rain" viewBox="0 0 24 24"><path d="M5 14a4 4 0 0 1 0-8 5.2 5.2 0 0 1 9.7-.5A4.4 4.4 0 0 1 17.6 14M7 16l-2 4m7-4-2 4m7-4-2 4"/></symbol>
+<symbol id="i-dusk" viewBox="0 0 24 24"><path d="M2 16h20M5 20h14m-12-5a5 5 0 0 1 10 0M12 3v3M3 8l2 2m14 0 2-2M2 13h2m16 0h2"/></symbol>
+<symbol id="i-typhoon" viewBox="0 0 24 24"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a3 3 0 0 0 2-5M4 16h10a3 3 0 1 1-3 3"/></symbol>
+<symbol id="i-audio" viewBox="0 0 24 24"><path d="M2 10v4m4-7v10m4-14v18m4-16v14m4-11v8m4-6v4"/></symbol>
+<symbol id="i-drag" viewBox="0 0 24 24"><path d="M3 12c0-3 4-5 9-5s9 2 9 5-4 5-9 5m-7-2-2-3 4-1"/><circle cx="12" cy="12" r="1.5"/></symbol>
+</defs></svg>
+<main id="exhibit" data-view="hero" data-weather="rain">
+<div class="paper" aria-hidden="true"></div>
+<canvas id="scene" aria-label="可旋转的九龙城寨三维城市剖面模型"></canvas>
+<header class="mast hud"><div class="brand"><span class="brandmark"><svg><use href="#i-mark"/></svg></span><b>STRATA</b><span class="brandline"></span><span class="archive">城市剖面档案<small>URBAN SECTION ARCHIVE</small></span></div>
+<div class="mast-right"><span class="accession">HONG KONG COLLECTION <i>/</i> <strong>HK–009</strong></span><button class="sound" id="sound" aria-pressed="false" title="M · 城寨原声"><svg><use href="#i-audio"/></svg>城寨原声 <kbd>M</kbd></button></div></header>
+<section class="placard hud">
+<div class="kicker"><b></b> <span id="plate">PLATE 09</span><i>/</i><span id="plate-en">URBAN ARCHAEOLOGY</span></div>
+<h1>Kowloon<br><em>Walled City</em></h1>
+<h2>九龙城寨</h2>
+<div class="scale-type"><span>1:150</span> URBAN LABYRINTH CUTAWAY</div>
+<p class="subtitle" id="sub">立体迷宫与启德客机</p>
+<p class="note" id="note">铁笼外的霓虹，天井下的街市。<br>沿一道剖面，走进八十年代的九龙。</p>
+<div class="readings"><div><span class="metric-name">居住密度</span><strong>125 <small>万/km²</small></strong></div><div><span class="metric-name">进近高度</span><strong>18 <small>m</small></strong></div><div><span class="metric-name">当前气候</span><strong id="met-weather">霓虹雨夜</strong></div></div>
+</section>
+<section class="climate hud" aria-label="展览气候"><div class="micro climate-title"><span>大气环境</span><i></i> ATMOSPHERE <kbd>3</kbd></div><div class="climate-pills">
+<button data-climate="rain" aria-pressed="true"><svg><use href="#i-rain"/></svg>霓虹雨夜</button>
+<button data-climate="dusk" aria-pressed="false"><svg><use href="#i-dusk"/></svg>维港暮霞</button>
+<button data-climate="typhoon" aria-pressed="false"><svg><use href="#i-typhoon"/></svg>台风骤雨</button></div></section>
+<div class="plan hud"><div class="micro"><b class="dot"></b> 剖切定位 <i></i> SECTION A–A′</div><div class="planrow"><svg id="planmap" viewBox="0 0 150 72" aria-label="城寨平面切线"></svg><div class="plantext">KOWLOON CITY<small>22°19′ N<br>114°11′ E</small></div></div></div>
+<svg id="leaders" aria-hidden="true"></svg><div id="labels"></div>
+<div class="locator" id="locator"><span></span><b>RWY 13</b><small>启德进近航线</small></div>
+<div class="navigation-hint"><svg><use href="#i-drag"/></svg>拖动旋转 <i></i> 滚轮缩放</div>
+<footer class="dock hud"><div class="dock-index"><span class="dot"></span><div>观察视角<small>VIEW CONTROL</small></div></div>
+<nav aria-label="观察视角"><button data-mode="hero" aria-pressed="true"><svg><use href="#i-hero"/></svg><span>城寨全景<small>Overview</small></span><kbd>1</kbd></button>
+<button data-mode="detail" aria-pressed="false"><svg><use href="#i-detail"/></svg><span>暗巷与客机特写<small>Alley detail</small></span><kbd>2</kbd></button>
+<button data-mode="explode" aria-pressed="false"><svg><use href="#i-explode"/></svg><span>立体迷宫拆解<small>Exploded view</small></span><kbd>4</kbd></button></nav>
+<button id="fly"><svg><use href="#i-plane"/></svg><span>启德客机掠顶<small id="flight-label">Trigger flyover</small></span><kbd>SPACE</kbd></button></footer>
+<div id="progress" class="hud"><label for="spread">剖层间距</label><input id="spread" type="range" min="0" max="100" value="100"><output for="spread">100%</output></div>
+</main><script type="module" src="/src/main.ts"></script></body></html>

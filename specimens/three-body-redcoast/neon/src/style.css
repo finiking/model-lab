@@ -1,0 +1,394 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-glass: rgba(8, 12, 20, 0.72);
+  --bg-glass-strong: rgba(10, 15, 24, 0.86);
+  --border-subtle: rgba(190, 210, 235, 0.16);
+  --border-accent: rgba(255, 118, 64, 0.55);
+  --text-primary: #eef3fa;
+  --text-secondary: rgba(206, 220, 238, 0.74);
+  --text-muted: rgba(170, 188, 212, 0.54);
+  --amber: #ff9d42;
+  --crimson: #ff4536;
+  --cyan: #67d8ff;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050811;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#scene-canvas:active {
+  cursor: grabbing;
+}
+
+/* ── Top-Left Museum Header ── */
+.hud-header {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  z-index: 20;
+  pointer-events: none;
+  padding: 11px 16px 12px 16px;
+  background: linear-gradient(135deg, rgba(8, 13, 22, 0.78), rgba(10, 16, 28, 0.52));
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid var(--crimson);
+  border-radius: 6px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+}
+
+.hud-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--amber);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.hud-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f4f7fc;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.hud-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.tele-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tele-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--crimson);
+  box-shadow: 0 0 8px rgba(255, 69, 54, 0.9);
+  display: inline-block;
+}
+
+.tele-sep {
+  color: rgba(180, 200, 225, 0.25);
+}
+
+.tele-alert {
+  color: var(--amber);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.tele-alert.is-transmitting {
+  color: #ff5847;
+  text-shadow: 0 0 10px rgba(255, 69, 54, 0.65);
+}
+
+/* ── Top-Right Atmosphere Pills ── */
+.hud-modes {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.pill-btn:hover {
+  border-color: rgba(255, 165, 90, 0.5);
+  color: #ffffff;
+  background: rgba(16, 24, 38, 0.85);
+}
+
+.pill-btn.active {
+  border-color: var(--border-accent);
+  background: linear-gradient(135deg, rgba(165, 48, 30, 0.34), rgba(20, 28, 44, 0.86));
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 92, 54, 0.22);
+}
+
+.pill-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(190, 210, 235, 0.35);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.pill-btn.active .pill-led {
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+}
+
+.pill-audio {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.pill-audio.active {
+  border-color: rgba(103, 216, 255, 0.6);
+  background: linear-gradient(135deg, rgba(24, 96, 128, 0.35), rgba(14, 22, 36, 0.86));
+  box-shadow: 0 0 14px rgba(103, 216, 255, 0.2);
+}
+
+.audio-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.audio-bars i {
+  display: block;
+  width: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  opacity: 0.6;
+}
+
+.audio-bars i:nth-child(1) { height: 4px; }
+.audio-bars i:nth-child(2) { height: 9px; }
+.audio-bars i:nth-child(3) { height: 6px; }
+
+.pill-audio.active .audio-bars i {
+  opacity: 1;
+  background: var(--cyan);
+}
+
+/* ── Bottom Floating Control Dock ── */
+.hud-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.48);
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.dock-btn kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #dce7f5;
+}
+
+.dock-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.dock-btn.active {
+  background: linear-gradient(135deg, rgba(255, 145, 64, 0.2), rgba(255, 76, 52, 0.14));
+  border-color: rgba(255, 140, 68, 0.55);
+  color: #ffffff;
+}
+
+.dock-btn.active kbd {
+  background: rgba(255, 140, 68, 0.28);
+  border-color: rgba(255, 165, 92, 0.65);
+  color: #fff2e6;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(200, 220, 245, 0.15);
+  margin: 0 2px;
+}
+
+.dock-transmit {
+  background: linear-gradient(135deg, rgba(210, 46, 32, 0.42), rgba(235, 108, 38, 0.28));
+  border-color: rgba(255, 98, 62, 0.58);
+  color: #fff3ee;
+}
+
+.dock-transmit:hover {
+  background: linear-gradient(135deg, rgba(232, 54, 38, 0.6), rgba(248, 128, 48, 0.42));
+  border-color: rgba(255, 134, 86, 0.85);
+}
+
+.dock-transmit.active {
+  background: linear-gradient(135deg, rgba(255, 58, 42, 0.72), rgba(255, 138, 48, 0.52));
+  border-color: #ff9a68;
+  box-shadow: 0 0 18px rgba(255, 72, 48, 0.42);
+}
+
+/* ── CAD Callout Layer (Explode View) ── */
+#callout-svg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#callout-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 14;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#callout-svg.visible,
+#callout-layer.visible {
+  opacity: 1;
+}
+
+.cad-card {
+  position: absolute;
+  width: 244px;
+  padding: 8px 11px 9px 11px;
+  background: rgba(7, 12, 22, 0.84);
+  border: 1px solid rgba(118, 198, 242, 0.34);
+  border-radius: 5px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+  color: var(--text-primary);
+}
+
+.cad-card.side-left {
+  border-right: 2px solid var(--amber);
+}
+
+.cad-card.side-right {
+  border-left: 2px solid var(--cyan);
+}
+
+.cad-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.cad-code {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+}
+
+.cad-card.side-right .cad-code {
+  color: var(--cyan);
+}
+
+.cad-tier {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.cad-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f3f7fd;
+  line-height: 1.25;
+  margin-bottom: 2px;
+}
+
+.cad-desc {
+  font-size: 10.8px;
+  line-height: 1.35;
+  color: rgba(202, 218, 238, 0.78);
+}

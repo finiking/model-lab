@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#142423" />
+    <link rel="icon" href="data:," />
+    <title>汴京虹桥与西湖烟雨 · 营造图志</title>
+  </head>
+  <body>
+    <div id="exhibit">
+      <header class="masthead">
+        <div class="brand">
+          <svg class="seal" viewBox="0 0 44 44" aria-hidden="true">
+            <rect x="1" y="1" width="42" height="42" rx="3" fill="#aa5742" />
+            <g
+              fill="none"
+              stroke="#f3dbc0"
+              stroke-width="2.15"
+              stroke-linecap="square"
+            >
+              <path
+                d="M6.8 8h30v28h-30z M11 17h22 M12 14l10-3.7L32 14 M13 20v8m18-8v8 M10.5 30.5c4-9 18-9 23 0 M11 33h4l2-4m13 4h-3l-2-4 M18 19h8"
+              />
+            </g>
+          </svg>
+          <div class="brand-title">营造图志</div>
+          <span class="brand-en">ARCHITECTURE<br />IN SCROLLS</span>
+        </div>
+        <div class="collection"><i></i> 数字馆藏 <span>/</span> 宋代营造</div>
+        <button id="audio" class="audio-btn" aria-pressed="false">
+          <span class="waves"><i></i><i></i><i></i><i></i><i></i></span>宋韵原声
+          <kbd>M</kbd>
+        </button>
+      </header>
+      <main id="stage" aria-label="可交互三维虹桥模型">
+        <canvas id="landscape" aria-hidden="true"></canvas
+        ><canvas
+          id="model"
+          aria-label="三维宋式贯木虹桥，可拖动旋转、滚轮缩放"
+        ></canvas>
+        <div class="shade"></div>
+        <section class="intro">
+          <div class="kicker">
+            <b></b>SONG RAINBOW BRIDGE <em>·</em> 1:100 TIMBER ARCH MECHANICS
+          </div>
+          <h1>汴京虹桥<span>与</span>西湖烟雨</h1>
+          <div class="subline">宋式贯木拱桥 <span></span> 结构与风物研究</div>
+        </section>
+        <section class="weather-panel">
+          <div class="tiny-title">
+            <span>天候</span> ATMOSPHERE <kbd>3</kbd>
+          </div>
+          <div id="weather" role="group" aria-label="选择天候"></div>
+        </section>
+        <aside class="note" aria-live="polite">
+          <svg viewBox="0 0 80 44" aria-hidden="true">
+            <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <path
+                d="m3 34 23-20h27l24 20"
+                stroke="#dab78b"
+                stroke-width="1.9"
+              />
+              <path
+                d="m3 34 11-13 23-9h9l21 9 10 13"
+                stroke="#91b1a5"
+                stroke-width="1.6"
+              />
+              <path
+                d="M1 36h8m61 0h9M1 39h10m57 0h11M5 31Q40-4 75 31"
+                stroke="#c9bf9f"
+                stroke-width=".8"
+              />
+              <path
+                d="M14 19v5m12-13v6m11-7v5m10-5v5m7-4v6m13 2v5"
+                stroke="#e0c9a5"
+              />
+            </g>
+          </svg>
+          <div>
+            <strong id="notehead">贯木为拱</strong
+            ><span id="notetext">两系纵木交织，以横穿木彼此承托。</span>
+          </div>
+        </aside>
+        <div id="annotations" aria-hidden="true">
+          <svg id="leaders"></svg>
+          <div id="cardwrap"></div>
+        </div>
+        <section class="readout">
+          <div>
+            <small>净跨 <em>SPAN</em></small
+            ><strong>20<span> m</span></strong>
+          </div>
+          <div>
+            <small>铁钉 <em>NAILS</em></small
+            ><strong>0<span> 枚</span></strong>
+          </div>
+          <div>
+            <small>拱系 <em>SYSTEMS</em></small
+            ><strong class="system">三节苗 <i>×</i> 五节苗</strong>
+          </div>
+        </section>
+        <div class="stagefoot">
+          <div class="figcaption">
+            <span class="fig" id="figure">FIG. 01</span
+            ><span id="figtext">单跨虹桥 · 水陆合景</span>
+          </div>
+          <div class="scale"><span>0</span><b></b><span>5 m</span></div>
+          <div class="gesture">
+            <svg viewBox="0 0 20 20">
+              <ellipse
+                cx="10"
+                cy="10"
+                rx="8"
+                ry="3.6"
+                transform="rotate(-26 10 10)"
+              />
+              <circle cx="10" cy="10" r="1.6" /></svg
+            >拖动旋转 <i>·</i> 滚轮缩放
+          </div>
+        </div>
+        <div id="explode-control" hidden>
+          <label for="explode-range">分解进度</label
+          ><input
+            id="explode-range"
+            type="range"
+            min="0"
+            max="100"
+            value="100"
+          /><output id="percent">100%</output>
+        </div>
+      </main>
+      <footer>
+        <nav id="views" aria-label="馆藏视图"></nav>
+        <button id="pass" class="pass">
+          <span class="play-icon"></span
+          ><span
+            ><strong>倒桅过桥演示</strong
+            ><small id="passstage">MAST PASSAGE</small></span
+          ><kbd>SPACE</kbd><b class="passbar"></b>
+        </button>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

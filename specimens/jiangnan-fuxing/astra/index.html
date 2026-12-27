@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eeeae0" />
+    <link rel="icon" href="data:," />
+    <title>复兴号穿江南 · 江南建筑图志</title>
+  </head>
+  <body>
+    <main id="exhibit" data-weather="rain" data-view="hero">
+      <canvas id="landscape" aria-hidden="true"></canvas>
+      <canvas id="stage" aria-label="可旋转的三层江南建筑剖面模型"></canvas>
+      <header class="mast">
+        <div class="museum">
+          <svg class="museum-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              d="M2.5 2.5h27v27h-27zM7 7v13m0 4v1m4-17v17m4-18v9h5v8m4-17v5h-5m6 4h-2m-8 5v4M6 12h5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+              stroke-linecap="square"
+            /></svg
+          ><b>江南建筑图志</b><i></i><span>JIANGNAN ARCHITECTURAL ATLAS</span>
+        </div>
+        <div class="folio">
+          <span class="live-dot"></span>数字典藏 <i></i> <span>EXHIBIT</span> <strong>JN—04</strong>
+        </div>
+      </header>
+      <section class="identity">
+        <div class="kicker"><span class="red-rule"></span> 交通建筑剖面 <i>/</i> RAILWAY SECTION</div>
+        <div class="title">
+          <h1>复兴号穿江南</h1>
+          <span class="seal">姑<br />蘇</span>
+        </div>
+        <div class="subtitle">姑苏雨巷与穿湖地铁</div>
+        <div class="edition">JIANGNAN FUXING RAIL <b>·</b> 1:150 INK-WASH CUTAWAY</div>
+      </section>
+      <section class="climate" aria-label="气候与声音">
+        <div class="section-label"><span class="dash"></span>气候模拟 <i>/</i> CLIMATE <kbd>3</kbd></div>
+        <div class="weather-options" id="weather-options"></div>
+        <button id="sound" type="button"></button>
+      </section>
+      <aside class="levels">
+        <div class="section-label"><span class="dash"></span> 剖面标高 <i>/</i> LEVELS</div>
+        <div class="levels-list" id="levels"></div>
+      </aside>
+      <div id="cad" aria-live="polite"><svg id="leads" aria-hidden="true"></svg></div>
+      <div class="scene-notes">
+        <div class="interact"><span id="orbit-icon"></span> 拖动旋转 <span class="mid">/</span> 滚轮缩放</div>
+        <div class="ruler">
+          <div><span>0</span><span>5</span><span>10 m</span></div>
+          <b></b><small>MODEL SCALE &nbsp; 1 : 150</small>
+        </div>
+      </div>
+      <footer class="dock">
+        <div class="dock-title">
+          <span class="section-label"><span class="dash"></span> 观察视角</span><small>VIEW CONTROL</small>
+        </div>
+        <nav id="views" aria-label="观察视角"></nav>
+        <button id="converge" type="button"></button>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

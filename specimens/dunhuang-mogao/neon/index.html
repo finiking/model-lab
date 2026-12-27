@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>敦煌莫高窟 · 九层楼与大佛崖窟剖面 (1:100)</title>
+  <style>
+    :root {
+      --bg: #15100c;
+      --panel: rgba(20, 14, 10, 0.72);
+      --panel-strong: rgba(24, 16, 11, 0.86);
+      --border: rgba(226, 183, 107, 0.34);
+      --border-strong: rgba(240, 198, 120, 0.72);
+      --gold: #e6bd72;
+      --gold-dim: #b99357;
+      --cinnabar: #c75338;
+      --azurite: #4b86a3;
+      --text: #f6ead7;
+      --muted: rgba(246, 234, 215, 0.68);
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+    }
+
+    #app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    canvas#viewport {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    /* Top-left minimal museum header */
+    .hud-header {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      z-index: 20;
+      pointer-events: none;
+      padding: 11px 16px 11px 15px;
+      background: linear-gradient(135deg, rgba(22, 15, 10, 0.78), rgba(18, 13, 9, 0.56));
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+      max-width: 440px;
+    }
+
+    .hud-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .hud-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .hud-telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hud-telemetry span strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Top-right climate & audio pills */
+    .hud-top-right {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      color: var(--text);
+      background: rgba(230, 189, 114, 0.12);
+    }
+
+    .pill-btn.active {
+      color: #1c120a;
+      background: linear-gradient(135deg, #f0c980, #d49e51);
+      border-color: rgba(255, 232, 185, 0.65);
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(212, 158, 81, 0.35);
+    }
+
+    .pill-btn.audio-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+    }
+
+    .pill-btn.audio-btn.active {
+      background: linear-gradient(135deg, rgba(199, 83, 56, 0.92), rgba(162, 58, 36, 0.92));
+      color: #fff5e6;
+      border-color: rgba(242, 186, 128, 0.65);
+      box-shadow: 0 2px 12px rgba(199, 83, 56, 0.38);
+    }
+
+    .key-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      opacity: 0.78;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .pill-btn.active .key-tag {
+      background: rgba(28, 18, 10, 0.18);
+      opacity: 0.9;
+    }
+
+    /* Bottom control dock */
+    .hud-dock {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48);
+    }
+
+    .dock-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: rgba(255, 245, 230, 0.04);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .dock-btn:hover {
+      background: rgba(230, 189, 114, 0.16);
+      border-color: rgba(230, 189, 114, 0.35);
+    }
+
+    .dock-btn.active {
+      background: linear-gradient(135deg, rgba(232, 188, 110, 0.94), rgba(196, 138, 62, 0.94));
+      color: #191009;
+      font-weight: 600;
+      border-color: rgba(255, 232, 185, 0.72);
+      box-shadow: 0 3px 14px rgba(212, 158, 81, 0.35);
+    }
+
+    .dock-btn.ceremony-btn {
+      border-color: rgba(230, 189, 114, 0.32);
+      background: rgba(199, 83, 56, 0.16);
+    }
+
+    .dock-btn.ceremony-btn.active {
+      background: linear-gradient(135deg, #d86240, #b13f26);
+      color: #fff6ea;
+      border-color: rgba(255, 210, 148, 0.78);
+      box-shadow: 0 0 18px rgba(216, 98, 64, 0.45);
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(230, 189, 114, 0.22);
+      margin: 0 2px;
+    }
+
+    /* Explode CAD Callout Overlay */
+    #callout-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    #callout-layer.visible {
+      opacity: 1;
+    }
+
+    #callout-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .cad-card {
+      position: absolute;
+      width: 242px;
+      padding: 8px 11px;
+      background: rgba(19, 13, 9, 0.86);
+      border: 1px solid rgba(230, 189, 114, 0.56);
+      border-radius: 5px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.46);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .cad-card.side-left {
+      border-right: 3px solid var(--gold);
+    }
+
+    .cad-card.side-right {
+      border-left: 3px solid var(--gold);
+    }
+
+    .cad-card-head {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .cad-idx {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .cad-title {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.04em;
+    }
+
+    .cad-desc {
+      font-size: 11px;
+      line-height: 1.38;
+      color: rgba(246, 234, 215, 0.78);
+    }
+
+    /* Subtle ceremony banner */
+    .ceremony-toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      z-index: 18;
+      pointer-events: none;
+      opacity: 0;
+      transition: all 0.35s ease;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(24, 16, 10, 0.8);
+      border: 1px solid rgba(235, 194, 118, 0.5);
+      color: var(--gold);
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      letter-spacing: 0.12em;
+    }
+
+    .ceremony-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <canvas id="viewport"></canvas>
+
+    <header class="hud-header" id="hud-header">
+      <div class="hud-eyebrow">DUNHUANG MOGAO CAVE 96 · 1:100 GROTTO ARCHITECTURE</div>
+      <h1 class="hud-title">敦煌莫高窟 · 九层楼与大佛崖窟剖面</h1>
+      <div class="hud-telemetry">
+        <span>崖高 <strong>45m</strong></span>
+        <span>北大像 <strong>35.5m</strong></span>
+        <span>天时 <strong id="telemetry-climate">大漠落日</strong></span>
+      </div>
+    </header>
+
+    <div class="hud-top-right" id="hud-top-right">
+      <div class="pill-group" role="group" aria-label="河西走廊天时">
+        <button class="pill-btn active" data-weather="sunset">大漠落日</button>
+        <button class="pill-btn" data-weather="night">沙暴月夜</button>
+        <button class="pill-btn" data-weather="snow">敦煌飞雪</button>
+      </div>
+      <button class="pill-btn audio-btn" id="btn-audio" title="切换丝路原声 [M]">
+        <span class="key-tag">M</span> 丝路原声
+      </button>
+    </div>
+
+    <div id="callout-layer" aria-hidden="true">
+      <svg id="callout-svg"></svg>
+      <div id="callout-cards"></div>
+    </div>
+
+    <div class="ceremony-toast" id="ceremony-toast">佛窟光影巡礼 · 金辉映照北大像</div>
+
+    <nav class="hud-dock" id="hud-dock" aria-label="视角与工程控制">
+      <button class="dock-btn active" data-view="hero"><span class="key-tag">1</span> 崖窟全景</button>
+      <button class="dock-btn" data-view="detail"><span class="key-tag">2</span> 大佛藻井特写</button>
+      <button class="dock-btn" data-view="explode"><span class="key-tag">4</span> 崖窟工程拆解</button>
+      <div class="dock-divider"></div>
+      <button class="dock-btn ceremony-btn" id="btn-ceremony"><span class="key-tag">Space</span> 佛窟光影巡礼</button>
+    </nav>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

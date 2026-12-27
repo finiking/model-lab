@@ -1,0 +1,11 @@
+{
+  "name": "dunhuang-mogao-cave96-diorama",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:wall": "tsc --noEmit && BUILD_WALL=1 vite build"
+  }
+}

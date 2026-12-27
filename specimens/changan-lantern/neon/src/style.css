@@ -1,0 +1,315 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #070b15;
+  font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f4ebd8;
+}
+
+#canvas-host {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Museum HUD Overlay */
+#hud-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Top-left minimal museum plaque header */
+.hud-header {
+  position: fixed;
+  top: 18px;
+  left: 22px;
+  padding: 11px 16px 10px 16px;
+  border-radius: 10px;
+  background: linear-gradient(155deg, rgba(16, 14, 22, 0.80), rgba(10, 11, 18, 0.72));
+  border: 1px solid rgba(226, 178, 92, 0.34);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 228, 172, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: auto;
+  max-width: 440px;
+}
+
+.hud-kicker {
+  font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #dfae58;
+  margin-bottom: 3px;
+  white-space: nowrap;
+}
+
+.hud-title {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "PingFang SC", serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fbf3e2;
+  line-height: 1.25;
+}
+
+.hud-telemetry {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(226, 178, 92, 0.18);
+  display: flex;
+  gap: 14px;
+  font-size: 11px;
+  color: rgba(242, 229, 204, 0.78);
+  font-family: "SF Mono", ui-monospace, Menlo, monospace;
+}
+
+.hud-telemetry .tel-val {
+  color: #f6c76d;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+/* Top-right atmosphere & audio pills */
+.hud-top-right {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.pill-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(14, 14, 22, 0.78);
+  border: 1px solid rgba(226, 178, 92, 0.30);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hud-pill {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(244, 232, 208, 0.80);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.hud-pill:hover {
+  color: #fff6e5;
+  background: rgba(232, 182, 92, 0.14);
+}
+
+.hud-pill.active {
+  background: linear-gradient(135deg, rgba(196, 62, 42, 0.88), rgba(154, 38, 28, 0.88));
+  border-color: rgba(246, 204, 118, 0.65);
+  color: #fff8ea;
+  box-shadow: 0 2px 12px rgba(196, 62, 42, 0.42);
+}
+
+.audio-pill {
+  padding: 8px 14px;
+  background: rgba(14, 14, 22, 0.80);
+  border: 1px solid rgba(226, 178, 92, 0.34);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.audio-pill.active {
+  background: linear-gradient(135deg, rgba(180, 126, 40, 0.86), rgba(132, 84, 22, 0.88));
+  border-color: rgba(252, 219, 142, 0.72);
+  color: #fffaf0;
+}
+
+.kbd {
+  font-family: "SF Mono", ui-monospace, Menlo, monospace;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 240, 210, 0.12);
+  border: 1px solid rgba(255, 224, 160, 0.24);
+  color: #f3cc7e;
+}
+
+/* Bottom control dock */
+.hud-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(18, 15, 24, 0.82), rgba(10, 11, 18, 0.86));
+  border: 1px solid rgba(226, 178, 92, 0.34);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 228, 172, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+
+.dock-btn {
+  appearance: none;
+  border: 1px solid rgba(226, 178, 92, 0.20);
+  background: rgba(255, 244, 220, 0.04);
+  color: rgba(244, 232, 208, 0.88);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.dock-btn:hover {
+  background: rgba(232, 182, 92, 0.15);
+  border-color: rgba(240, 194, 108, 0.45);
+  color: #fff8eb;
+}
+
+.dock-btn.active {
+  background: linear-gradient(135deg, rgba(188, 56, 38, 0.88), rgba(136, 32, 24, 0.90));
+  border-color: rgba(248, 208, 126, 0.72);
+  color: #fff9ee;
+  box-shadow: 0 2px 14px rgba(196, 62, 42, 0.45);
+}
+
+.dock-btn.festival-btn {
+  border-color: rgba(246, 188, 86, 0.42);
+  background: linear-gradient(135deg, rgba(176, 106, 26, 0.30), rgba(124, 52, 24, 0.32));
+}
+
+.dock-btn.festival-btn.active {
+  background: linear-gradient(135deg, rgba(224, 134, 34, 0.94), rgba(178, 58, 26, 0.94));
+  border-color: #ffe299;
+  color: #fffdf5;
+  box-shadow: 0 0 18px rgba(242, 160, 56, 0.56);
+}
+
+.dock-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(226, 178, 92, 0.22);
+  margin: 0 2px;
+}
+
+/* CAD Explode Overlay (8 Non-overlapping Callout Cards + SVG Leader Lines) */
+#cad-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  z-index: 9;
+}
+
+#cad-overlay.visible {
+  opacity: 1;
+}
+
+#cad-svg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cad-card {
+  position: fixed;
+  width: 248px;
+  padding: 9px 12px 10px 12px;
+  border-radius: 8px;
+  background: linear-gradient(155deg, rgba(14, 13, 21, 0.88), rgba(9, 10, 17, 0.84));
+  border: 1px solid rgba(232, 184, 96, 0.46);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 226, 164, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.cad-card.side-left {
+  border-right: 3px solid #e6b355;
+}
+
+.cad-card.side-right {
+  border-left: 3px solid #e6b355;
+}
+
+.cad-tier {
+  font-family: "SF Mono", ui-monospace, Menlo, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.13em;
+  color: #e6b355;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+}
+
+.cad-title {
+  font-family: "Songti SC", "STSong", "PingFang SC", serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fcf3df;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+
+.cad-sub {
+  margin-top: 3px;
+  font-size: 11px;
+  color: rgba(236, 224, 198, 0.76);
+  line-height: 1.35;
+}
+
+/* Subtle daytime readability boost without losing museum aesthetic */
+body.theme-day .hud-header,
+body.theme-day .pill-group,
+body.theme-day .audio-pill,
+body.theme-day .hud-dock,
+body.theme-day .cad-card {
+  background: linear-gradient(155deg, rgba(16, 18, 28, 0.84), rgba(11, 13, 22, 0.80));
+}

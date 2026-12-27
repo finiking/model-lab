@@ -1,0 +1,318 @@
+:root {
+  color-scheme: dark;
+  --brass: #f0be59;
+  --brass-dim: rgba(240, 190, 89, 0.35);
+  --cyan: #58ccff;
+  --panel-bg: rgba(11, 15, 22, 0.72);
+  --panel-border: rgba(240, 190, 89, 0.28);
+  --text-main: #f3ece0;
+  --text-muted: #9aa7b8;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #171d26;
+  color: var(--text-main);
+  font-family: var(--sans);
+  user-select: none;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.cad-callout-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+  transition: opacity 0.16s ease-out;
+}
+
+.hud-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud-panel {
+  pointer-events: auto;
+  background: var(--panel-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--panel-border);
+  border-radius: 7px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+}
+
+.hud-top-left {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 9px 13px;
+}
+
+.hud-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 3px;
+}
+
+.hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow: 0 0 8px var(--brass);
+}
+
+.hud-kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+}
+
+.hud-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff6e5;
+}
+
+.hud-title-zh {
+  font-weight: 500;
+  font-size: 12.5px;
+  color: #c5b699;
+  margin-left: 6px;
+}
+
+.hud-telemetry-strip {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.hud-telemetry-strip b {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.hud-top-right {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.hud-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.hud-divider-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(24, 31, 44, 0.72);
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 5px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hud-btn:hover {
+  color: var(--text-main);
+  border-color: var(--brass-dim);
+  background: rgba(38, 48, 66, 0.85);
+}
+
+.hud-btn.is-active {
+  color: #11151d;
+  background: var(--brass);
+  border-color: var(--brass);
+}
+
+.hud-btn-sm {
+  padding: 4px 7px;
+  font-size: 10px;
+}
+
+.hud-btn-brass {
+  color: var(--brass);
+  border-color: rgba(240, 190, 89, 0.55);
+  background: rgba(240, 190, 89, 0.12);
+}
+
+.hud-btn-brass:hover {
+  background: rgba(240, 190, 89, 0.24);
+  color: #fff3d6;
+}
+
+.hud-key {
+  opacity: 0.65;
+  font-size: 9px;
+}
+
+.hud-bottom-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(860px, calc(100vw - 28px));
+}
+
+.hud-slider-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-slider-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.cad-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(240, 190, 89, 0.28), rgba(240, 190, 89, 0.72));
+  outline: none;
+  cursor: pointer;
+}
+
+.cad-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--brass);
+  border: 2px solid #121721;
+  box-shadow: 0 0 10px rgba(240, 190, 89, 0.8);
+  cursor: grab;
+}
+
+.hud-slider-val {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brass);
+  min-width: 38px;
+  text-align: right;
+}
+
+.hud-bullet-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+
+.hud-inspector {
+  position: absolute;
+  bottom: 72px;
+  right: 14px;
+  width: 286px;
+  padding: 11px 13px;
+}
+
+.hud-inspector-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.hud-badge {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--brass);
+  color: #11151d;
+}
+
+.hud-inspector-cat {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+}
+
+.hud-inspector-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff6e5;
+}
+
+.hud-inspector-zh {
+  font-size: 11.5px;
+  color: #c2b396;
+  margin-top: 2px;
+}
+
+.hud-inspector-spec {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  margin-bottom: 9px;
+}
+
+.hud-release-btn {
+  width: 100%;
+  justify-content: center;
+}

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POTALA PALACE // 布达拉宫 · 日照金山与红白宫堡剖面</title>
+  <style>
+    :root {
+      --bg-glass: rgba(14, 16, 24, 0.62);
+      --bg-glass-hover: rgba(24, 28, 42, 0.78);
+      --border-gold: rgba(226, 184, 108, 0.34);
+      --border-gold-strong: rgba(242, 202, 128, 0.72);
+      --gold: #eab967;
+      --gold-soft: #f5d89e;
+      --crimson: #b83b2e;
+      --text-main: #f4efe6;
+      --text-muted: rgba(235, 226, 212, 0.74);
+      --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d1320;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Top-left museum header */
+    .museum-header {
+      position: fixed;
+      top: 18px;
+      left: 22px;
+      z-index: 20;
+      pointer-events: none;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, rgba(16, 18, 28, 0.72), rgba(22, 16, 18, 0.56));
+      border: 1px solid var(--border-gold);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      max-width: 390px;
+    }
+
+    .header-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .header-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .header-telemetry {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .telemetry-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(234, 185, 103, 0.8);
+      margin-right: 4px;
+    }
+
+    .telemetry-sep {
+      color: rgba(234, 185, 103, 0.38);
+    }
+
+    /* Top-right climate & audio pills */
+    .top-right-controls {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .pill-btn.active {
+      color: #1a120a;
+      background: linear-gradient(135deg, #f3cd82, #d49c48);
+      border-color: rgba(255, 232, 180, 0.65);
+      font-weight: 600;
+      box-shadow: 0 2px 12px rgba(218, 160, 68, 0.42);
+    }
+
+    .audio-pill {
+      appearance: none;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .audio-pill:hover {
+      background: var(--bg-glass-hover);
+      border-color: var(--border-gold-strong);
+    }
+
+    .audio-pill.active {
+      border-color: var(--border-gold-strong);
+      color: var(--gold-soft);
+      background: rgba(42, 26, 18, 0.78);
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      color: inherit;
+      opacity: 0.85;
+    }
+
+    .pill-btn.active .kbd {
+      background: rgba(26, 18, 10, 0.18);
+    }
+
+    /* Bottom control dock */
+    .bottom-dock {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      background: linear-gradient(180deg, rgba(16, 18, 28, 0.74), rgba(14, 14, 20, 0.82));
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.44);
+    }
+
+    .dock-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .dock-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .dock-btn.active {
+      color: #19120a;
+      background: linear-gradient(135deg, #f3ce85, #d29843);
+      font-weight: 600;
+      box-shadow: 0 2px 14px rgba(226, 170, 78, 0.42);
+    }
+
+    .dock-btn.alpenglow-active {
+      color: #fff2d6;
+      background: linear-gradient(135deg, rgba(196, 72, 42, 0.86), rgba(214, 142, 48, 0.86));
+      border-color: rgba(255, 212, 138, 0.72);
+      box-shadow: 0 0 18px rgba(230, 140, 56, 0.48);
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 18px;
+      background: rgba(234, 185, 103, 0.28);
+      margin: 0 2px;
+    }
+
+    /* Architectural CAD Callout Overlay */
+    #cad-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    #cad-overlay.visible {
+      opacity: 1;
+    }
+
+    #cad-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .cad-card {
+      position: absolute;
+      width: 224px;
+      padding: 8px 11px;
+      background: linear-gradient(135deg, rgba(14, 17, 26, 0.84), rgba(24, 18, 18, 0.78));
+      border: 1px solid rgba(234, 185, 103, 0.56);
+      border-radius: 5px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+      pointer-events: none;
+    }
+
+    .cad-card.side-left {
+      border-right: 2.5px solid var(--gold);
+    }
+
+    .cad-card.side-right {
+      border-left: 2.5px solid var(--gold);
+    }
+
+    .cad-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .cad-code {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      opacity: 0.92;
+    }
+
+    .cad-title {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: 0.04em;
+    }
+
+    .cad-desc {
+      font-size: 11px;
+      line-height: 1.38;
+      color: var(--text-muted);
+    }
+
+    /* Subtle alpenglow progress bar when ceremonial sweep is active */
+    .sweep-banner {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 19;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(20, 16, 18, 0.72);
+      border: 1px solid rgba(242, 198, 118, 0.48);
+      font-size: 11.5px;
+      color: var(--gold-soft);
+      letter-spacing: 0.06em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .sweep-banner.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <header class="museum-header" id="hud-header">
+    <div class="header-kicker">POTALA PALACE · 1:250 TIBETAN ARCHITECTURE</div>
+    <h1 class="header-title">布达拉宫 · 日照金山与红白宫堡</h1>
+    <div class="header-telemetry">
+      <span><i class="telemetry-dot"></i>海拔 3,700m</span>
+      <span class="telemetry-sep">|</span>
+      <span>宫高 117m</span>
+      <span class="telemetry-sep">|</span>
+      <span id="telemetry-climate">日照金山</span>
+    </div>
+  </header>
+
+  <div class="top-right-controls" id="hud-top-right">
+    <div class="pill-group" role="group" aria-label="高原气象">
+      <button class="pill-btn active" data-weather="sunrise" id="btn-weather-sunrise">日照金山</button>
+      <button class="pill-btn" data-weather="night" id="btn-weather-night">酥油灯夜</button>
+      <button class="pill-btn" data-weather="snow" id="btn-weather-snow">雪域飞雪</button>
+    </div>
+    <button class="audio-pill" id="btn-audio">
+      <span class="kbd">M</span>
+      <span id="audio-label">雪域原声</span>
+    </button>
+  </div>
+
+  <div id="cad-overlay" aria-hidden="true">
+    <svg id="cad-svg"></svg>
+    <div id="cad-cards-layer"></div>
+  </div>
+
+  <div class="sweep-banner" id="sweep-banner">日照金山巡礼 · 晨光掠过红白宫堡与鎏金七顶</div>
+
+  <nav class="bottom-dock" id="hud-bottom-dock" aria-label="视角与工程控制">
+    <button class="dock-btn active" data-view="hero" id="btn-view-hero"><span class="kbd">1</span>圣宫全景</button>
+    <button class="dock-btn" data-view="detail" id="btn-view-detail"><span class="kbd">2</span>金顶灵塔特写</button>
+    <button class="dock-btn" data-view="explode" id="btn-view-explode"><span class="kbd">4</span>宫堡工程拆解</button>
+    <div class="dock-divider"></div>
+    <button class="dock-btn" id="btn-alpenglow"><span class="kbd">Space</span>日照金山巡礼</button>
+  </nav>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

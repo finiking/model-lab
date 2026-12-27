@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#17191b"><link rel="icon" href="data:,"><title>昆仑悬空天宫 · Celestial Kunlun Palace</title></head>
+<body><main id="museum"><canvas id="world" aria-label="昆仑悬空天宫三维场景，拖动环绕，滚轮缩放" tabindex="0"></canvas>
+<div id="hud"><div class="scrim top"></div><div class="scrim bottom"></div>
+<header><div class="identity"><svg class="sigil" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><ellipse cx="24" cy="24" rx="11" ry="21" transform="rotate(36 24 24)"/><path d="M2 24h44M24 1v46M8 34l11-14 5 7 6-12 10 19M10 37h28"/><circle cx="35.5" cy="6.7" r="2" class="fill"/></svg><div><strong>天宫图志</strong><small>THE KUNLUN ATLAS</small></div></div>
+<div class="tools"><button id="sound" aria-label="启用原声" title="原声 · M" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></svg><span>原声</span></button><i></i><button id="hide" aria-label="隐藏界面" title="隐藏界面 · H"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div></header>
+<section class="title"><div class="edition"><i></i> CELESTIAL ARCHITECTURE</div><h1>昆仑悬空天宫<span class="seal" aria-hidden="true">昆<br>仑</span></h1><p>Celestial Kunlun Palace</p></section>
+<section class="moods" aria-label="天候"><div class="caption"><span>天候</span><i></i> ATMOSPHERE</div><div class="mood-list">
+<button data-mood="dawn" title="朝霞金海天宫"><i class="disc dawn"></i><span>朝霞</span></button><button data-mood="night" title="星汉玉宇灯夜"><i class="disc night"></i><span>星汉</span></button><button data-mood="ink" title="青墨仙雾水墨"><i class="disc ink"></i><span>青墨</span></button></div></section>
+<footer><div class="view-title"><div class="caption"><span id="number">壹</span><i></i><b id="english">THE CELESTIAL PANORAMA</b></div><h2 id="viewTitle">九霄天宫全景</h2></div>
+<div class="dock"><div class="views" role="group" aria-label="选择机位"><button data-view="hero"><small>01</small>全景</button><button data-view="gate"><small>02</small>玉桥</button><button data-view="eaves"><small>03</small>飞檐</button><button data-view="zenith"><small>04</small>俯瞰</button></div>
+<div class="hints"><span>拖动环绕</span><i></i><span>滚轮缩放</span></div>
+<button id="resonance"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="11"/><ellipse cx="18" cy="18" rx="5" ry="16" transform="rotate(38 18 18)"/><path d="M5 24 31 12M18 15v6m-3-3h6"/></svg><span>星阵共鸣</span><kbd>SPACE</kbd></button></div></footer></div>
+<button id="restore" hidden aria-label="显示界面" title="显示界面 · H">显界 <kbd>H</kbd></button><div id="loading" role="status">正在绘制昆仑天宫…</div></main>
+<script type="module" src="/src/main.ts"></script></body></html>

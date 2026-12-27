@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#06090f"/><link rel="icon" href="data:,"/>
+<title>三体 · 第一舰队 | Trisolaran First Fleet</title>
+</head>
+<body>
+<main id="observatory" aria-label="三体第一舰队交互式深空观测">
+  <canvas id="universe" tabindex="0" aria-label="舰队三维场景，可拖动环绕和滚动缩放"></canvas>
+  <div id="interface">
+    <div class="shade top"></div><div class="shade bottom"></div>
+    <header>
+      <section class="plaque">
+        <div class="overline"><svg class="mark" viewBox="0 0 32 25" aria-hidden="true"><path d="m1 21 20-18-9 17-3-1-8 2Zm14-1 13-13-7 14-3-1-3 0Zm8 2 8-8-4 9Z" fill="currentColor"/></svg><span>TRISOLARAN FIRST FLEET</span><i></i><span class="gold">4.2 LY</span></div>
+        <h1>三体<span>·</span>第一舰队</h1>
+        <div class="telemetry"><span>战舰规模 <b>1,000+</b></span><em></em><span>巡航速度 <b>0.01c–0.1c</b></span></div>
+      </section>
+      <section class="phase" aria-label="航行阶段">
+        <div class="eyebrow"><i></i>航行阶段 <span>/</span> VOYAGE PHASE <kbd title="切换航行阶段">⇧ 3</kbd></div>
+        <div class="phase-list">
+          <button data-phase="dust" title="穿越星际尘埃云 · Shift+3 切换"><i></i>星际尘埃云</button>
+          <button data-phase="void" title="深空静默巡航"><i></i>深空静默巡航</button>
+          <button data-phase="braking" title="反物质减速段"><i></i>反物质减速段</button>
+        </div>
+        <div class="utilities">
+          <button id="audio" aria-pressed="false"><svg viewBox="0 0 20 16"><path d="M2 7v2m4-5v8m4-11v14m4-11v8m4-5v2"/></svg>深空原声 <kbd>M</kbd></button><i></i>
+          <button id="hide"><svg viewBox="0 0 20 16"><path d="M1 6V2h5m8 0h5v4m0 4v4h-5m-8 0H1v-4"/></svg>隐界 <kbd>H</kbd></button>
+        </div>
+      </section>
+    </header>
+    <footer>
+      <div class="instrument-line"><div class="scale"><i></i><span id="scale">1 KM</span></div><span class="drag-hint">拖动环绕<span> / </span>滚轮缩放</span></div>
+      <nav aria-label="观测机位">
+        <div class="dock-heading"><div class="eyebrow">OBSERVATION</div><strong>观测机位</strong></div>
+        <div class="view-list">
+          <button data-view="hero"><span>01</span><b>舰队远征全景</b></button>
+          <button data-view="flagship"><span>02</span><b>旗舰近景巡航</b></button>
+          <button data-view="vanguard"><span>03</span><b>前锋水滴视角</b></button>
+          <button data-view="wake"><span>04</span><b>尘埃尾迹俯瞰</b></button>
+        </div>
+        <button id="speed" aria-pressed="false"><svg viewBox="0 0 22 16"><path d="m2 3 6 5-6 5m8-10 6 5-6 5"/></svg><b>1×</b><span>巡航速率</span><kbd>SPACE</kbd></button>
+      </nav>
+    </footer>
+  </div>
+  <div id="loading" role="status">正在建立深空视场…</div>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

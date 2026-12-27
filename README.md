@@ -1,53 +1,175 @@
-# 🧪 Fini 的模型实测馆 · Model Lab
+<div align="center">
 
-> **在线展馆（即点即测 · 支持 AB 模型同屏对比）**：<https://finiking.github.io/model-lab/>  
-> **姊妹站 · 游戏墙（完整可玩小游戏合集）**：<https://finiking.github.io/dsh-games/wall/>  
-> **作者 X 主页**：[@FiniYang](https://x.com/FiniYang)
+# 🧪 Fini Yang's Model Lab
 
-这里专门存放我在 X 上公开发布过的**大模型前端 / 3D / 物理 / 音频能力实测标本（Benchmark Demos）**——包括原始测试 Prompt、干净可读的模型生成源码（`demos/`），以及零外部依赖、点开就能在浏览器里把玩的单文件离线包（`play/`）。
+**Pure-Code 3D WebGL, Physics, Shaders & UI Benchmarks Across Frontier AI Models**
 
-与[游戏墙](https://finiking.github.io/dsh-games/wall/)里完整闭环的小游戏不同，这里的每一件展品都是**用来探测模型单轮上限、审美自觉、运动学一致性或物理着色器能力的「试金石标本」**。支持在展馆内一键切换不同模型的同题输出，或开启**左右同屏双开实时对比**。
+*One prompt, multiple frontier models — inspect the exact prompt, browse every generated build's clean source code, and compare them live side by side in your browser.*
 
----
+[![Live Model Lab](https://img.shields.io/badge/Live_Demo-lab.finiyang.com-ff4d1c?style=for-the-badge)](https://lab.finiyang.com/en/)
+[![Topics](https://img.shields.io/badge/Benchmarks-44_Topics-1467ed?style=for-the-badge)](#benchmark-catalog)
+[![Builds](https://img.shields.io/badge/Model_Builds-77_Playable-111827?style=for-the-badge)](#benchmark-catalog)
+[![Follow @FiniYang](https://img.shields.io/badge/X-@FiniYang-000000?style=for-the-badge&logo=x)](https://x.com/FiniYang)
 
-## 📦 已收录实测标本
+English · [简体中文](./README.zh-CN.md) · [Interactive Gallery](https://lab.finiyang.com/en/) · [Rights & Commercial Use](./RIGHTS.md)
 
-| 日期 | 标本名称 | 参测模型 | 题型 | 在线实测 | 源码与 Prompt |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-11-15` | **TP-7 桌面拉丝铝合金磁带机** | `Gemini 4 Hydrogen (XHigh)` | 两句盲测 · 工业拟物 & 物理搓碟音频 | [▶ 在线试搓](https://finiking.github.io/model-lab/#tp7-field-deck) | [`demos/tp7-field-deck`](./demos/tp7-field-deck/) |
-| `2026-11-14` | **掌中造物星盘 · 微缩行星演化球** | `Gemini 4 Hydrogen` (`23:08`) vs `GPT-6.1 Sol Max` (`40:05`) | AB 同题横评 · 微缩沙盘 & 海啸冰封着色器 | [⚖️ 同屏对比](https://finiking.github.io/model-lab/#pocket-planet:split) | [`demos/pocket-planet`](./demos/pocket-planet/) · [𝕏 原帖](https://x.com/FiniYang/status/2121485828568592711) |
-| `2026-11-08` | **近日点 · 3D 鹈鹕 360° 立体骑车** | `GPT-6.2 Sol` vs `GPT-6.2 Astra` | AB 同题横评 · 海上竖环 & 日食运动学 | [⚖️ 同屏对比](https://finiking.github.io/model-lab/#pelican-perihelion:split) | [`demos/pelican-perihelion`](./demos/pelican-perihelion/) · [𝕏 Sol](https://x.com/FiniYang/status/2119474691727671736) / [Astra](https://x.com/FiniYang/status/2116856735390683281) |
-| `2026-11-01` | **苍岚之境 · 3D 半开放世界 RPG 切片** | `GPT-6.2 Astra` | 单轮极限工程 · 20+ 模块与角色步态特效 | [▶ 在线实测](https://finiking.github.io/model-lab/#ashen-reach) | [`demos/ashen-reach`](./demos/ashen-reach/) · [𝕏 原帖](https://x.com/FiniYang/status/2116886715596243396) |
-| `2026-10-23` | **PELICAN // OVERDRIVE · 机甲鹈鹕** | `Gemini 4 Argon` vs `Kimi K3.1 Pro` | AB 同题横评 · 纯内联 SVG 180° 曲柄联动 | [⚖️ 同屏对比](https://finiking.github.io/model-lab/#pelican-overdrive:split) | [`demos/pelican-overdrive`](./demos/pelican-overdrive/) · [𝕏 原帖](https://x.com/FiniYang/status/2113689317545795727) |
+</div>
 
 ---
 
-## 🗂️ 仓库目录结构
+## Visual Highlights
+
+Click any preview to launch the live 3D benchmark on **[lab.finiyang.com](https://lab.finiyang.com/en/)**, or click the title to inspect its clean TypeScript / WebGL source code and original prompt.
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://lab.finiyang.com/en/#navigator-station">
+        <img src="./previews/navigator-station.jpg" alt="Navigator International Space Station" width="100%" />
+      </a><br />
+      <strong><a href="./specimens/navigator-station/">Navigator International Space Station</a></strong><br />
+      <sub>GPT-6.3 Astra</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://lab.finiyang.com/en/#tang-luoyang-mingtang">
+        <img src="./previews/tang-luoyang-mingtang.jpg" alt="High Tang Luoyang · Grand Mingtang, Tiantang & Lantern Fleet" width="100%" />
+      </a><br />
+      <strong><a href="./specimens/tang-luoyang-mingtang/">High Tang Luoyang · Grand Mingtang, Tiantang & Lantern Fleet</a></strong><br />
+      <sub>GPT-6.3 Astra</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://lab.finiyang.com/en/#harbin-ice-world">
+        <img src="./previews/harbin-ice-world.jpg" alt="Harbin Ice-Snow World · Crystal Kingdom & 500m Ice Slide" width="100%" />
+      </a><br />
+      <strong><a href="./specimens/harbin-ice-world/">Harbin Ice-Snow World · Crystal Kingdom & 500m Ice Slide</a></strong><br />
+      <sub>GPT-6.3 Astra</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://lab.finiyang.com/en/#forbidden-tower:split">
+        <img src="./previews/forbidden-tower.jpg" alt="Forbidden City Corner Tower" width="100%" />
+      </a><br />
+      <strong><a href="./specimens/forbidden-tower/">Forbidden City Corner Tower</a></strong><br />
+      <sub>GPT-6.2 Astra vs Gemini 4 Neon</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://lab.finiyang.com/en/#chongqing-8d:split">
+        <img src="./previews/chongqing-8d.jpg" alt="Chongqing in Eight Dimensions" width="100%" />
+      </a><br />
+      <strong><a href="./specimens/chongqing-8d/">Chongqing in Eight Dimensions</a></strong><br />
+      <sub>GPT-6.2 Astra vs Gemini 4 Neon</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://lab.finiyang.com/en/#methalox-rocket:split">
+        <img src="./previews/methalox-rocket.jpg" alt="Methalox FFSC Rocket Engine · 1:8 Aerospace Cutaway" width="100%" />
+      </a><br />
+      <strong><a href="./specimens/methalox-rocket/">Methalox FFSC Rocket Engine · 1:8 Aerospace Cutaway</a></strong><br />
+      <sub>GPT-6.3 Astra vs Gemini 4 Neon vs GPT-6.2 Astra</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Why This Repo Exists
+
+Most AI coding demos stop at a compressed screen recording. **Model Lab** archives the complete, verifiable artifacts behind my public benchmarks on [@FiniYang](https://x.com/FiniYang):
+
+- **Same-prompt A/B head-to-head comparisons** across Claude, Gemini, GPT, Kimi, and more — testing single-pass spatial reasoning, WebGL shaders, procedural geometry, kinematics, and synthesized WebAudio.
+- **Clean, readable source code** for all **44 topics / 77 builds** under [`specimens/`](./specimens/), stripped of `node_modules` and multi-megabyte video bloat.
+- **Zero-install live playback** with side-by-side split-screen comparison at **[lab.finiyang.com/en/](https://lab.finiyang.com/en/)**.
+
+> ⭐ **If these benchmarks help you evaluate models or study procedural WebGL / shaders, consider starring the repo** — new frontier model releases are added here as soon as they drop.
+
+---
+
+## Benchmark Catalog
+
+| # | Date | Benchmark Specimen | Model Builds (Source) | Type | Live & Post |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| 01 | `2026-12-25` | [**Harbin Ice-Snow World · Crystal Kingdom & 500m Ice Slide**](./specimens/harbin-ice-world/) | [`GPT-6.3 Astra`](./specimens/harbin-ice-world/astra/) | Single-pass build | [▶ Play](https://lab.finiyang.com/en/#harbin-ice-world) |
+| 02 | `2026-12-23` | [**24 Solar Terms Astronomical Almanac · Ecliptic Dial & Gnomon Shadows**](./specimens/solar-terms-almanac/) | [`Claude Opus 5.6`](./specimens/solar-terms-almanac/opus56/) | Iterative visual study | [▶ Play](https://lab.finiyang.com/en/#solar-terms-almanac) |
+| 03 | `2026-12-22` | [**Draw a Dragon · Ink-Wash 3D Flight & Calligraphy Twist**](./specimens/dragon/) | [`Claude Opus 5.6`](./specimens/dragon/opus56/) | Iterative visual study | [▶ Play](https://lab.finiyang.com/en/#dragon) |
+| 04 | `2026-12-22` | [**In Your Palm · Recursive 3D Interactive Short Story**](./specimens/palm/) | [`Claude Opus 5.6`](./specimens/palm/opus56/) | Iterative visual study | [▶ Play](https://lab.finiyang.com/en/#palm) |
+| 05 | `2026-12-22` | [**Hold · 8-Minute Interactive Particle Short Film**](./specimens/hold/) | [`Claude Opus 5.6`](./specimens/hold/opus56/) | Iterative visual study | [▶ Play](https://lab.finiyang.com/en/#hold) |
+| 06 | `2026-12-21` | [**Canton Tower · Pearl River Skyline & 1,800-Drone Show**](./specimens/canton-tower-drones/) | [`GPT-6.3 Astra`](./specimens/canton-tower-drones/astra/) | Single-pass build | [▶ Play](https://lab.finiyang.com/en/#canton-tower-drones) |
+| 07 | `2026-12-19` | [**Taipei 101 · Xinyi Skyline & 2027 NYE Fireworks**](./specimens/taipei-101-fireworks/) | [`GPT-6.3 Astra`](./specimens/taipei-101-fireworks/astra/) | Single-pass build | [▶ Play](https://lab.finiyang.com/en/#taipei-101-fireworks) |
+| 08 | `2026-12-17` | [**High Tang Luoyang · Grand Mingtang, Tiantang & Lantern Fleet**](./specimens/tang-luoyang-mingtang/) | [`GPT-6.3 Astra`](./specimens/tang-luoyang-mingtang/astra/) | Single-pass build | [▶ Play](https://lab.finiyang.com/en/#tang-luoyang-mingtang) |
+| 09 | `2026-12-13` | [**Nantianmen Luanniao Aerospace Carrier · Stratospheric Megastructure**](./specimens/nantianmen-carrier/) | [`GPT-6.3 Astra`](./specimens/nantianmen-carrier/astra/) | Single-pass build | [▶ Play](https://lab.finiyang.com/en/#nantianmen-carrier) |
+| 10 | `2026-12-13` | [**Fusang & The Ten Suns · Mythic Eastern World Tree**](./specimens/fusang-ten-suns/) | [`GPT-6.3 Astra`](./specimens/fusang-ten-suns/astra/) | Single-pass build | [▶ Play](https://lab.finiyang.com/en/#fusang-ten-suns) |
+| 11 | `2026-12-12` | [**Methalox FFSC Rocket Engine · 1:8 Aerospace Cutaway**](./specimens/methalox-rocket/) | [`GPT-6.3 Astra`](./specimens/methalox-rocket/astra/) · [`Gemini 4 Neon`](./specimens/methalox-rocket/neon/) · [`GPT-6.2 Astra`](./specimens/methalox-rocket/astra62/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#methalox-rocket:split) |
+| 12 | `2026-12-11` | [**Hallelujah Floating Mountains & Bioluminescent Night**](./specimens/hallelujah-floating-mountains/) | [`GPT-6.3 Astra`](./specimens/hallelujah-floating-mountains/astra/) · [`Gemini 4 Neon`](./specimens/hallelujah-floating-mountains/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#hallelujah-floating-mountains:split) |
+| 13 | `2026-12-10` | [**Chang’an Lantern Festival · NB3 Paper-Cut Theater**](./specimens/nb3-changan-papercut/) | [`Nano Banana 3 × Neon`](./specimens/nb3-changan-papercut/nb3/) | Iterative visual study | [▶ Play](https://lab.finiyang.com/en/#nb3-changan-papercut) |
+| 14 | `2026-12-10` | [**Equatorial Space Elevator & Dyson Drydock**](./specimens/space-elevator-drydock/) | [`GPT-6.3 Astra`](./specimens/space-elevator-drydock/astra/) · [`Gemini 4 Neon`](./specimens/space-elevator-drydock/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#space-elevator-drydock:split) |
+| 15 | `2026-12-10` | [**Trisolaran First Fleet · Interstellar Dust Wakes**](./specimens/trisolaris-first-fleet/) | [`GPT-6.3 Astra`](./specimens/trisolaris-first-fleet/astra/) · [`Gemini 4 Neon`](./specimens/trisolaris-first-fleet/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#trisolaris-first-fleet:split) |
+| 16 | `2026-12-07` | [**Potala Palace**](./specimens/potala-palace/) | [`GPT-6.2 Astra`](./specimens/potala-palace/astra/) · [`Gemini 4 Neon`](./specimens/potala-palace/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#potala-palace:split) |
+| 17 | `2026-12-07` | [**Halo Ringworld Horizon**](./specimens/orbital-halo/) | [`GPT-6.3 Astra`](./specimens/orbital-halo/astra/) · [`Gemini 4 Neon`](./specimens/orbital-halo/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#orbital-halo:split) |
+| 18 | `2026-12-07` | [**Pelagic Atlas · Plicate Medusa**](./specimens/nacre-medusa/) | [`GPT-6.3 Astra`](./specimens/nacre-medusa/astra/) | Single-pass build | [▶ Play](https://lab.finiyang.com/en/#nacre-medusa) |
+| 19 | `2026-12-06` | [**Puffer Jelly**](./specimens/puffer-jelly/) | [`GPT-6.3 Astra`](./specimens/puffer-jelly/astra/) · [`Gemini 4 Neon`](./specimens/puffer-jelly/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#puffer-jelly:split) |
+| 20 | `2026-12-06` | [**Celestial Kunlun Palace**](./specimens/kunlun-palace/) | [`GPT-6.3 Astra`](./specimens/kunlun-palace/astra/) · [`Gemini 4 Neon`](./specimens/kunlun-palace/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#kunlun-palace:split) |
+| 21 | `2026-12-06` | [**Navigator International Space Station**](./specimens/navigator-station/) | [`GPT-6.3 Astra`](./specimens/navigator-station/astra/) | Single-pass build | [▶ Play](https://lab.finiyang.com/en/#navigator-station) |
+| 22 | `2026-12-05` | [**Kowloon Walled City**](./specimens/kowloon-walled/) | [`GPT-6.2 Astra`](./specimens/kowloon-walled/astra/) · [`Gemini 4 Neon`](./specimens/kowloon-walled/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#kowloon-walled:split) |
+| 23 | `2026-12-04` | [**Song Rainbow Bridge & West Lake**](./specimens/west-lake/) | [`GPT-6.2 Astra`](./specimens/west-lake/astra/) · [`Gemini 4 Neon`](./specimens/west-lake/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#west-lake:split) |
+| 24 | `2026-12-03` | [**Xuankong Hanging Temple**](./specimens/xuankong-temple/) | [`GPT-6.2 Astra`](./specimens/xuankong-temple/astra/) · [`Gemini 4 Neon`](./specimens/xuankong-temple/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#xuankong-temple:split) |
+| 25 | `2026-12-02` | [**Red Coast Base & The Droplet**](./specimens/three-body-redcoast/) | [`GPT-6.2 Astra`](./specimens/three-body-redcoast/astra/) · [`Gemini 4 Neon`](./specimens/three-body-redcoast/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#three-body-redcoast:split) |
+| 26 | `2026-12-01` | [**Sanxingdui Bronze Sacred Tree**](./specimens/sanxingdui/) | [`GPT-6.2 Astra`](./specimens/sanxingdui/astra/) · [`Gemini 4 Neon`](./specimens/sanxingdui/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#sanxingdui:split) |
+| 27 | `2026-12-01` | [**Mogao Nine-Story Pavilion**](./specimens/dunhuang-mogao/) | [`GPT-6.2 Astra`](./specimens/dunhuang-mogao/astra/) · [`Gemini 4 Neon`](./specimens/dunhuang-mogao/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#dunhuang-mogao:split) |
+| 28 | `2026-11-27` | [**Fuxing through Suzhou**](./specimens/jiangnan-fuxing/) | [`GPT-6.2 Astra`](./specimens/jiangnan-fuxing/astra/) · [`Gemini 4 Neon`](./specimens/jiangnan-fuxing/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#jiangnan-fuxing:split) |
+| 29 | `2026-11-27` | [**Lantern Night in Chang’an**](./specimens/changan-lantern/) | [`GPT-6.2 Astra`](./specimens/changan-lantern/astra/) · [`Gemini 4 Neon`](./specimens/changan-lantern/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#changan-lantern:split) |
+| 30 | `2026-11-27` | [**Planetary Engine**](./specimens/wandering-earth/) | [`GPT-6.2 Astra`](./specimens/wandering-earth/astra/) · [`Gemini 4 Neon`](./specimens/wandering-earth/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#wandering-earth:split) |
+| 31 | `2026-11-27` | [**Forbidden City Corner Tower**](./specimens/forbidden-tower/) | [`GPT-6.2 Astra`](./specimens/forbidden-tower/astra/) · [`Gemini 4 Neon`](./specimens/forbidden-tower/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#forbidden-tower:split) |
+| 32 | `2026-11-26` | [**Chongqing in Eight Dimensions**](./specimens/chongqing-8d/) | [`GPT-6.2 Astra`](./specimens/chongqing-8d/astra/) · [`Gemini 4 Neon`](./specimens/chongqing-8d/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#chongqing-8d:split) · [𝕏](https://x.com/FiniYang/status/2125888104347410794) |
+| 33 | `2026-11-24` | [**Biolume Abyss**](./specimens/biolume-abyss/) | [`GPT-6.2 Astra`](./specimens/biolume-abyss/astra/) · [`Gemini 4 Neon`](./specimens/biolume-abyss/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#biolume-abyss:split) |
+| 34 | `2026-11-22` | [**Inside a Rangefinder**](./specimens/leica-rangefinder/) | [`GPT-6.2 Astra`](./specimens/leica-rangefinder/astra/) · [`Gemini 4 Neon`](./specimens/leica-rangefinder/neon/) · [`Gemini 4 Carbon`](./specimens/leica-rangefinder/carbon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#leica-rangefinder:split) · [𝕏](https://x.com/FiniYang/status/2124350946935459867) |
+| 35 | `2026-11-21` | [**Arctic Icebreaker**](./specimens/polar-icebreaker/) | [`GPT-6.2 Astra`](./specimens/polar-icebreaker/astra/) · [`Gemini 4 Neon`](./specimens/polar-icebreaker/neon/) · [`Gemini 4 Carbon`](./specimens/polar-icebreaker/carbon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#polar-icebreaker:split) |
+| 36 | `2026-11-20` | [**Impasto Cape**](./specimens/impasto-cape/) | [`GPT-6.2 Astra`](./specimens/impasto-cape/astra/) · [`Gemini 4 Neon`](./specimens/impasto-cape/neon/) · [`Gemini 4 Hydrogen`](./specimens/impasto-cape/hydrogen/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#impasto-cape:split) |
+| 37 | `2026-11-19` | [**Triple-Axis Tourbillon**](./specimens/tourbillon-horology/) | [`GPT-6.2 Astra`](./specimens/tourbillon-horology/astra/) · [`Gemini 4 Carbon`](./specimens/tourbillon-horology/carbon/) · [`Gemini 4 Neon`](./specimens/tourbillon-horology/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#tourbillon-horology:split) |
+| 38 | `2026-11-18` | [**Dusk on the Huangpu**](./specimens/pujiang-dusk/) | [`GPT-6.2 Astra`](./specimens/pujiang-dusk/astra/) | Iterative visual study | [▶ Play](https://lab.finiyang.com/en/#pujiang-dusk) |
+| 39 | `2026-11-15` | [**Brass & Steam**](./specimens/brass-locomotive/) | [`Gemini 4 Hydrogen`](./specimens/brass-locomotive/hydrogen/) | Single-pass build | [▶ Play](https://lab.finiyang.com/en/#brass-locomotive) · [𝕏](https://x.com/FiniYang/status/2122303514907214287) |
+| 40 | `2026-11-15` | [**TP-7 Field Recorder**](./specimens/tp7-field-deck/) | [`Gemini 4 Hydrogen`](./specimens/tp7-field-deck/hydrogen/) | Two-sentence blind test | [▶ Play](https://lab.finiyang.com/en/#tp7-field-deck) |
+| 41 | `2026-11-18` | [**Pocket Planet**](./specimens/pocket-planet/) | [`Gemini 4 Hydrogen`](./specimens/pocket-planet/hydrogen/) · [`GPT-6.1 Sol`](./specimens/pocket-planet/sol/) · [`GPT-6.2 Astra`](./specimens/pocket-planet/astra/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#pocket-planet:split) · [𝕏](https://x.com/FiniYang/status/2121485828568592711) |
+| 42 | `2026-11-08` | [**Perihelion**](./specimens/pelican-perihelion/) | [`GPT-6.2 Sol`](./specimens/pelican-perihelion/gpt62-sol/) · [`GPT-6.2 Astra`](./specimens/pelican-perihelion/gpt62-astra/) | A/B comparison | [⚖️ Compare](https://lab.finiyang.com/en/#pelican-perihelion:split) · [𝕏](https://x.com/FiniYang/status/2119474691727671736) |
+| 43 | `2026-11-01` | [**Ashen Reach**](./specimens/ashen-reach/) | [`GPT-6.2 Astra`](./specimens/ashen-reach/gpt62-astra/) | Single-pass engineering | [▶ Play](https://lab.finiyang.com/en/#ashen-reach) · [𝕏](https://x.com/FiniYang/status/2116886715596243396) |
+| 44 | `2026-10-23` | [**Pelican Overdrive**](./specimens/pelican-overdrive/) | [`Gemini 4 Argon`](./specimens/pelican-overdrive/argon/) · [`Kimi K3.1 Pro`](./specimens/pelican-overdrive/kimi-k31/) | A/B comparison | [⚖️ Compare](https://lab.finiyang.com/en/#pelican-overdrive:split) · [𝕏](https://x.com/FiniYang/status/2113689317545795727) |
+
+---
+
+## Repository Layout
 
 ```text
 model-lab/
-├── index.html              # 「Fini 的模型实测馆」交互式展馆主页（支持筛选、Prompt 抽屉、AB 同屏对比）
-├── demos.json              # 标本清单元数据（模型、耗时、原始 Prompt、原帖链接、构建体积）
-├── demos/                  # 供开发者检阅的干净源码与 PROMPT.md（不含 node_modules 与大体积录屏）
-└── play/                   # 零外部依赖的单文件 HTML 试玩包与封面（GitHub Pages 静态直出）
+├── specimens/              # All 44 topics (77 clean source builds + per-topic README & prompts)
+│   └── <topic-id>/
+│       ├── README.md       # Prompt, model roster, live links & run instructions
+│       └── <model-key>/    # Clean TypeScript / Vite / HTML source files
+├── previews/               # Cover thumbnails for every specimen
+├── catalog.json            # Machine-readable index of all topics & model builds
+├── RIGHTS.md               # Attribution, fan-tribute disclaimers & commercial licensing
+└── README.zh-CN.md         # Chinese README
 ```
 
-## 🚀 本地运行与新增标本
-
-整个展馆是纯静态架构，本地任意静态服务器即可秒开：
+## Running a Specimen Locally
 
 ```bash
-python3 -m http.server 4590
-# 浏览器访问 http://127.0.0.1:4590/
+git clone https://github.com/finiking/model-lab.git
+cd model-lab/specimens/harbin-ice-world/astra
+
+# For Vite / TypeScript builds:
+npm install && npm run dev
+
+# For standalone single-HTML builds:
+npx serve .
 ```
 
-新增一条实测标本只需执行内置脚本：
+## Rights, Attribution & Collaboration
 
-```bash
-node scripts/register-demo.mjs \
-  --slug my-new-benchmark \
-  --project /path/to/benchmark-project \
-  --title "新模型实测题名称" \
-  --model "Gemini 4 Hydrogen" \
-  --category "两句盲测"
-```
+- **Free for non-commercial learning, benchmarking & reproduction**: Please credit **Fini Yang ([@FiniYang](https://x.com/FiniYang))** with a link to [lab.finiyang.com](https://lab.finiyang.com/) and this repository.
+- **Fan / sci-fi / landmark tributes**: Benchmarks inspired by films, games, or real-world brands/landmarks are unofficial technical demonstrations only and do not grant third-party IP or trademark rights. See [RIGHTS.md](./RIGHTS.md).
+- **Commercial licensing, frontier model evaluations & custom interactive brand demos**: [finiyang.com/en/work/](https://finiyang.com/en/work/)
+
+---
+
+<div align="center">
+  Made by <a href="https://finiyang.com/en/">Fini Yang</a> · <a href="https://lab.finiyang.com/en/">Model Lab</a> · <a href="https://atlas.finiyang.com/en/">Digital Atlas</a> · <a href="https://romdeck.com/en/">RomDeck Arcade</a> · <a href="https://x.com/FiniYang">@FiniYang</a>
+</div>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2304070e'/%3E%3Cpolygon points='16,3 24,27 16,22 8,27' fill='%2366b8ff'/%3E%3C/svg%3E"
+    />
+    <title>TRISOLARAN FIRST FLEET // 三体 · 第一舰队</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viewport"></canvas>
+
+      <div id="hud" class="hud" aria-label="舰队观测界面">
+        <!-- Top-left minimal museum plaque -->
+        <header class="plaque glass-panel">
+          <div class="plaque-eyebrow">
+            <span>TRISOLARAN FIRST FLEET</span>
+            <span class="sep">//</span>
+            <span class="sol-accent">4.2 LY → SOL</span>
+          </div>
+          <h1 class="plaque-title">三体 · 第一舰队</h1>
+          <p class="plaque-meta" id="telemetry-line">
+            战舰规模 1,047 · 巡航速度 0.01c–0.1c · 穿越星际尘埃云
+          </p>
+        </header>
+
+        <!-- Top-right voyage phase pills & utility toggles -->
+        <nav class="top-controls" aria-label="航行阶段与控制">
+          <div class="pill-group glass-panel" role="tablist" aria-label="航行阶段">
+            <button
+              type="button"
+              class="pill-btn is-active"
+              data-phase="dust"
+              role="tab"
+              aria-selected="true"
+            >
+              <span class="pill-dot"></span>星际尘埃云
+            </button>
+            <button
+              type="button"
+              class="pill-btn"
+              data-phase="void"
+              role="tab"
+              aria-selected="false"
+            >
+              <span class="pill-dot"></span>深空静默巡航
+            </button>
+            <button
+              type="button"
+              class="pill-btn"
+              data-phase="braking"
+              role="tab"
+              aria-selected="false"
+            >
+              <span class="pill-dot"></span>反物质减速段
+            </button>
+          </div>
+
+          <div class="utility-group">
+            <button type="button" id="btn-audio" class="util-btn glass-panel" aria-pressed="false">
+              <kbd>M</kbd><span>深空原声</span>
+            </button>
+            <button type="button" id="btn-hide-hud" class="util-btn glass-panel" aria-pressed="false">
+              <kbd>H</kbd><span>隐界</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Bottom minimal camera dock -->
+        <footer class="camera-dock glass-panel" aria-label="镜头机位与巡航速度">
+          <div class="dock-views">
+            <button type="button" class="dock-btn is-active" data-view="hero">
+              <kbd>1</kbd><span>舰队远征全景</span>
+            </button>
+            <button type="button" class="dock-btn" data-view="flagship">
+              <kbd>2</kbd><span>旗舰近景巡航</span>
+            </button>
+            <button type="button" class="dock-btn" data-view="vanguard">
+              <kbd>3</kbd><span>前锋水滴视角</span>
+            </button>
+            <button type="button" class="dock-btn" data-view="wake">
+              <kbd>4</kbd><span>尘埃尾迹俯瞰</span>
+            </button>
+          </div>
+          <span class="dock-divider" aria-hidden="true"></span>
+          <button type="button" id="btn-speed" class="dock-btn dock-speed" aria-pressed="false">
+            <kbd>Space</kbd><span id="speed-label">巡航加速 1×</span>
+          </button>
+        </footer>
+      </div>
+
+      <!-- Subtle restore trigger only shown when HUD is hidden -->
+      <button
+        type="button"
+        id="btn-restore-hud"
+        class="restore-hint"
+        aria-label="恢复界面 (H)"
+        hidden
+      >
+        <kbd>H</kbd> 显界
+      </button>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

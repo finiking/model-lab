@@ -1,0 +1,399 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #04070d;
+  color: #e6f4fa;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "SF Pro Display", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.abyss-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #04070d;
+}
+
+.abyss-canvas-host {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+
+.abyss-canvas-host:active {
+  cursor: grabbing;
+}
+
+/* ==========================================================================
+   MINIMAL LUXURY DARK-GLASS MUSEUM HUD
+   ========================================================================== */
+.hud-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.hud-top-left {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(6, 13, 24, 0.72), rgba(5, 10, 19, 0.56));
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.36);
+}
+
+.hud-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.hud-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38f2ff;
+  box-shadow: 0 0 10px #38f2ff, 0 0 18px rgba(56, 242, 255, 0.55);
+}
+
+.hud-title-en {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #e6fbff;
+}
+
+.hud-title-zh {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(186, 230, 253, 0.78);
+}
+
+.hud-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.06em;
+  color: rgba(148, 198, 224, 0.74);
+}
+
+.hud-telemetry strong {
+  color: #67e8f9;
+  font-weight: 600;
+}
+
+.hud-top-right {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(6, 13, 24, 0.72);
+  border: 1px solid rgba(103, 232, 249, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+}
+
+.hud-mood-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(196, 226, 242, 0.72);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: none;
+}
+
+.hud-mood-btn:hover {
+  color: #f0fdff;
+  background: rgba(56, 242, 255, 0.09);
+}
+
+.hud-mood-btn.active {
+  color: #031520;
+  font-weight: 600;
+  background: linear-gradient(135deg, #67e8f9, #38bdf8);
+  box-shadow: 0 0 14px rgba(56, 242, 255, 0.42);
+}
+
+.hud-mood-btn.active.twilight {
+  background: linear-gradient(135deg, #fdba74, #f472b6);
+  box-shadow: 0 0 14px rgba(251, 146, 60, 0.42);
+}
+
+.hud-mood-btn.active.abyss {
+  color: #e6fbff;
+  background: linear-gradient(135deg, #4338ca, #0891b2);
+  box-shadow: 0 0 16px rgba(56, 242, 255, 0.45);
+}
+
+.hud-audio-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(6, 13, 24, 0.72);
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  color: rgba(203, 232, 246, 0.86);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: all 0.2s ease;
+}
+
+.hud-audio-btn:hover {
+  border-color: rgba(103, 232, 249, 0.45);
+  color: #ffffff;
+}
+
+.hud-audio-btn.unmuted {
+  border-color: rgba(56, 242, 255, 0.55);
+  color: #67e8f9;
+  box-shadow: 0 0 14px rgba(56, 242, 255, 0.22);
+}
+
+/* Bottom Floating Camera & Sonar Dock */
+.hud-bottom-dock {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(8, 16, 29, 0.78), rgba(4, 10, 20, 0.84));
+  border: 1px solid rgba(103, 232, 249, 0.19);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+  white-space: nowrap;
+}
+
+.hud-cam-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(200, 226, 242, 0.78);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: none;
+}
+
+.hud-cam-btn:hover {
+  color: #ffffff;
+  background: rgba(56, 242, 255, 0.09);
+}
+
+.hud-cam-btn.active {
+  color: #e6fbff;
+  background: rgba(14, 116, 144, 0.45);
+  border-color: rgba(56, 242, 255, 0.52);
+  box-shadow: 0 0 16px rgba(56, 242, 255, 0.22);
+}
+
+.hud-key-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: rgba(148, 198, 224, 0.14);
+  color: rgba(186, 230, 253, 0.9);
+  border: 1px solid rgba(103, 232, 249, 0.22);
+}
+
+.hud-cam-btn.active .hud-key-cap {
+  background: rgba(56, 242, 255, 0.26);
+  color: #ffffff;
+  border-color: rgba(103, 232, 249, 0.6);
+}
+
+.hud-dock-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(103, 232, 249, 0.2);
+  margin: 0 4px;
+}
+
+.hud-sonar-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(56, 242, 255, 0.58);
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.34), rgba(14, 165, 233, 0.22));
+  color: #d6fbff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(56, 242, 255, 0.25);
+  transition: all 0.2s ease;
+}
+
+.hud-sonar-btn:hover {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.48), rgba(14, 165, 233, 0.36));
+  box-shadow: 0 0 22px rgba(56, 242, 255, 0.48);
+  color: #ffffff;
+}
+
+.hud-sonar-btn.pulsing {
+  border-color: #67e8f9;
+  box-shadow: 0 0 26px rgba(56, 242, 255, 0.65);
+}
+
+.hud-hint-corner {
+  position: absolute;
+  bottom: 22px;
+  right: 22px;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: rgba(148, 198, 224, 0.52);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   4-STRATA OCEANOGRAPHY CAD CALLOUT OVERLAY (KEY 4 — 8 BALANCED L/R CARDS)
+   ========================================================================== */
+.cad-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  transition: opacity 0.28s ease;
+}
+
+.cad-svg-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cad-card {
+  position: absolute;
+  width: 232px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: linear-gradient(150deg, rgba(5, 13, 24, 0.84), rgba(4, 10, 19, 0.72));
+  border: 1px solid rgba(103, 232, 249, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.cad-card.left {
+  left: 22px;
+  border-left: 2.5px solid var(--cad-accent, #38f2ff);
+}
+
+.cad-card.right {
+  right: 22px;
+  border-right: 2.5px solid var(--cad-accent, #38f2ff);
+  text-align: right;
+}
+
+.cad-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.cad-card.right .cad-card-head {
+  flex-direction: row-reverse;
+}
+
+.cad-code {
+  font-size: 9.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.11em;
+  color: var(--cad-accent, #38f2ff);
+  font-weight: 700;
+}
+
+.cad-depth-pill {
+  font-size: 9.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  background: rgba(56, 242, 255, 0.11);
+  color: rgba(214, 246, 255, 0.9);
+  border: 1px solid rgba(103, 232, 249, 0.22);
+}
+
+.cad-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ecfaff;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.cad-sub {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: rgba(164, 206, 228, 0.76);
+  line-height: 1.3;
+}

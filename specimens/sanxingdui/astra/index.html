@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111411" />
+    <link rel="icon" href="data:," />
+    <title>Bronze Sacred Tree — Shu Archive</title>
+  </head>
+  <body>
+    <header class="mast">
+      <a class="identity" href="#" id="home" aria-label="Shu Archive home">
+        <svg class="seal" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter">
+            <path d="M4 6h52v38L30 56 4 44zM8 10h44v31L30 51 8 41z" />
+            <path
+              d="M13 15l13 6 4-6 4 6 13-6-5 11-9 5v7l-3 3-3-3v-7l-9-5zM12 22l13 5-4 4-8-4m34-5-12 5 4 4 8-4M19 37l11 7 11-7M25 12l5-3 5 3"
+            />
+          </g>
+        </svg>
+        <span
+          ><strong>Shu Archive</strong
+          ><small>ANCIENT CIVILIZATIONS</small></span
+        ></a
+      >
+      <nav class="nav" aria-label="Exhibition navigation">
+        <button data-panel="exhibition" class="current">Exhibition</button
+        ><button data-panel="objects">Object index</button
+        ><button data-panel="notes">Field notes</button>
+      </nav>
+      <div class="toptools">
+        <button id="sound" title="古蜀原声 · M" aria-pressed="false">
+          <i data-i="sound"></i><span>Sound off</span><kbd>M</kbd></button
+        ><span class="short-rule"></span
+        ><button
+          class="iconbtn"
+          id="fullscreen"
+          aria-label="Enter gallery focus"
+          aria-pressed="false"
+          title="Gallery focus"
+        >
+          <i data-i="full"></i>
+        </button>
+      </div>
+    </header>
+    <main
+      id="gallery"
+      aria-label="Sanxingdui interactive archaeological diorama"
+    >
+      <div id="backdrop"></div>
+      <div id="survey" aria-hidden="true"></div>
+      <canvas
+        id="stage"
+        tabindex="0"
+        aria-label="3D bronze sacred tree, masks and excavation pit. Drag to orbit and scroll to zoom."
+      ></canvas>
+      <section
+        class="intro"
+        aria-label="SANXINGDUI SACRED TREE · 1200 BCE ANCIENT SHU"
+      >
+        <div class="eyebrow gold"><span class="dash"></span>EXHIBIT N° 001</div>
+        <h1>Bronze<br /><em>Sacred Tree</em></h1>
+        <div class="ch-title" lang="zh">三星堆 · 青铜神树与祭祀坑剖面</div>
+        <p class="provenance">
+          <span class="dot"></span>Ancient Shu <b>·</b> c. 1200 BCE
+        </p>
+        <p class="intro-copy">
+          Nine sun-birds crown a ritual tree of cast bronze, unearthed from the
+          sacrificial pits of Sanxingdui.
+        </p>
+        <div class="specs">
+          <div>
+            <strong>3.96<span> m</span></strong
+            ><small>HEIGHT</small>
+          </div>
+          <div><strong>09</strong><small>BRANCHES</small></div>
+          <div><strong>09</strong><small>SUN-BIRDS</small></div>
+        </div>
+      </section>
+      <aside class="lighting">
+        <div class="section-label">
+          <i data-i="light"></i>LIGHTING STUDY<kbd>3</kbd>
+        </div>
+        <div id="eras">
+          <button data-era="museum" class="selected">
+            <i data-i="spot"></i
+            ><span><strong>Museum</strong><small>古蜀秘境</small></span
+            ><b class="radio"></b></button
+          ><button data-era="gilded">
+            <i data-i="sun"></i
+            ><span><strong>Newly cast</strong><small>三千年初铸</small></span
+            ><b class="radio"></b></button
+          ><button data-era="excavation">
+            <i data-i="scan"></i
+            ><span><strong>Excavation</strong><small>探方考古夜</small></span
+            ><b class="radio"></b>
+          </button>
+        </div>
+        <div class="surface-readout">
+          <b class="swatch"></b><span id="surface">Verdigris patina</span>
+        </div>
+      </aside>
+      <div id="markers"></div>
+      <button
+        class="site-caption"
+        id="inspect-pit"
+        title="Inspect the excavation cutaway"
+      >
+        <div class="site-icon"><i data-i="layers"></i></div>
+        <div>
+          <small>EXCAVATION SITE</small><strong>Guanghan, Sichuan</strong
+          ><span>Pit N° 2 <b>/</b> 1986</span>
+        </div>
+      </button>
+      <div class="scale">
+        <span>1 : 20</span>
+        <div></div>
+        <small>25 MM · MODEL</small>
+      </div>
+      <div id="foci" hidden>
+        <span>INSPECT</span><button data-focus="birds">Sun-birds</button
+        ><button data-focus="dragon">Dragon</button
+        ><button data-focus="gold">Gold mask</button
+        ><button data-focus="bronze">Bronze mask</button
+        ><button data-focus="pit">Pit K2</button>
+      </div>
+      <svg id="leaders" aria-hidden="true"></svg>
+      <div id="callouts" hidden></div>
+      <div id="sidepanel" hidden>
+        <div class="panel-head">
+          <small class="eyebrow gold" id="panel-type"></small
+          ><button class="iconbtn" id="close-panel" aria-label="Close panel">
+            <i data-i="close"></i>
+          </button>
+        </div>
+        <div id="panel-content"></div>
+      </div>
+      <div id="notice" role="status" aria-live="polite"></div>
+    </main>
+    <div class="lower">
+      <div class="dock">
+        <div class="dock-label"><small>VIEW</small><span>视角</span></div>
+        <div class="views">
+          <button data-view="hero" class="active">
+            <i data-i="cube"></i
+            ><span><strong>Overview</strong><small>神树全景</small></span
+            ><kbd>1</kbd>
+          </button>
+          <button data-view="detail">
+            <i data-i="focus"></i
+            ><span><strong>Detail</strong><small>金鸟纵目特写</small></span
+            ><kbd>2</kbd>
+          </button>
+          <button data-view="explode">
+            <i data-i="layers"></i
+            ><span><strong>Assembly</strong><small>分铸榫接拆解</small></span
+            ><kbd>4</kbd>
+          </button>
+        </div>
+        <div class="awaken-wrap">
+          <button id="awaken" title="太阳神鸟唤醒 · Space">
+            <i data-i="ritual"></i><span>Awaken sun-birds</span><kbd>SPACE</kbd>
+          </button>
+        </div>
+      </div>
+      <footer>
+        <div>
+          <b class="live"></b>INTERACTIVE EXHIBIT <span class="sep">/</span
+          ><span class="footer-title">SANXINGDUI SACRED TREE</span>
+        </div>
+        <div class="gesture">
+          <i data-i="orbit"></i>Drag to orbit<span class="bullet">·</span
+          ><i data-i="mouse"></i>Scroll to zoom
+        </div>
+        <div class="folio">SHU &nbsp;/&nbsp; 001</div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

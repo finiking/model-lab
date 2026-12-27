@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141718"><link rel="icon" href="data:,"><title>Propulsion Atlas — 液氧甲烷火箭发动机</title></head>
+<body><div id="app">
+<header id="mast">
+ <div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="m21 2 17 9.5v18L21 40 4 29.5v-18Z"/><path d="m9 27 12-20 12 20-12-6Z"/><path d="m11 30 10-5 10 5-10 6Z"/></g></svg><span>PROPULSION <b>ATLAS</b></span></div>
+ <div class="collection">航空航天动力图鉴</div>
+ <div class="header-tools"><div class="timer"><i></i><span id="time-code">T+ 00:00:00</span></div><button id="sound" title="M · 切换试车原声" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h3l4-3v10l-4-3H2Z"/><path id="sound-symbol" d="m13 8 4 4m0-4-4 4"/></svg>试车原声<kbd>M</kbd></button></div>
+</header>
+<main id="wall">
+ <div id="scene" role="img" aria-label="可旋转的全流量分级燃烧发动机机械剖面模型"></div>
+ <div id="viewport-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <div id="stage-label"><i></i><span id="figure-id">FIG. 01</span><b></b><span id="view-label">纵向剖视</span></div>
+ <div id="stage-foot"><span class="scale-bracket"></span>1 : 8<span class="divider"></span><span id="navigation-hint">拖动旋转 · 滚轮缩放</span></div>
+ <div id="triad" aria-hidden="true"><svg viewBox="0 0 72 55"><path d="M31 35V7" stroke="#8cae99"/><path d="m31 35 24 8" stroke="#c58d75"/><path d="M31 35 12 44" stroke="#7d9fad"/><g fill="#9ea7a6" font-size="9" font-family="monospace"><text x="29" y="7">Y</text><text x="57" y="47">X</text><text x="4" y="50">Z</text></g><circle cx="31" cy="35" r="2" fill="#d2cdc1"/></svg></div>
+ <aside id="identity">
+  <div class="plate-id"><span class="barcode"></span>ENGINEERING PLATE <b>/ 012</b></div>
+  <h1>METHALOX<br><span>FFSC ENGINE</span></h1>
+  <h2>液氧甲烷火箭发动机</h2><div class="subhead">全流量分级燃烧 <span>/</span> 1:8 AEROSPACE CUTAWAY</div>
+  <div class="spec"><div class="section-label"><em></em>试车遥测<small>LIVE TELEMETRY</small></div>
+   <div id="readouts"></div>
+   <div class="throttle"><div><span>推力节流</span><small>THROTTLE</small><b id="throttle-num">100%</b></div><div id="throttle-bar"></div></div>
+  </div>
+ </aside>
+ <aside id="conditions">
+  <div class="section-label"><em></em>试车工况<small>TEST MODES</small><kbd>3</kbd></div>
+  <div id="modes"></div>
+  <div class="schematic">
+   <div class="section-label"><em></em>循环回路<small>FLOW CIRCUIT</small></div>
+   <svg class="flow-map" viewBox="0 0 222 111" role="img" aria-label="双预燃室气流汇入主燃烧室，甲烷流经喷管冷却通道的示意图">
+    <defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".64" fill="#849391" opacity=".25"/></pattern></defs>
+    <rect x="1" y="1" width="220" height="109" fill="url(#dots)"/>
+    <g font-family="monospace" font-size="8.5" letter-spacing="1"><text x="13" y="17" fill="#9ed3e3">LOX</text><text x="180" y="17" fill="#8fc9a9">LCH₄</text></g>
+    <g fill="none" stroke-width="1.5" stroke-linejoin="round"><path d="M22 22v17h24m16 0h12v15h22" stroke="#79b8cf"/><path d="M193 22v17h-25m-16 0h-12v15h-20" stroke="#75b99c"/><path d="M174 39v43h-43l-7-11" stroke="#75b99c"/><path d="M83 59h18m30 0h-13" stroke="#d99559"/>
+    <g stroke="#8cabb6"><circle cx="54" cy="39" r="8"/><path d="m51 35 8 4-8 4z"/></g><g stroke="#7cae99"><circle cx="160" cy="39" r="8"/><path d="m163 35-8 4 8 4z"/></g>
+    <path d="M99 47h22v17l-7 6c0 10 7 17 14 22H92c7-5 14-12 14-22l-7-6z" fill="#393a33" stroke="#c5a27b"/><path d="M101 51h18m-18 3h18m-17 4h16M97 88h26" stroke="#c5a27b" stroke-width=".8"/>
+    <path d="m69 37 4 2-4 2m-49-13 2 4 2-4" stroke="#79b8cf"/><path d="m145 37-4 2 4 2m35 38-4 2 4 2" stroke="#75b99c"/></g>
+    <path d="M110 18v81" stroke="#8f948b" opacity=".4" stroke-dasharray="2 4"/><g fill="#79817f" font-size="7" font-family="monospace"><text x="44" y="58">P–01</text><text x="150" y="58">P–02</text></g>
+   </svg>
+   <div class="legend"><span><i></i>液氧</span><span><i></i>甲烷</span><span><i></i>热燃气</span></div>
+  </div>
+ </aside>
+ <div id="explode-heading"><div class="plate-id"><span class="barcode"></span>EXPLODED ASSEMBLY</div><strong>全流量工程拆解</strong></div>
+ <div id="separation"><label for="spread">分解行程</label><input type="range" id="spread" min="0" max="100" value="100"><output id="spread-value">100%</output></div>
+ <svg id="leaders" aria-hidden="true"></svg><div id="cards"></div>
+</main>
+<footer id="dock"><div class="dock-label"><small>VIEW CONTROL</small><b>观察视角</b></div><div id="views"></div><button id="ignite"><span class="ignite-glyph">↗</span><span><strong>满推力点火与摆动</strong><small>IGNITION SEQUENCE</small></span><kbd>SPACE</kbd></button></footer>
+</div><script type="module" src="/src/main.ts"></script></body></html>

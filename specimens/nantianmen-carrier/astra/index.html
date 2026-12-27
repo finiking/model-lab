@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#070e1b"/>
+<link rel="icon" href="data:,"/>
+<title>南天门计划 · 鸾鸟 — LUANNIAO NTM-01</title>
+</head>
+<body>
+<canvas id="film" aria-label="鸾鸟大型空天载机平台，拖动旋转，滚轮缩放"></canvas>
+<div id="hud">
+  <section id="brand">
+    <div class="identity">
+      <svg class="insignia" viewBox="0 0 66 58" fill="currentColor" aria-hidden="true">
+        <path d="M33 0 39 17 62 8 48 22 36 26 33 15 30 26 18 22 4 8 27 17Z"/>
+        <path d="m0 18 27 12 6 17 6-17 27-12-15 15-10 3-8 22-8-22-10-3Z"/>
+        <path d="M33 23 35.3 30 33 38 30.7 30Z"/>
+      </svg>
+      <div><h1>南天门计划 <i>·</i> 鸾鸟</h1><div class="subtitle">LUANNIAO AEROSPACE CARRIER <em>//</em> NTM-01</div></div>
+    </div>
+    <div class="telemetry"><span>ALT</span> 42,000 m <b>·</b> <span>SPAN</span> 684 m <b>·</b> 88 架玄女</div>
+  </section>
+  <section id="controls">
+    <div id="moods" aria-label="大气环境">
+      <button data-mood="terminator" title="平流晨昏 · Terminator Dawn (Q)">
+        <svg viewBox="0 0 24 24"><path d="M2 16h20M6 20h12M3 9l2 1m14 0 2-1M7 4l1 2m4-4v3m4 1 1-2M6 16a6 6 0 1 1 12 0"/></svg>平流晨昏</button>
+      <button data-mood="aurora" title="极光巡航 · Polar Aurora (Q)">
+        <svg viewBox="0 0 24 24"><path d="M2 16c6 1 7-11 11-10s2 12 9 4M3 20C11 20 11 4 15 13s6 3 7 1M3 11l4-6m12 2 2-4"/></svg>极光巡航</button>
+      <button data-mood="combat" title="轨道迎战 · Orbital Combat (Q)">
+        <svg viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 6-8 11-8-5-8-11V5Z"/><path d="m8 13 4-5 4 5-4-1Z"/></svg>轨道迎战</button>
+    </div>
+    <button id="audio" title="切换空天原声 (M)"><kbd>M</kbd>空天原声</button>
+    <button id="hide" title="隐藏界面 (H)，再次按 H 恢复"><kbd>H</kbd>隐藏界面</button>
+  </section>
+  <div id="annotations"><svg id="leaders" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <nav id="dock" aria-label="舰体视角及控制">
+    <div id="views">
+      <button data-view="1" title="Stratospheric Hero"><kbd>1</kbd>平流巡航</button>
+      <button data-view="2" title="Catapult Deck Macro"><kbd>2</kbd>弹射甲板</button>
+      <button data-view="3" title="Cutaway &amp; Core"><kbd>3</kbd>装甲拆解</button>
+      <button data-view="4" title="Ventral Megastructure"><kbd>4</kbd>仰视巨舰</button>
+    </div>
+    <div class="separator"></div>
+    <label id="engineering">拆解<input aria-label="装甲拆解" id="explode" type="range" min="0" max="100" value="0"/><output>0%</output></label>
+    <div class="separator last"></div>
+    <button id="launch" title="玄女编队弹射 (Space)">
+      <svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.9 1.8c-2.1.2-4.4 2.3-7 4.8l-11-.3-2 2 9 3.1L6 17l-4-.2-1.3 1.6 4.4 1.4 1.3 3.7L8 22l-.1-3.7 5.4-4.9 3.2 9 2-1.9-.4-11.7q4.8-5.6 3.8-7Z"/></svg><span>玄女弹射</span><kbd>Space</kbd>
+    </button>
+  </nav>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

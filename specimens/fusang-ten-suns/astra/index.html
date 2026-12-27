@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071728">
+<link rel="icon" href="data:,">
+<title>Fusang &amp; the Ten Suns · 山海经</title>
+</head>
+<body>
+<canvas id="scene" aria-label="The Fusang world tree and ten suns above the Eastern Sea. Drag to orbit and scroll to zoom."></canvas>
+<div class="shade"></div>
+<div id="hud">
+  <header>
+    <section class="inscription">
+      <h1 lang="zh-CN">扶桑十日</h1><span class="seal" lang="zh-CN">山海<br>经印</span>
+      <div class="subtitle">FUSANG <i>&amp;</i> THE TEN SUNS</div>
+    </section>
+    <div class="tools">
+      <button id="audio" title="Toggle sound (M)" aria-pressed="false">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 11v4M7.5 7v12M13 3v20M18.5 8v10M24 11v4"/></svg>
+        <span>SOUND OFF</span>
+      </button>
+      <i class="divide"></i>
+      <button class="icon" id="guide" title="Story and controls (I)" aria-label="Story and controls">
+        <svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10.2"/><path d="M11 12h2v6m-2 0h4M13 7.5v.7"/></svg>
+      </button>
+    </div>
+  </header>
+  <footer>
+    <section class="mood">
+      <button id="sky" aria-expanded="false" aria-controls="skyOptions">
+        <svg viewBox="0 0 48 48" class="sun" aria-hidden="true">
+          <circle cx="24" cy="24" r="19" stroke-dasharray=".8 2.184"/>
+          <circle cx="24" cy="24" r="11"/>
+          <path d="M24 1v9m0 28v9M1 24h9m28 0h9M8 8l6 6m20 20 6 6M8 40l6-6m20-20 6-6"/>
+          <circle fill="currentColor" cx="24" cy="24" r="6"/>
+        </svg>
+        <span><small>ATMOSPHERE</small><strong id="moodName">Dawn of Tanggu</strong></span>
+        <svg class="caret" viewBox="0 0 16 16"><path d="M2 11l6-6 6 6"/></svg>
+      </button>
+      <div id="skyOptions" hidden>
+        <button>Dawn of Tanggu</button>
+        <button>Solar Eclipse Solstice</button>
+        <button>Mythic Starry Tide</button>
+      </div>
+    </section>
+    <nav aria-label="Camera presets">
+      <div id="viewName">Hero Sea-to-Sky</div>
+      <div class="stops">
+        <button title="Hero Sea-to-Sky (1)" aria-label="Hero Sea-to-Sky">01</button><i></i>
+        <button title="Whirlpool Roots (2)" aria-label="Whirlpool Roots">02</button><i></i>
+        <button title="Perched Suns Crown (3)" aria-label="Perched Suns Crown">03</button><i></i>
+        <button title="Celestial Armillary Summit (4)" aria-label="Celestial Armillary Summit">04</button>
+      </div>
+    </nav>
+    <div class="tools">
+      <button class="icon" id="play" title="Pause motion (Space)" aria-label="Pause motion">
+        <svg viewBox="0 0 26 26"><path d="M9 5v16m8-16v16"/></svg>
+      </button>
+      <i class="divide"></i>
+      <button class="icon" id="full" aria-label="Toggle fullscreen" title="Fullscreen (F)">
+        <svg viewBox="0 0 26 26"><path d="M4 10V4h6m6 0h6v6m0 6v6h-6m-6 0H4v-6"/></svg>
+      </button>
+    </div>
+  </footer>
+</div>
+<dialog id="story">
+  <button id="close" class="icon" aria-label="Close"><svg viewBox="0 0 26 26"><path d="M5 5l16 16M5 21L21 5"/></svg></button>
+  <small>THE CLASSIC OF MOUNTAINS AND SEAS</small>
+  <h2 lang="zh-CN">山海经 · 海外东经</h2>
+  <p lang="zh-CN">水中有大木，九日居下枝，一日居上枝。</p>
+  <p>In the Valley of Boiling Waters, a great mulberry rises from the Eastern Sea. Nine suns rest in its branches while the tenth crosses the heavens, borne by a three-legged crow.</p>
+  <dl>
+    <dt>Orbit / zoom</dt><dd>Drag / scroll</dd>
+    <dt>Camera views</dt><dd>1 – 4</dd>
+    <dt>Change atmosphere</dt><dd>A</dd>
+    <dt>Pause / resume</dt><dd>Space</dd>
+    <dt>Sound / fullscreen</dt><dd>M / F</dd>
+    <dt>Hide / show controls</dt><dd>H</dd>
+  </dl>
+</dialog>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

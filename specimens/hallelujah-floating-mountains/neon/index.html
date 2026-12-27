@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23070b10'/%3E%3Cpath d='M7 15 L16 7 L25 15 L19 26 L13 26 Z' fill='%234ec6ff'/%3E%3C/svg%3E"
+    />
+    <title>HALLELUJAH FLOATING MOUNTAINS // 潘多拉 · 哈利路亚悬浮群山</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas" aria-label="Hallelujah Floating Mountains 3D Showcase"></canvas>
+
+      <div id="hud" class="hud" data-mood="morning">
+        <header class="hud-top-left">
+          <div class="eyebrow">PANDORA ARCHIPELAGO · MEGASCALE DIORAMA</div>
+          <h1 class="title-cn">哈利路亚悬浮群山</h1>
+          <div class="subtitle-row">
+            <span class="subtitle-en">Hallelujah Floating Mountains</span>
+            <span class="sep">·</span>
+            <span id="mood-indicator" class="mood-badge">晨雾云海飞瀑</span>
+          </div>
+        </header>
+
+        <div class="hud-top-right">
+          <button id="btn-audio" class="icon-pill" type="button" title="声音开关 (S)" aria-pressed="false">
+            <span class="dot"></span>
+            <span class="label">声景</span>
+          </button>
+          <button id="btn-hud-toggle" class="icon-pill" type="button" title="隐藏界面 (H)">
+            <span class="label">观景 H</span>
+          </button>
+        </div>
+
+        <nav class="hud-dock" aria-label="视角与天色控制">
+          <div class="dock-group" role="group" aria-label="机位视角">
+            <button class="dock-btn is-active" data-view="hero" type="button">
+              <kbd>1</kbd><span>悬浮峰林全景</span>
+            </button>
+            <button class="dock-btn" data-view="arch" type="button">
+              <kbd>2</kbd><span>飞瀑石拱巡游</span>
+            </button>
+            <button class="dock-btn" data-view="abyss" type="button">
+              <kbd>3</kbd><span>云海仰望巨峰</span>
+            </button>
+            <button class="dock-btn" data-view="summit" type="button">
+              <kbd>4</kbd><span>峰顶环游俯瞰</span>
+            </button>
+          </div>
+
+          <div class="dock-divider" aria-hidden="true"></div>
+
+          <div class="dock-group mood-group" role="group" aria-label="三种天色氛围">
+            <button class="dock-btn mood-btn is-active" data-mood="morning" type="button">
+              <span>晨雾云海飞瀑</span>
+            </button>
+            <button class="dock-btn mood-btn" data-mood="night" type="button">
+              <span>潘多拉荧光夜幕</span>
+            </button>
+            <button class="dock-btn mood-btn" data-mood="sunset" type="button">
+              <span>暮金风暴霞光</span>
+            </button>
+          </div>
+
+          <div class="dock-divider" aria-hidden="true"></div>
+
+          <button id="btn-pulse" class="dock-btn pulse-btn" type="button" title="触发全群山荧光脉动潮汐 (Space)">
+            <kbd>Space</kbd><span>荧光脉动潮汐</span>
+          </button>
+        </nav>
+
+        <div class="hud-hint" aria-hidden="true">
+          拖拽环视 · 滚轮缩放 · 1–4 机位 · M 切换天色 · Space 荧光脉动
+        </div>
+      </div>
+
+      <button id="btn-hud-restore" class="hud-restore" type="button" hidden title="恢复界面 (H)">
+        显示界面 H
+      </button>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

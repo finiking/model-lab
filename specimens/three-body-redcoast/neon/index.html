@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>三体 · 红岸基地与水滴探测器 // RED COAST BASE 1:200</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- CAD Callout SVG Leader Lines + Floating Cards -->
+      <svg id="callout-svg" aria-hidden="true"></svg>
+      <div id="callout-layer" aria-hidden="true"></div>
+
+      <!-- Top-Left Minimal Museum Header -->
+      <header class="hud-header" id="hud-header">
+        <div class="hud-eyebrow">RED COAST BASE // 1:200 THREE-BODY SCI-FI DIORAMA</div>
+        <h1 class="hud-title">三体 · 红岸基地与水滴探测器</h1>
+        <div class="hud-telemetry" id="hud-telemetry">
+          <span class="tele-item"><i class="tele-dot"></i><span id="tele-freq">12,000 MHz</span></span>
+          <span class="tele-sep">|</span>
+          <span class="tele-item"><span id="tele-power">25.0 MW</span></span>
+          <span class="tele-sep">|</span>
+          <span class="tele-item">水滴 <span id="tele-dist">386 m</span></span>
+          <span class="tele-sep">|</span>
+          <span class="tele-item tele-alert" id="tele-alert">太阳增益待发</span>
+        </div>
+      </header>
+
+      <!-- Top-Right Atmosphere & Audio Pills -->
+      <nav class="hud-modes" id="hud-modes" aria-label="大气与氛围模式">
+        <button class="pill-btn active" data-weather="broadcast" title="太阳发射极夜 (3 切换)">
+          <span class="pill-led"></span>太阳发射
+        </button>
+        <button class="pill-btn" data-weather="blizzard" title="极夜暴雪警戒 (3 切换)">
+          <span class="pill-led"></span>极夜暴雪
+        </button>
+        <button class="pill-btn" data-weather="droplet" title="水滴降临金属晨曦 (3 切换)">
+          <span class="pill-led"></span>水滴降临
+        </button>
+        <button class="pill-btn pill-audio" id="btn-audio" title="切换红岸环境原声 (M)">
+          <span class="audio-bars"><i></i><i></i><i></i></span>[M] 红岸原声
+        </button>
+      </nav>
+
+      <!-- Bottom Control Dock -->
+      <footer class="hud-dock" id="hud-dock">
+        <button class="dock-btn active" data-view="hero">
+          <kbd>1</kbd><span>雷达峰全景</span>
+        </button>
+        <button class="dock-btn" data-view="detail">
+          <kbd>2</kbd><span>水滴与发射台特写</span>
+        </button>
+        <button class="dock-btn" data-view="explode">
+          <kbd>4</kbd><span>三层工程拆解</span>
+        </button>
+        <div class="dock-divider"></div>
+        <button class="dock-btn dock-transmit" id="btn-transmit">
+          <kbd>Space</kbd><span>发射红岸电波</span>
+        </button>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,304 @@
+:root {
+  --ink-bg: rgba(15, 22, 27, 0.76);
+  --ink-bg-hover: rgba(24, 35, 42, 0.88);
+  --ink-border: rgba(212, 193, 152, 0.28);
+  --ink-border-active: rgba(226, 200, 146, 0.72);
+  --ink-gold: #dfc48e;
+  --ink-jade: #6eb9a4;
+  --ink-crimson: #d45249;
+  --ink-text: #eef1ed;
+  --ink-muted: #a6b4b8;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #11181e;
+  font-family: var(--sans);
+  color: var(--ink-text);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* Museum Header (Top-Left) */
+.hud-header {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  z-index: 20;
+  padding: 11px 16px 10px;
+  background: var(--ink-bg);
+  border: 1px solid var(--ink-border);
+  border-radius: 10px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  pointer-events: auto;
+}
+
+.hud-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-gold);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.hud-title {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #f4f3ee;
+  line-height: 1.24;
+  margin-bottom: 7px;
+}
+
+.hud-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tele-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #d6dfdc;
+  font-variant-numeric: tabular-nums;
+}
+
+.tele-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tele-dot.hsr { background: var(--ink-crimson); }
+.tele-dot.canal { background: var(--ink-gold); }
+.tele-dot.metro { background: var(--ink-jade); }
+
+/* Climate & Audio Pills (Top-Right) */
+.hud-top-right {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--ink-bg);
+  border: 1px solid var(--ink-border);
+  border-radius: 10px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+.hud-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cdd8da;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.hud-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.hud-btn.active {
+  background: rgba(212, 190, 142, 0.18);
+  border-color: var(--ink-border-active);
+  color: #f8eed6;
+}
+
+.hud-btn .key-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--ink-gold);
+}
+
+.hud-btn.audio-btn {
+  background: var(--ink-bg);
+  border: 1px solid var(--ink-border);
+  padding: 9px 13px;
+  border-radius: 10px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hud-btn.audio-btn.active {
+  border-color: rgba(110, 185, 164, 0.72);
+  background: rgba(34, 88, 76, 0.45);
+  color: #e4f7f1;
+}
+
+/* Bottom Control Dock */
+.hud-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--ink-bg);
+  border: 1px solid var(--ink-border);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+  pointer-events: auto;
+}
+
+.hud-dock .hud-btn {
+  padding: 7px 13px;
+  font-size: 12.5px;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(212, 193, 152, 0.22);
+  margin: 0 2px;
+}
+
+.hud-btn.convergence-btn {
+  border-color: rgba(212, 82, 73, 0.38);
+  background: rgba(185, 42, 38, 0.18);
+  color: #f7dfd8;
+}
+
+.hud-btn.convergence-btn:hover,
+.hud-btn.convergence-btn.active {
+  border-color: rgba(226, 184, 118, 0.78);
+  background: rgba(185, 42, 38, 0.36);
+  color: #fff3e6;
+}
+
+/* 3-Tier Explode CAD Callout Layer */
+.cad-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.cad-layer.visible {
+  opacity: 1;
+}
+
+.cad-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cad-card {
+  position: absolute;
+  width: 248px;
+  padding: 8px 11px;
+  background: rgba(14, 21, 26, 0.84);
+  border: 1px solid rgba(220, 195, 142, 0.42);
+  border-radius: 7px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.cad-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 7px 0 0 7px;
+  background: var(--ink-gold);
+  left: 0;
+}
+
+.cad-card.side-right::before {
+  left: auto;
+  right: 0;
+  border-radius: 0 7px 7px 0;
+}
+
+.cad-tier {
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--ink-gold);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.cad-title {
+  font-family: var(--serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #f3f1ea;
+  line-height: 1.25;
+  margin-bottom: 2px;
+}
+
+.cad-sub {
+  font-size: 11px;
+  color: #b4c2c6;
+  line-height: 1.3;
+}

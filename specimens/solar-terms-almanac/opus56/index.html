@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中国二十四节气 · 天文黄经轨道与光影交互年鉴</title>
+<link rel="icon" href="data:,">
+<style>
+/* 字号阶梯  10 / 11 / 12.5 / 15 / 22 / 34 / 92    栅格 12 栏、栏距 24、基线 4 */
+:root{
+  --paper:#f4efe4;--ink:#26231f;--mute:#676056;--hair:rgba(38,35,31,.17);--rule:rgba(38,35,31,.82);
+  --accent:#2f4a5e;--accent-ink:#2f4a5e;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --song:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:12.5px/1.5 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit;background:none;border:0;border-radius:0}
+button,select{cursor:pointer}
+:focus-visible{outline:1.5px solid var(--accent-ink);outline-offset:3px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.page{width:100%;max-width:1760px;min-height:100vh;margin:0 auto;padding:18px 40px 14px;display:flex;flex-direction:column}
+
+/* 报头 */
+.mast{display:flex;align-items:center;gap:28px;height:38px;border-bottom:1.5px solid var(--rule);padding-bottom:10px}
+.mast h1{font:600 15px/1 var(--song);letter-spacing:.14em;white-space:nowrap}
+.mast .en{font-size:12.5px;font-style:italic;color:var(--mute);white-space:nowrap;margin-left:-14px}
+.cities{display:flex;align-items:center;gap:16px;margin-left:auto}
+.cities button{padding:5px 0 3px;border-bottom:1.5px solid transparent;white-space:nowrap}
+.cities button i{font:10px var(--mono);color:var(--mute);margin-left:3px}
+.cities button[aria-pressed=true]{border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.cities label{display:flex;align-items:center;gap:4px;color:var(--mute);white-space:nowrap}
+.cities input{width:50px;border-bottom:1px solid var(--mute);text-align:right;font:12px var(--mono);color:var(--ink);padding:3px 1px;-moz-appearance:textfield}
+.cities input::-webkit-inner-spin-button{display:none}
+.tools{display:flex;gap:14px;padding-left:22px;border-left:1px solid var(--hair)}
+.tools button{padding:5px 0 3px;white-space:nowrap;border-bottom:1.5px solid transparent}
+.tools button:hover,.cities button:hover,.fig button:hover{color:var(--accent-ink)}
+.tools .play{color:var(--accent-ink);font-weight:700}
+kbd{font:10px var(--mono);border:1px solid var(--hair);padding:0 3px;margin-left:3px;color:var(--mute);font-weight:400}
+
+/* 题名与读数 */
+.band{display:grid;grid-template-columns:196px 176px 1fr;column-gap:20px;align-items:end;padding:10px 0 12px;border-bottom:1px solid var(--hair)}
+.term{font:700 92px/1 var(--song);letter-spacing:-.02em;color:var(--accent-ink);white-space:nowrap}
+.meta{font-size:12.5px;line-height:1.52;padding-bottom:2px}
+.meta b{font-weight:600;font-style:italic;font-size:15px}
+.meta span{display:block;white-space:nowrap}
+.meta .q{color:var(--mute);font-size:11px}
+.reads{display:grid;grid-template-columns:repeat(8,1fr)}
+.reads div{border-left:1px solid var(--hair);padding:1px 0 1px 10px;min-width:0}
+.reads dt{font-size:11px;color:var(--mute);white-space:nowrap}
+.reads dd{font-size:22px;line-height:1.36;white-space:nowrap;letter-spacing:-.045em}
+.reads small{display:block;font-size:11px;line-height:1.35;color:var(--mute);white-space:nowrap}
+.reads small .num{font-size:10.5px}
+.reads .key dd{color:var(--accent-ink)}
+
+/* 图版 */
+.plates{flex:none;height:max(640px,calc(100vh - var(--chrome)));--chrome:241px;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);column-gap:28px;padding-top:10px}
+.band,.clock,#chartBox,#dialBox{contain:layout}
+.fig{display:flex;flex-direction:column;min-width:0;min-height:0}
+.fig>header{display:flex;align-items:baseline;gap:10px;height:22px;font-size:12.5px;white-space:nowrap}
+.fig>header b{font:700 12.5px var(--song);letter-spacing:.06em}
+.fig>header .fact{margin-left:auto;color:var(--mute);font-size:11px}
+.fig>header .fact .num{color:var(--ink);font-size:11px}
+.right{display:flex;flex-direction:column;min-width:0;border-left:1px solid var(--hair);padding-left:28px}
+#dialBox{flex:1;min-height:0;position:relative}
+#dial,#dial0{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+#dial{pointer-events:none;will-change:transform}#dial0,#dial{contain:layout size}#dial .grab{pointer-events:auto}#dial path.grab{pointer-events:stroke}
+#dial text,#dial0 text,#chart text{font-family:var(--song);fill:var(--ink);user-select:none;-webkit-user-select:none}
+#dial .m,#dial0 .m,#chart .m{font-family:var(--mono)}
+.grab,.grab *{cursor:grab;touch-action:none}.dragging,.dragging *{cursor:grabbing!important}
+.tb{cursor:pointer;outline-offset:0}
+.tb:hover text{fill:var(--accent-ink)}
+.pen text{fill:var(--ink);opacity:.66}
+.pen.sec text{opacity:.95}
+.pen.on text{opacity:1;font-weight:700;fill:var(--accent-ink)}
+.pen:hover text{opacity:1}
+#stage{display:block;width:100%}
+.clock{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;height:42px;border-bottom:1px solid var(--hair)}
+.clock .now{line-height:1.25;width:104px}
+.clock .now .num{font-size:15px}
+.clock .now small{display:block;color:var(--mute);font-size:10.5px;white-space:nowrap}
+.track{position:relative;height:34px}
+.track svg{position:absolute;left:0;top:0;width:100%;height:34px;pointer-events:none;overflow:visible}
+#hour{position:absolute;left:-9px;width:calc(100% + 18px);top:0;height:22px;-webkit-appearance:none;appearance:none;cursor:ew-resize;touch-action:pan-y;background:none}
+#hour::-webkit-slider-runnable-track{height:22px;background:none}
+#hour::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:22px;background:linear-gradient(var(--ink),var(--ink)) center/4px 20px no-repeat}
+#hour::-moz-range-track{background:none}
+#hour::-moz-range-thumb{width:4px;height:22px;border:0;border-radius:0;background:var(--ink)}
+.jump{display:flex;gap:10px}
+.jump button{font-size:12px;padding:6px 0;border-bottom:1px solid var(--hair)}
+#chartFig{flex:1;padding-top:9px}
+#chartFig select{border-bottom:1px solid var(--mute);padding:0 2px;color:var(--ink);font-size:12.5px}
+.key-a,.key-b{display:inline-block;width:18px;height:0;border-top:2px solid var(--accent);vertical-align:middle;margin-right:4px}
+.key-b{border-top:1.5px dashed var(--ink)}
+#ref{-webkit-appearance:none;appearance:none;padding-right:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M.5.5 4 4 7.5.5' fill='none' stroke='%23676056'/%3E%3C/svg%3E") no-repeat right 1px center}
+.leg .num{font-size:11.5px}
+#chartBox{flex:1;position:relative;min-height:150px}
+#chart{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:ew-resize;touch-action:pan-y}
+.pentads{display:grid;grid-template-columns:repeat(3,1fr);column-gap:16px;padding-top:6px}
+.pentads section{border-top:1px solid var(--hair);padding-top:5px;min-width:0}
+.pentads section.on{border-top:2px solid var(--accent);padding-top:4px}
+.pentads small{display:flex;justify-content:space-between;color:var(--mute);font-size:11px}
+.pentads small .num{font-size:10px}
+.pentads h3{font:700 15px/1.45 var(--song);white-space:nowrap}
+.pentads .long h3{font-size:12.5px;line-height:1.74;letter-spacing:-.02em}
+.pentads .on h3{color:var(--accent-ink)}
+.pentads p{font-size:11px;line-height:1.45;color:var(--mute);min-height:32px}
+
+.notes{display:grid;grid-template-columns:1.22fr 1.06fr 1.06fr;min-height:46px;column-gap:28px;border-top:1.5px solid var(--rule);margin-top:10px;padding-top:7px;font-size:11px;line-height:1.5;color:var(--mute)}
+.notes b{color:var(--ink);font-weight:700}
+.notes button{color:var(--ink);border-bottom:1px solid var(--mute);padding:0 1px;line-height:1.3}
+.notes button[aria-pressed=true]{color:var(--accent-ink);border-bottom:2px solid var(--accent);font-weight:700}
+.notes .num{font-size:10.5px;color:var(--ink)}
+.exit{display:none}
+
+/* 纯图表态 */
+.pure .mast,.pure .notes,.pure .band,.pure .pentads{display:none}
+.pure .page{padding:22px 40px 20px}
+.pure .exit{display:block;position:fixed;right:40px;bottom:6px;font-size:10.5px;color:var(--mute);line-height:1}
+.pure .plates{padding-top:0;--chrome:42px}
+
+@media (min-width:861px){.clock{contain:layout size}.fig>header,.clock{flex:none}}
+@media (max-width:1240px) and (min-width:861px){
+  .mast .en,.cities button i{display:none}.page{padding-left:24px;padding-right:24px}
+  .band{grid-template-columns:150px 1fr}.term{font-size:72px}.reads{grid-column:1/-1;margin-top:10px}
+}
+@media (max-width:860px){
+  .page{padding:0 16px 24px;min-height:0}
+  .mast{flex-wrap:wrap;height:auto;gap:0;padding:0;border:0}
+  .mast h1{order:1;font-size:13.5px;letter-spacing:.06em;line-height:44px}.mast .en{display:none}
+  .tools{order:2;margin-left:auto;border:0;padding:0;gap:14px}
+  .tools button{min-height:44px;padding:0;font-size:13px}.tools kbd,.tools .wide{display:none}
+  .cities{order:3;width:100%;margin:0;justify-content:space-between;gap:0;border-top:1.5px solid var(--rule);border-bottom:1px solid var(--hair)}
+  .cities button{font-size:14px;height:44px;padding:2px 1px 0}.cities button i{display:none}
+  .cities label{font-size:12px}.cities input{width:44px;height:32px;font-size:16px;letter-spacing:-.05em}
+  .band{grid-template-columns:auto 1fr;column-gap:16px;padding:12px 0 0;border:0}
+  .term{font-size:76px}
+  .reads{grid-column:1/-1;grid-template-columns:repeat(4,1fr);margin-top:12px;border-top:1px solid var(--hair)}
+  .reads div{padding:6px 0 6px 7px;border-bottom:1px solid var(--hair)}
+  .reads div:nth-child(4n+1){border-left:0;padding-left:0}
+  .reads dd{font-size:17px}.reads small{font-size:10.5px}.reads small .num{font-size:10px}
+  .plates{display:block;height:auto;padding-top:12px}
+  .right{border:0;padding:0}
+  #dialBox{flex:none;height:auto;aspect-ratio:358/330}
+  .fig>header{height:auto;min-height:24px;flex-wrap:wrap;gap:0 10px}
+  .fig{margin-bottom:18px}
+  .clock{height:auto;grid-template-columns:1fr auto;padding:8px 0;gap:2px 14px}
+  .clock .track{grid-column:1/-1;grid-row:2;height:48px;margin:0 9px}
+  #hour{height:36px}#hour::-webkit-slider-runnable-track{height:36px}#hour::-webkit-slider-thumb{height:36px;width:18px}
+  .track svg{top:7px}.clock .now{width:auto}
+  .jump button{min-width:40px;min-height:40px;font-size:13px}
+  #chartBox{flex:none;height:250px}
+  .leg{width:100%;margin-left:0!important}
+  .pentads{display:block}.pentads section{display:grid;grid-template-columns:62px 1fr;column-gap:12px;padding:8px 0}
+  .pentads small{display:block;grid-row:1/3}.pentads small .num{display:block}.pentads p{min-height:0;font-size:12px}
+  .notes{display:block;font-size:12px;margin-top:0}.notes p+p{margin-top:8px}
+  .notes button{min-height:32px}
+  .pure .page{padding:16px}.pure .exit{position:static;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="mast">
+  <h1>二十四节气天文年鉴</h1><span class="en">24 Solar Terms Astronomical Almanac</span>
+  <nav class="cities" id="cities" aria-label="观测地"></nav>
+  <div class="tools">
+    <button class="play" id="play" aria-pressed="false">四季流转</button>
+    <button id="today">今日</button>
+    <button id="sound" aria-pressed="true">琴音 开</button>
+    <button id="pure">纯图<kbd>H</kbd></button>
+  </div>
+</header>
+
+<section class="band" aria-label="节气与读数">
+  <h2 class="term" id="term">冬至</h2>
+  <div class="meta"><span><b id="py"></b></span><span id="en"></span><span class="num q" id="inst"></span><span class="q" id="dou"></span></div>
+  <dl class="reads" id="reads"></dl>
+</section>
+
+<main class="plates">
+  <figure class="fig" id="dialFig">
+    <header><b>图一 黄道星盘</b><span class="fact" id="dialFact"></span></header>
+    <div id="dialBox"><svg id="dial0" role="group" aria-label="二十四节气与七十二候刻度"></svg><svg id="dial" role="group" aria-label="太阳黄经星盘"></svg></div>
+  </figure>
+  <div class="right">
+    <figure class="fig" id="stageFig">
+      <header><b>图二 檐下圭表</b><span class="fact" id="stageFact"></span></header>
+      <canvas id="stage" role="img" aria-label="亭台与八尺圭表子午剖面"></canvas>
+      <div class="clock">
+        <div class="now"><span class="num" id="clk"></span><small id="clk2"></small></div>
+        <div class="track"><svg id="ticks" aria-hidden="true"></svg><input type="range" id="hour" min="0" max="24" step="0.05" value="12" aria-label="一日时刻，地方真太阳时"></div>
+        <div class="jump"><button data-j="rise">日出</button><button data-j="noon">正午</button><button data-j="set">日落</button></div>
+      </div>
+    </figure>
+    <figure class="fig" id="chartFig">
+      <header><b>图三 昼长与日高</b><span class="fact leg" id="leg"></span></header>
+      <div id="chartBox"><svg id="chart" aria-label="全年昼长与正午太阳高度对比"></svg></div>
+      <div class="pentads" id="pentads"></div>
+    </figure>
+  </div>
+</main>
+
+<footer class="notes">
+  <p><b>① 日出没</b> <button data-h="geo">几何地平</button>　<button data-h="std">计折射与视半径</button>　<span id="n1"></span></p>
+  <p><b>② 圭影</b> 影长 = 8 尺 × cot <i>h</i>，按日面中心，不计半影。尺取明清量天尺 <span class="num">24.525</span> cm，表高合 <span class="num">1.962</span> m。<span id="n2"></span></p>
+  <p><b>③ 时与候</b> 时刻为地方真太阳时，正午恒为 12:00；北京时间另加经度差与时差。赤纬取当日定值，交节时刻误差约 15 分。候名依《月令七十二候集解》，每候黄经 5°。</p>
+</footer>
+<div class="exit">按 H 或点此返回</div>
+</div>
+
+<script id="astro-engine">
+/* 天文引擎：纯函数，无 DOM 依赖。页面与 qa/test-astro.mjs 使用同一段代码。角度单位均为度。 */
+const Astro=(()=>{
+  const R=Math.PI/180, EPS=23.4393, H_GEO=0, H_STD=-0.833, GNOMON=8, CHI_CM=24.525;
+  const sin=d=>Math.sin(d*R), cos=d=>Math.cos(d*R), tan=d=>Math.tan(d*R), asin=x=>Math.asin(Math.max(-1,Math.min(1,x)))/R;
+  const norm=d=>{const r=((d%360)+360)%360;return r===360?0:r};
+  const diff=(a,b)=>norm(a-b+180)-180;                       // a−b，取 [-180,180)
+  const declination=lam=>asin(sin(EPS)*sin(lam));             // sin δ = sin ε · sin λ
+  const noonAltitude=(phi,dec)=>90-Math.abs(phi-dec);
+  // 半日弧 H₀：cos H₀ = (sin h₀ − sin φ sin δ)/(cos φ cos δ)；极昼 180，极夜 0
+  function halfArc(phi,dec,h0=H_GEO){
+    const n=sin(h0)-sin(phi)*sin(dec), d=cos(phi)*cos(dec);
+    if(d<1e-9) return Math.abs(n)<1e-9?90:(n<0?180:0);
+    const c=n/d; return c>=1?0:c<=-1?180:Math.acos(c)/R;
+  }
+  const dayHours=(phi,dec,h0)=>halfArc(phi,dec,h0)*2/15;
+  function dayTimes(phi,dec,h0){const D=dayHours(phi,dec,h0);
+    return {day:D,night:24-D,rise:12-D/2,set:12+D/2,polar:D>=24?'昼':D<=0?'夜':''};}
+  // 太阳方向单位向量：S 向南、W 向西、U 向天顶；t 为真太阳时
+  function sunVector(phi,dec,t){const H=(t-12)*15;
+    return {S:cos(H)*sin(phi)*cos(dec)-sin(dec)*cos(phi),W:sin(H)*cos(dec),U:sin(phi)*sin(dec)+cos(phi)*cos(dec)*cos(H)};}
+  const altitude=v=>asin(v.U);
+  const profileAngle=v=>Math.atan2(v.U,v.S)/R;                // 子午剖面内的太阳高度（竖直遮阳角）
+  const shadow=h=>h<=0?Infinity:GNOMON*Math.max(0,cos(h))/sin(h); // 尺
+  // Meeus《Astronomical Algorithms》第 25 章低精度太阳视黄经（约 0.01°）
+  const T=jd=>(jd-2451545)/36525;
+  const L0=t=>norm(280.46646+36000.76983*t+0.0003032*t*t);
+  function sunLongitude(jd){const t=T(jd),M=357.52911+35999.05029*t-0.0001537*t*t,
+    C=(1.914602-0.004817*t-0.000014*t*t)*sin(M)+(0.019993-0.000101*t)*sin(2*M)+0.000289*sin(3*M),om=125.04-1934.136*t;
+    return norm(L0(t)+C-0.00569-0.00478*sin(om));}
+  const jdFromMs=ms=>ms/864e5+2440587.5+69.2/86400, msFromJd=jd=>(jd-69.2/86400-2440587.5)*864e5; // ΔT≈69.2 s
+  function instantOf(lam,year){                                // 该年内太阳到达视黄经 λ 的 UTC 毫秒
+    let jd=jdFromMs(Date.UTC(year,0,1))+norm(lam-280.2)/360*365.2422;
+    for(let i=0;i<12;i++){const e=diff(lam,sunLongitude(jd)); jd+=e*365.2422/360; if(Math.abs(e)<1e-7)break;}
+    return msFromJd(jd);}
+  function equationOfTime(jd){                                 // 分钟，真时 − 平时
+    const l=sunLongitude(jd),ra=Math.atan2(cos(EPS)*sin(l),cos(l))/R; return diff(L0(T(jd))-0.0057183,ra)*4;}
+  const toBeijing=(t,lon,eot)=>t-eot/60+(120-lon)/15;          // 真太阳时 → 北京时间（小时）
+  return {R,EPS,H_GEO,H_STD,GNOMON,CHI_CM,sin,cos,tan,norm,diff,declination,noonAltitude,halfArc,dayHours,dayTimes,sunVector,altitude,profileAngle,shadow,sunLongitude,jdFromMs,instantOf,equationOfTime,toBeijing};
+})();
+</script>
+
+<script id="almanac-data">
+// 自春分 0° 起，每 15° 一气：[名, 拼音, 英译, 斗指, 色名, 色值, [三候名, 释]×3]
+const TERMS=[
+['春分','Chūnfēn','Spring Equinox','卯','葱青','#7f9a45',[['玄鸟至','燕子自南方归来'],['雷乃发声','阳气渐盛，始闻春雷'],['始电','雷雨初见电光']]],
+['清明','Qīngmíng','Pure Brightness','乙','青瓷','#5f9488',[['桐始华','白桐花开'],['田鼠化为鴽','田鼠入穴，鹌鹑类小鸟出'],['虹始见','雨后日照，初见彩虹']]],
+['谷雨','Gǔyǔ','Grain Rain','辰','豆绿','#5c8d58',[['萍始生','浮萍始浮水面'],['鸣鸠拂其羽','布谷振羽，催人播种'],['戴胜降于桑','戴胜落桑，蚕事将起']]],
+['立夏','Lìxià','Start of Summer','巽','石绿','#47835a',[['蝼蝈鸣','蝼蛄或蛙类始鸣'],['蚯蚓出','土温回升，蚯蚓钻出'],['王瓜生','王瓜藤蔓始长']]],
+['小满','Xiǎomǎn','Grain Buds','巳','苦菜','#8f8d33',[['苦菜秀','苦菜开花'],['靡草死','喜阴细草枯于强光'],['麦秋至','麦熟之时，于麦为秋']]],
+['芒种','Mángzhòng','Grain in Ear','丙','麦金','#b58a2c',[['螳螂生','卵鞘破，小螳螂出'],['鵙始鸣','伯劳开始鸣叫'],['反舌无声','乌鸫停止效鸣']]],
+['夏至','Xiàzhì','Summer Solstice','午','榴红','#c04a2b',[['鹿角解','鹿角脱落'],['蜩始鸣','雄蝉鼓翼而鸣'],['半夏生','半夏生于沼泽水田']]],
+['小暑','Xiǎoshǔ','Minor Heat','丁','朱槿','#bd4438',[['温风至','风中已无凉意'],['蟋蟀居壁','蟋蟀羽翼初成，居穴壁'],['鹰始击','雏鹰习飞搏击']]],
+['大暑','Dàshǔ','Major Heat','未','赤绛','#a93a37',[['腐草为萤','萤火虫自腐草间化出'],['土润溽暑','土湿气蒸，闷热难当'],['大雨时行','时有大雨至']]],
+['立秋','Lìqiū','Start of Autumn','坤','琥珀','#b9702f',[['凉风至','西风始带凉意'],['白露降','清晨雾气茫白'],['寒蝉鸣','寒蝉感阴而鸣']]],
+['处暑','Chǔshǔ','End of Heat','申','秋香','#a67f38',[['鹰乃祭鸟','鹰捕鸟陈列如祭'],['天地始肃','万物始凋，气转肃清'],['禾乃登','黍稷稻粱成熟']]],
+['白露','Báilù','White Dew','庚','苍葭','#74866f',[['鸿雁来','鸿雁自北南飞'],['玄鸟归','燕子南归避寒'],['群鸟养羞','百鸟储食备冬']]],
+['秋分','Qiūfēn','Autumn Equinox','酉','桂黄','#b27c26',[['雷始收声','阴气渐盛，雷声止'],['蛰虫坯户','虫以细土封培洞口'],['水始涸','天干水气渐竭']]],
+['寒露','Hánlù','Cold Dew','辛','菊褐','#a2652f',[['鸿雁来宾','后至之雁如宾客'],['雀入大水为蛤','雀隐，海边蛤多，古人谓其化'],['菊有黄华','菊花开黄']]],
+['霜降','Shuāngjiàng','Frost Descent','戌','赭石','#99563a',[['豺祭兽','豺捕兽陈列如祭'],['草木黄落','叶黄飘落'],['蛰虫咸俯','蛰虫垂首不食']]],
+['立冬','Lìdōng','Start of Winter','乾','驼褐','#7b6654',[['水始冰','水面初凝薄冰'],['地始冻','土气凝寒始冻'],['雉入大水为蜃','雉隐，大蛤见，古人谓其化']]],
+['小雪','Xiǎoxuě','Minor Snow','亥','霁灰','#667786',[['虹藏不见','雨少，虹不复见'],['天气上升地气下降','天地之气不交'],['闭塞而成冬','万物闭藏，严冬成']]],
+['大雪','Dàxuě','Major Snow','壬','黛青','#3f5b6e',[['鹖鴠不鸣','寒号鸟不再鸣'],['虎始交','虎感微阳而求偶'],['荔挺出','马蔺抽出新芽']]],
+['冬至','Dōngzhì','Winter Solstice','子','玄青','#33475c',[['蚯蚓结','蚯蚓蜷曲如结'],['麋角解','麋角脱落'],['水泉动','地下泉水始温流']]],
+['小寒','Xiǎohán','Minor Cold','癸','冰蓝','#4f6d80',[['雁北乡','大雁启程北归'],['鹊始巢','喜鹊衔枝筑巢'],['雉雊','雄雉感阳而鸣']]],
+['大寒','Dàhán','Major Cold','丑','绛梅','#8a5262',[['鸡乳','母鸡始孵育雏鸡'],['征鸟厉疾','鹰隼捕食正猛'],['水泽腹坚','河心冰厚而坚']]],
+['立春','Lìchūn','Start of Spring','艮','柳青','#6f8a3e',[['东风解冻','东风送暖，冰消冻解'],['蛰虫始振','冬眠之虫初醒而动'],['鱼陟负冰','鱼上游，如背负碎冰']]],
+['雨水','Yǔshuǐ','Rain Water','寅','天水碧','#55908a',[['獭祭鱼','水獭捕鱼陈列如祭'],['候雁北','大雁北飞'],['草木萌动','草木抽出新芽']]],
+['惊蛰','Jīngzhé','Awakening of Insects','甲','桃夭','#b9615c',[['桃始华','桃花始开'],['仓庚鸣','黄鹂开始鸣唱'],['鹰化为鸠','鹰隐鸠鸣，古人谓其化']]]
+].map((t,i)=>({name:t[0],py:t[1],en:t[2],dou:t[3],cname:t[4],color:t[5],hou:t[6],lam:i*15}));
+const CITIES=[['漠河',53,122.5],['哈尔滨',45.8,126.6],['北京',39.9,116.4],['杭州',30.3,120.2],['拉萨',29.7,91.1],['广州',23.1,113.3]].map(c=>({name:c[0],lat:c[1],lon:c[2]}));
+</script>
+
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], A=Astro, D2R=A.R;
+const clamp=(x,a,b)=>x<a?a:x>b?b:x, p2=n=>String(n).padStart(2,'0');
+const YEAR=new Date().getFullYear(), reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const S={lam:0,lat:39.9,lon:116.4,city:'北京',ref:'广州',t:12,h0:A.H_GEO,playing:false,sound:true};
+const mobile=()=>innerWidth<=860;
+
+/* ---------- 色 ---------- */
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k), rgb=(c,a)=>a==null?`rgb(${c.map(Math.round)})`:`rgba(${c.map(Math.round)},${a})`;
+const COL=TERMS.map(t=>hex(t.color)), PAPER=[246,241,230], INK=[38,35,31];
+const lum=c=>{const f=c.map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};
+const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+let TH,thLam=null;
+function theme(lam,force){if(!force&&thLam!=null&&Math.abs(A.diff(lam,thLam))<1)return;thLam=lam;const k=lam/15,i=Math.floor(k)%24,f=k-Math.floor(k),acc=mix(COL[i],COL[(i+1)%24],f),paper=mix(PAPER,mix(acc,[255,255,255],.45),.1);
+  let ink=acc; for(let n=0;n<14&&contrast(ink,paper)<5.2;n++)ink=mix(ink,INK,.12);
+  TH={acc,paper,ink}; const r=document.documentElement.style; r.setProperty('--accent',rgb(acc));r.setProperty('--accent-ink',rgb(ink));r.setProperty('--paper',rgb(paper));}
+
+/* ---------- 推算 ---------- */
+let V={};
+function hm(h){const m=Math.round(h*60);return p2(Math.floor(m/60))+'h'+p2(m%60)+'m'}
+function clock(h){const m=((Math.round(h*60)%1440)+1440)%1440;return p2(Math.floor(m/60))+':'+p2(m%60)}
+const chi=L=>!isFinite(L)?'无影':L>=100?L.toFixed(0):L.toFixed(2);
+function compute(){
+  const lam=S.lam,dec=A.declination(lam),ms=A.instantOf(lam,YEAR),eot=A.equationOfTime(A.jdFromMs(ms));
+  const idx=Math.floor(lam/15+1e-9)%24, within=lam-idx*15, pen=clamp(Math.floor(within/5+1e-9),0,2);
+  V={lam,dec,ms,eot,idx,within:Math.max(0,within),pen,hmax:A.noonAltitude(S.lat,dec),...A.dayTimes(S.lat,dec,S.h0),
+    other:A.dayHours(S.lat,dec,S.h0===A.H_GEO?A.H_STD:A.H_GEO),sun:A.sunVector(S.lat,dec,S.t)};
+  V.shadow=A.shadow(V.hmax); V.alt=A.altitude(V.sun);
+}
+const bj=t=>clock(A.toBeijing(t,S.lon,V.eot));
+const bjDate=ms=>{const d=new Date(ms+288e5);return {s:`${d.getUTCMonth()+1}月${d.getUTCDate()}日`,h:p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())}};
+
+/* ---------- 读数 ---------- */
+const READS=[['lam','太阳黄经 λ'],['dec','太阳赤纬 δ'],['hmax','正午日高 h'],['rise','日出 ①'],['set','日落 ①'],['day','昼长 ①'],['night','夜长'],['sh','八尺表影 ②']];
+$('#reads').innerHTML=READS.map(r=>`<div class="${r[0]==='lam'||r[0]==='sh'?'key':''}"><dt>${r[1]}</dt><dd class="num" id="r-${r[0]}"></dd><small id="s-${r[0]}"></small></div>`).join('');
+let tick=0; // 流转时读数每 4 帧刷新一次（约 15 Hz），图形仍逐帧
+const put=(id,v)=>{if(play&&tick%4)return;const e=document.getElementById(id);if(e._v!==v){e._v=v;e.innerHTML=v}};
+const N=x=>`<span class="num">${x}</span>`;
+function drawReads(){
+  const t=TERMS[V.idx]; put('term',t.name);put('py',t.py);put('en',t.en);
+  const ti=bjDate(A.instantOf(t.lam,YEAR)); put('inst',`${YEAR}年${ti.s} ${ti.h} 交节`);put('dou',`斗指${t.dou}　色取${t.cname}`);
+  const sg=V.dec<-.005?'−':V.dec>.005?'+':'';
+  put('r-lam',V.lam.toFixed(2)+'°');put('s-lam',V.within<.05?'正交 '+t.name:`${t.name}后 ${N(V.within.toFixed(1)+'°')}`);
+  put('r-dec',sg+Math.abs(V.dec).toFixed(2)+'°');put('s-dec',Math.abs(V.dec)<.005?'日直射赤道':`日直射${V.dec>0?'北':'南'}纬`);
+  put('r-hmax',V.hmax.toFixed(2)+'°');put('s-hmax',Math.abs(V.dec-S.lat)<.005?'日当天顶':V.dec>S.lat?'日在天顶以北':`纬度 ${N(S.lat.toFixed(1)+'°N')}`);
+  put('r-rise',V.polar?'极'+V.polar:clock(V.rise));put('s-rise',V.polar?'日不'+(V.polar==='昼'?'落':'出'):`北京时 ${N(bj(V.rise))}`);
+  put('r-set',V.polar?'极'+V.polar:clock(V.set));put('s-set',V.polar?'日不'+(V.polar==='昼'?'落':'出'):`北京时 ${N(bj(V.set))}`);
+  put('r-day',hm(V.day));const o=Math.round(V.other*60)-Math.round(V.day*60);
+  put('s-day',S.h0===A.H_GEO?`计折射 ${N('+'+o+'m')}`:`纯几何 ${N((o>0?'+':o<0?'−':'')+Math.abs(o)+'m')}`);
+  put('r-night',hm(V.night));put('s-night',`昼占 ${N((V.day/24*100).toFixed(1)+'%')}`);
+  put('r-sh',chi(V.shadow)+(isFinite(V.shadow)?'<span style="font:12px var(--song);margin-left:2px">尺</span>':''));
+  put('s-sh',isFinite(V.shadow)?`合 ${N((V.shadow*A.CHI_CM/100).toFixed(2)+' m')}`:'日不出地平');
+  $$('[data-h]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.h==='geo')===(S.h0===A.H_GEO)));
+  const g=hm(A.dayHours(S.lat,0,A.H_GEO)),s=hm(A.dayHours(S.lat,0,A.H_STD));
+  put('n1',S.h0===A.H_GEO?`日面中心过 h₀=0° 即为出没，故春秋分昼长在各纬度恰为 ${N(g)}。若计大气折射 34′ 与视半径 16′（h₀=−0.833°），${S.city}春秋分为 ${N(s)}。`
+    :`日面上缘过视地平，h₀=−0.833°（折射 34′ + 视半径 16′），合民用历书。因此${S.city}春秋分昼长为 ${N(s)}，比几何值 ${N(g)} 略长，纬度愈高愈甚。`);
+  const w=A.shadow(A.noonAltitude(S.lat,-A.EPS)),u=A.shadow(A.noonAltitude(S.lat,A.EPS));
+  put('n2',`${S.city}正午影一年由 ${N(chi(u))} 至 ${N(isFinite(w)?chi(w)+' 尺':'无影')}。`);
+}
+
+/* ---------- 图一 星盘 ---------- */
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a,p,txt)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p&&p.appendChild(e);return e};
+const dial=$('#dial'),base=$('#dial0'); let G=null;
+// 椭圆环上的点：λ=0 在下（近观者），逆时针递增；与三维正交投影一致
+const pt=(a,b,l)=>[G.cx+a*A.sin(l),G.cy+b*A.cos(l)];
+const f1=n=>n.toFixed(1), P=p=>f1(p[0])+' '+f1(p[1]);
+const ellArc=(a,b,l0,l1,mv='M')=>{const n=Math.max(2,Math.ceil(Math.abs(l1-l0)/2));let s='';for(let i=0;i<=n;i++)s+=(i?'L':mv)+P(pt(a,b,l0+(l1-l0)*i/n));return s};
+const sector=(o,i,l0,l1)=>ellArc(o[0],o[1],l0,l1)+ellArc(i[0],i[1],l1,l0,'L')+'Z';
+// 地球：黄道坐标正交相机。e 为相机高出黄道面的角度
+function camera(e){const s=A.sin(e),c=A.cos(e);return v=>[v[1],-(v[2]*c-v[0]*s),v[2]*s+v[0]*c]} // [屏x, 屏y(向下), 深度]
+const POLE=[0,A.sin(A.EPS),A.cos(A.EPS)];
+const add=(a,b,k=1)=>a.map((v,i)=>v+b[i]*k),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/Math.hypot(...a));
+function earth(g,cx,cy,R,elev,full){
+  const cam=camera(elev),W={cx,cy,R,cam,full};
+  const at=v=>{const q=cam(v);return [cx+q[0]*R,cy+q[1]*R,q[2]]}; W.at=at;
+  if(full)el('path',{d:line(at,mul(POLE,-1.36),mul(POLE,-.98)),stroke:'var(--ink)','stroke-width':1},g);
+  el('circle',{cx,cy,r:R,fill:'#3b4048'},g);
+  W.hat=el('circle',{cx,cy,r:R,fill:'url(#hatch)'},g);
+  W.day=el('path',{fill:'#fbf6ea'},g);
+  W.grid=el('path',{fill:'none',stroke:'#8d8778','stroke-width':.6,opacity:.75},g);
+  W.eq=el('path',{fill:'none',stroke:'#8d8778','stroke-width':1.1},g);
+  W.night=el('path',{fill:'none',stroke:'#c9c2b0','stroke-width':full?2.2:1.6,'stroke-dasharray':full?'2 2.5':'none'},g);
+  W.dayArc=el('path',{fill:'none',stroke:'var(--accent)','stroke-width':full?3.2:2},g);
+  W.term=el('path',{fill:'none',stroke:'var(--ink)','stroke-width':1.1},g);
+  el('circle',{cx,cy,r:R,fill:'none',stroke:'var(--ink)','stroke-width':1.1},g);
+  el('path',{d:line(at,mul(POLE,1),mul(POLE,1.36)),stroke:'var(--ink)','stroke-width':1.3},g);
+  if(!full){el('path',{d:line(at,mul(POLE,-1.36),mul(POLE,-1)),stroke:'var(--ink)','stroke-width':1.3},g);}
+  const pp=at(POLE);el('circle',{cx:pp[0],cy:pp[1],r:1.8,fill:'var(--ink)'},g);
+  // ε 角：黄道面法线与自转轴
+  el('path',{d:line(at,[0,0,1],[0,0,1.36]),stroke:'var(--ink)','stroke-width':.8,'stroke-dasharray':'2 2.5'},g);
+  let a='';for(let i=0;i<=10;i++){const q=at(mul([0,A.sin(A.EPS*i/10),A.cos(A.EPS*i/10)],1.26));a+=(i?'L':'M')+P(q)}
+  el('path',{d:a,fill:'none',stroke:'var(--accent)','stroke-width':1.4},g);
+  if(full){W.obs=el('circle',{r:4,fill:'var(--accent)',stroke:'#fbf6ea','stroke-width':1.5},g);W.sub=el('path',{fill:'none',stroke:'var(--accent-ink)','stroke-width':1.2},g);}
+  return W;
+}
+const line=(at,a,b)=>'M'+P(at(a))+'L'+P(at(b));
+const latPoint=(lat,q1,q2,H)=>add(add(mul(POLE,A.sin(lat)),q1,A.cos(lat)*A.cos(H)),q2,A.cos(lat)*A.sin(H));
+function curve(at,fn,keep){let s='',on=false;for(let i=0;i<=180;i++){const v=fn(i*2),q=at(v),k=q[2]>=-.002&&keep(v);s+=k?(on?'L':'M')+P(q):'';on=k}return s}
+function updateEarth(W,lam){
+  const {at,cam,R,cx,cy}=W, s=[A.cos(lam),A.sin(lam),0], c=cam(s), sx=c[0],sy=c[1],sz=c[2], xy=Math.hypot(sx,sy), th=Math.atan2(sy,sx);
+  // 昼半球投影 = 朝日一侧半圆 + 晨昏线可见半椭圆
+  let d='',term='';const n=48;
+  for(let i=0;i<=n;i++){const a=th-Math.PI/2+Math.PI*i/n;d+=(i?'L':'M')+f1(cx+R*Math.cos(a))+' '+f1(cy+R*Math.sin(a))}
+  for(let i=0;i<=n;i++){const a=Math.PI*i/n,u=Math.cos(a),w=-sz*Math.sin(a);
+    const x=-Math.sin(th)*u+Math.cos(th)*w,y=Math.cos(th)*u+Math.sin(th)*w,q=f1(cx+R*x)+' '+f1(cy+R*y);d+='L'+q;term+=(i?'L':'M')+q}
+  W.day.setAttribute('d',d+'Z');W.term.setAttribute('d',term);
+  // q1 指向太阳子午面（正午），q2 向东；时角 H 西正，故取 −H
+  const q1=unit(add(s,POLE,-dot(s,POLE))),q2=cross(POLE,q1),sh=A.sin(S.h0);
+  const all=()=>true;let g='';
+  for(const L of [A.EPS,-A.EPS,90-A.EPS])g+=curve(at,h=>latPoint(L,q1,q2,h),all);
+  if(W.full){const off=-(S.t-12)*15;for(let m=0;m<12;m++){let on=false;for(let i=-9;i<=9;i++){const q=at(latPoint(i*10,q1,q2,off+m*30)),k=q[2]>=0;g+=k?(on?'L':'M')+P(q):'';on=k}}}
+  W.grid.setAttribute('d',g);W.eq.setAttribute('d',curve(at,h=>latPoint(0,q1,q2,h),all));
+  const fn=h=>latPoint(S.lat,q1,q2,h);
+  W.dayArc.setAttribute('d',curve(at,fn,v=>dot(v,s)>=sh));W.night.setAttribute('d',curve(at,fn,v=>dot(v,s)<sh));
+  if(W.full){const o=at(latPoint(S.lat,q1,q2,(S.t-12)*-15));W.obs.setAttribute('cx',f1(o[0]));W.obs.setAttribute('cy',f1(o[1]));W.obs.setAttribute('opacity',o[2]>=0?1:.25);
+    const b=at(s);W.sub.setAttribute('d',b[2]>=0?`M${f1(b[0]-5)} ${f1(b[1])}h10M${f1(b[0])} ${f1(b[1]-5)}v10`:'');}
+}
+function buildDial(){
+  dial.textContent=base.textContent='';const mb=mobile(),pure=document.body.classList.contains('pure');
+  const w=mb?358:790,h=mb?330:620;
+  G=mb?{w,h,cx:179,cy:166,o:[177,160],n:[158,141],i:[122,105],k:[116,99],d:null,s:[99,82],R:52}
+      :{w,h,cx:395,cy:312,o:[388,304],n:[319,235],i:[275,190],k:[266,181],d:[253,168],s:[228,144],R:92};
+  G.elev=Math.asin(G.s[1]/G.s[0])/D2R;
+  for(const q of [dial,base])q.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const defs=el('defs',{},dial),ht=el('pattern',{id:'hatch',width:4,height:4,patternUnits:'userSpaceOnUse',patternTransform:'rotate(35)'},defs);
+  el('line',{x1:0,y1:0,x2:0,y2:4,stroke:'#cfc8b6','stroke-width':.55,opacity:.5},ht);
+  G.secA=el('path',{fill:'var(--accent)',opacity:.1},dial);G.secB=el('path',{fill:'var(--accent)',opacity:.2},dial);
+  let hair='',mid='',strong='';
+  for(let i=0;i<72;i++){const l=i*5;const on=i%3===0;if(!mb)(on?mid+='M'+P(pt(...G.n,l))+'L'+P(pt(...G.o,l)):hair+='M'+P(pt(...G.n,l))+'L'+P(pt(...G.n.map(v=>v+5),l)));
+    else hair+='M'+P(pt(...G.o,l))+'L'+P(pt(...G.o.map(v=>v-(on?12:6)),l));
+    mid+='M'+P(pt(...G.i,l))+'L'+P(pt(...G.k,l));}
+  for(let i=0;i<360;i++)if(i%5&&!mb)hair+='M'+P(pt(...G.i,i))+'L'+P(pt(G.i[0]-4,G.i[1]-4,i));
+  for(const l of [0,90,180,270])strong+='M'+P(pt(...G.s,l))+'L'+P(pt(G.R*1.45,G.R*1.45*(l%180?1:.98),l));
+  el('path',{d:hair,stroke:'var(--ink)','stroke-width':.6,opacity:.55},base);el('path',{d:mid,stroke:'var(--ink)','stroke-width':.7,opacity:.75},base);
+  for(const [r,sw,op] of [[G.o,1.3,1],[G.n,.7,.7],[G.i,1.1,1]])el('ellipse',{cx:G.cx,cy:G.cy,rx:r[0],ry:r[1],fill:'none',stroke:'var(--ink)','stroke-width':sw,opacity:op},base);
+  el('path',{d:strong,stroke:'var(--ink)','stroke-width':.8,opacity:.6,'stroke-dasharray':'1 3'},base);
+  el('ellipse',{cx:G.cx,cy:G.cy,rx:G.s[0],ry:G.s[1],fill:'none',stroke:'var(--accent)','stroke-width':1.4},base);
+  // 七十二候
+  G.pens=[];
+  if(!mb)TERMS.forEach((t,i)=>t.hou.forEach((hh,j)=>{
+    const l=i*15+j*5+2.5,sx=A.sin(l),sy=A.cos(l),g=el('g',{class:'pen','data-l':i*15+j*5},base);
+    // 罗盘式排字：左右两侧沿径向横读，上下两侧沿径向直读；字随径向微转
+    const hz=Math.abs(sx)>=Math.abs(sy),ang=Math.atan2(sy,sx)/D2R,rot=hz?(sx>0?ang:ang-180):(sy>0?ang-90:ang+90),out=hz?sx>0:sy>0;
+    const parts=hh[0].length>6?[hh[0].slice(0,4),hh[0].slice(4)]:[hh[0]],b=pt(...G.n.map((v,q)=>v+(G.o[q]-v)*.5+2),l),ux=-A.sin(rot),uy=A.cos(rot);
+    parts.forEach((str,pi)=>{const ch=[...str],fs=ch.length>5?9.8:10.5,pitch=fs+.4,off=parts.length>1?(pi?5.8:-5.8)*(hz?1:-1):0,ox=hz?ux*off:A.cos(rot)*off,oy=hz?uy*off:A.sin(rot)*off;
+      ch.forEach((cc,q)=>{const k=(q-(ch.length-1)/2)*pitch*(out?1:-1),x=f1(b[0]+sx*k+ox),y=f1(b[1]+sy*k+oy);
+        el('text',{x,y,'font-size':fs,'text-anchor':'middle','dominant-baseline':'central',transform:`rotate(${f1(rot)} ${x} ${y})`},g,cc)})});
+    g.addEventListener('click',()=>glide(i*15+j*5));el('title',{},g,TERMS[i].name+' · '+hh[0]);G.pens.push(g)}));
+  else G.hz=['初','二','三'].map(c=>el('text',{'font-size':10,'text-anchor':'middle','dominant-baseline':'central',style:'fill:var(--accent-ink);font-weight:700'},dial,c));
+  // 廿四气
+  G.tb=TERMS.map((t,i)=>{const g=el('g',{class:'tb',role:'button','aria-label':`${t.name} 黄经 ${t.lam}°`,'data-i':i},base);
+    el('path',{d:sector(G.n,G.i,t.lam-7.5,t.lam+7.5),fill:'transparent'},g);
+    const c=pt((G.n[0]+G.i[0])/2,(G.n[1]+G.i[1])/2,t.lam);
+    G.w=mb?12:16.5;el('text',{x:f1(c[0]),y:f1(c[1]),'font-size':G.w,'text-anchor':'middle','dominant-baseline':'central'},g,t.name);
+    if(G.d){const q=pt(...G.d,t.lam);el('text',{x:f1(q[0]),y:f1(q[1]),class:'m deg','font-size':9.5,'text-anchor':'middle','dominant-baseline':'central',opacity:.72},g,t.lam+'°')}
+    g.addEventListener('click',()=>{if(!dragMoved)glide(t.lam)});return g});
+  // 地球
+  G.beam=el('path',{fill:'var(--accent)',opacity:.13},dial);
+  G.E=earth(dial,G.cx,G.cy,G.R,G.elev,true);
+  if(!mb){const q=G.E.at(mul(POLE,1.36));el('text',{x:f1(q[0]+6),y:f1(q[1]+1),'font-size':11,'dominant-baseline':'central'},dial,'自转轴');}
+  // 侧视：相机落在黄道面内，轴倾为真角
+  const ins=mb?{x:27,y:297,r:17}:{x:52,y:572,r:33};
+  if(!mb){el('line',{x1:ins.x-ins.r-20,x2:ins.x+ins.r+20,y1:ins.y,y2:ins.y,stroke:'var(--ink)','stroke-width':.6,opacity:.6},dial);
+    G.I=earth(dial,ins.x,ins.y,ins.r,0,false);
+    
+    el('text',{x:ins.x+ins.r+16,y:ins.y+ins.r-6,'font-size':11},dial,'黄道面侧视');el('text',{x:ins.x+ins.r+16,y:ins.y+ins.r+9,'font-size':10.5,class:'m'},dial,'ε 23.44°');
+    const lx=w-4;[['昼弧','var(--accent)','none',3],['夜弧','#8f8877','2 2.5',2.4]].forEach((q,i)=>{const y=ins.y+ins.r-12+i*17;
+      el('line',{x1:lx-58,x2:lx-30,y1:y,y2:y,stroke:q[1],'stroke-width':q[3],'stroke-dasharray':q[2]},dial);el('text',{x:lx,y,'font-size':11,'text-anchor':'end','dominant-baseline':'central'},dial,q[0])});
+    G.arcA=el('text',{x:lx,y:ins.y+ins.r-31,'font-size':11,'text-anchor':'end','dominant-baseline':'central'},dial);
+  }else G.I=null;
+  if(pure){G.capA=el('text',{x:0,y:mb?14:34,'font-size':mb?20:42,style:'fill:var(--accent-ink);font-weight:700'},dial);G.capB=el('text',{x:0,y:mb?28:54,'font-size':mb?10:12},dial)}
+  // 太阳
+  G.lead=el('path',{stroke:'var(--accent)','stroke-width':1.6},dial);
+  G.hit=el('path',{d:ellArc(...G.s,0,360)+'Z',fill:'none',stroke:'transparent','stroke-width':mb?34:26,'pointer-events':'stroke',class:'grab'},dial);
+  G.sun=el('g',{class:'grab',id:'sun',tabindex:0,role:'slider','aria-label':'太阳黄经','aria-valuemin':0,'aria-valuemax':360},dial);
+  const r=mb?9:12;el('circle',{r:r+12,fill:'transparent'},G.sun);el('circle',{r:r+4.5,fill:'var(--paper)',stroke:'var(--accent)','stroke-width':.9},G.sun);el('circle',{r,fill:'var(--accent)'},G.sun);
+  G.sun.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(k){e.preventDefault();e.stopPropagation();setLam(S.lam+k*(e.shiftKey?5:1))}});
+  [G.hit,G.sun].forEach(n=>{n.addEventListener('pointerdown',startDrag);n.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})}); // 触摸拖动时不让页面滚动
+}
+let lastIdx=-1,lastPen=-1;
+function drawDial(){
+  const l=V.lam,i=V.idx;
+  G.secA.setAttribute('d',sector(G.o,mobile()?G.i:G.n,i*15,i*15+15));G.secB.setAttribute('d',sector(G.o,mobile()?G.n:G.n,i*15+V.pen*5,i*15+V.pen*5+5));
+  if(lastIdx!==i||lastPen!==V.pen||G.fresh){G.fresh=false;lastIdx=i;lastPen=V.pen;
+    G.pens.forEach((p,k)=>{p.classList.toggle('sec',Math.floor(k/3)===i);p.classList.toggle('on',k===i*3+V.pen)});
+    G.tb.forEach((g,k)=>{const t=g.querySelector('text');t.style.fill=k===i?'var(--accent-ink)':'';t.style.fontWeight=k===i?'900':'';t.setAttribute('font-size',k===i?G.w*1.09:G.w)});
+    if(G.hz)G.hz.forEach((t,j)=>{const q=pt(...G.o.map(v=>v-11),i*15+j*5+2.5);t.setAttribute('x',f1(q[0]));t.setAttribute('y',f1(q[1]));t.setAttribute('opacity',j===V.pen?1:.6)});}
+  if(G.d)G.tb.forEach((g,k)=>{const n=g.querySelector('.deg'),on=Math.abs(A.diff(k*15,l))<4.5;if(n._h!==on){n._h=on;n.setAttribute('visibility',on?'hidden':'visible')}});
+  const s=pt(...G.s,l),k=pt(...G.i,l);G.sun.setAttribute('transform',`translate(${f1(s[0])} ${f1(s[1])})`);G.lead.setAttribute('d','M'+P(s)+'L'+P(k));
+  G.sun.setAttribute('aria-valuenow',l.toFixed(1));G.sun.setAttribute('aria-valuetext',`${TERMS[i].name} ${l.toFixed(1)}°`);
+  // 光束：太阳到地球视圆的两条切线
+  const dx=s[0]-G.cx,dy=s[1]-G.cy,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx),b=Math.acos(G.R/d);
+  G.beam.setAttribute('d',`M${P(s)}L${P([G.cx+G.R*Math.cos(a+b),G.cy+G.R*Math.sin(a+b)])}L${P([G.cx+G.R*Math.cos(a-b),G.cy+G.R*Math.sin(a-b)])}Z`);
+  updateEarth(G.E,l);if(G.I)updateEarth(G.I,l);
+  if(G.arcA)G.arcA.textContent=`北纬${S.lat.toFixed(1)}° 昼 ${Math.round(V.day*15)}° 夜 ${360-Math.round(V.day*15)}°`;
+  if(G.capA){G.capA.textContent=TERMS[i].name;G.capB.textContent=`λ ${l.toFixed(1)}°　${S.city}`}
+  const cd=bjDate(V.ms);put('dialFact',mobile()?`拖动太阳　${N(cd.s)}`:`拖动太阳或点节气、候名　今在 ${N(cd.s)}　内盘地球按 ${N(G.elev.toFixed(0)+'°')} 俯角正投影`);
+}
+/* 拖动：由指针反解椭圆参数角，保留抓取偏移，跨 0/360 连续 */
+let drag=null,dragMoved=false;
+function pointerLam(e){const m=dial.getScreenCTM(),x=(e.clientX-m.e)/m.a,y=(e.clientY-m.f)/m.d;return A.norm(Math.atan2((x-G.cx)/G.s[0],(y-G.cy)/G.s[1])/D2R)}
+function startDrag(e){if(e.button)return;e.preventDefault();stopPlay();tween=null;const p=pointerLam(e),on=Math.abs(A.diff(p,S.lam))<9;
+  drag={id:e.pointerId,off:on?A.diff(S.lam,p):0};dragMoved=false;document.body.classList.add('dragging');if(!on)setLam(p);G.sun.focus({preventScroll:true})}
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;dragMoved=true;setLam(pointerLam(e)+drag.off)});
+const endDrag=e=>{if(drag&&e.pointerId===drag.id){drag=null;dirty();document.body.classList.remove('dragging');setTimeout(()=>dragMoved=false,0)}};
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
+
+/* ---------- 图二 亭台圭表。单位：尺；x 向南为正（画面右），z 向上 ---------- */
+const cv=$('#stage'),cx=cv.getContext('2d'),mask=document.createElement('canvas'),mx=mask.getContext('2d'),rcv=document.createElement('canvas');
+const WX=60,ZT=22.4,PF={x0:3.4,x1:22.6,h:1.2},ROOM={wall:7,col:18.6,floor:1.2},GN={x:52,w:.5},GUI=26;
+const ROOF=(()=>{ // 举折屋面，檐端起翘；上下缘各取折线，切成凸四边形
+  const c=(ROOM.wall+ROOM.col)/2,half=[[0,18.7,17.9],[2.2,16.2,15.4],[4.6,14.1,13.3],[7,12.5,11.8],[9,11.5,10.95],[11.3,11.15,10.75]];
+  const q=[];for(const s of [1,-1])for(let i=0;i<half.length-1;i++){const a=half[i],b=half[i+1];q.push([[c+s*a[0],a[1]],[c+s*b[0],b[1]],[c+s*b[0],b[2]],[c+s*a[0],a[2]]])}
+  return {q,half,c}})();
+const rect=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]];
+const OCC=[...ROOF.q,rect(ROOM.wall-.7,1.2,ROOM.wall,12.1),rect(ROOM.col-.35,11.2,ROOM.col+.35,12),rect(PF.x0,0,PF.x1,PF.h)];
+function hull(p){p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
+  for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}for(const q of p.reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
+  return lo.slice(0,-1).concat(up.slice(0,-1))}
+// 由点 p 朝太阳方向 (dx,dz) 是否被凸多边形遮挡
+function blocked(p,dx,dz){for(const o of OCC){let a=1e-4,b=1e9,ok=true;for(let i=0;i<o.length;i++){const u=o[i],v=o[(i+1)%o.length];let nx=v[1]-u[1],nz=-(v[0]-u[0]);
+    if(o._s===undefined){let s=0;for(let k=0;k<o.length;k++){const m=o[k],n=o[(k+1)%o.length];s+=m[0]*n[1]-n[0]*m[1]}o._s=s>0?1:-1}
+    nx*=o._s;nz*=o._s;const num=(u[0]-p[0])*nx+(u[1]-p[1])*nz,den=dx*nx+dz*nz;if(Math.abs(den)<1e-12){if(num<0){ok=false;break}}else if(den>0)b=Math.min(b,num/den);else a=Math.max(a,num/den);if(a>=b){ok=false;break}}
+  if(ok)return true}return false}
+/* 室内受光：由太阳高度角几何求出（柱线至北墙的地面，及北墙面） */
+function insolation(lat,dec,t){const v=A.sunVector(lat,dec,t),n=Math.hypot(v.S,v.U)||1,dx=v.S/n,dz=v.U/n;
+  if(v.U<=0)return {floor:0,wall:0,depth:0,night:true};
+  let f=0,far=ROOM.col,w=0;const N1=200,L=ROOM.col-ROOM.wall;for(let i=0;i<N1;i++){const x=ROOM.wall+(i+.5)/N1*L;if(!blocked([x,ROOM.floor+.01],dx,dz)){f++;far=Math.min(far,x-L/N1/2)}}
+  const M=100,Hh=10;for(let i=0;i<M;i++)if(!blocked([ROOM.wall+.01,ROOM.floor+(i+.5)/M*Hh],dx,dz))w++;
+  return {floor:f/N1*L,wall:w/M*Hh,depth:ROOM.col-far,night:false}}
+const SKY=[[-14,[30,37,48]],[-6,[52,61,80]],[-1.5,[126,104,108]],[1.5,[222,176,132]],[8,[240,214,174]],[22,[247,234,208]],[50,[249,243,229]],[90,[250,246,236]]];
+function sky(h){let i=0;while(i<SKY.length-2&&h>SKY[i+1][0])i++;const a=SKY[i],b=SKY[i+1];return mix(a[1],b[1],clamp((h-a[0])/(b[0]-a[0]),0,1))}
+let ST={};
+function sizeStage(){const w=cv.clientWidth,dpr=Math.min(3,devicePixelRatio||1),k=w/WX,mb=mobile(),gy=Math.round(ZT*k),h=gy+(mb?92:84);
+  ST={w,h,k,gy,dpr,mb};cv.style.height=h+'px';cv.width=rcv.width=mask.width=Math.round(w*dpr);cv.height=rcv.height=mask.height=Math.round(h*dpr)}
+const FS='"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif',FM='ui-monospace,"SF Mono",Menlo,Consolas,monospace';
+function drawStage(){
+  const {w,h,k,gy,dpr,mb}=ST;if(!w)return;const X=x=>x*k,Z=z=>gy-z*k,c=cx,v=V.sun,up=v.U>0,n=Math.hypot(v.S,v.U)||1,dx=v.S/n,dz=v.U/n;
+  const bg=sky(V.alt),dark=lum(bg)<.24,ink=dark?[232,226,212]:INK,mut=dark?[190,186,176]:[96,89,79],acc=dark?mix(TH.acc,[255,244,220],.55):TH.ink;
+  const poly=(g,p)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(X(q[0]),Z(q[1])):g.moveTo(X(q[0]),Z(q[1])));g.closePath()};
+  const T=(s,x,y,o={})=>{c.font=`${o.b?'700 ':''}${o.s||11}px ${o.m?FM:FS}`;c.textAlign=o.a||'left';c.textBaseline=o.v||'alphabetic';c.fillStyle=rgb(o.c||ink);c.fillText(s,x,y)};
+  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);c.fillStyle=rgb(bg);c.fillRect(0,0,w,gy);
+  c.save();c.beginPath();c.rect(0,0,w,gy);c.clip();
+  // 日
+  const ax=X(GN.x),az=Z(8),P1=A.profileAngle(v)*D2R,rx=k*5.6,ry=k*12.2,rr=1/Math.hypot(Math.cos(P1)/rx,Math.sin(P1)/ry),sx=ax+Math.cos(P1)*rr,sy=az-Math.sin(P1)*rr;
+  const warm=mix([214,92,48],[232,170,72],clamp(V.alt/35,0,1));
+  if(V.alt>-1){const g=c.createRadialGradient(sx,sy,2,sx,sy,k*9);g.addColorStop(0,rgb(warm,.42));g.addColorStop(1,rgb(warm,0));c.fillStyle=g;c.fillRect(0,0,w,gy)}
+  c.restore();
+  // 阴影体：每个凸遮挡体沿光线方向外推后取并集
+  mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,mask.width,mask.height);mx.setTransform(dpr,0,0,dpr,0,0);
+  if(up){mx.fillStyle='#000';for(const o of OCC){poly(mx,hull(o.concat(o.map(q=>[q[0]-dx*120,q[1]-dz*120]))));mx.fill()}
+    const out=mx.globalCompositeOperation;mx.globalCompositeOperation='source-in';mx.fillStyle=rgb(mix([58,68,90],bg,.28));mx.fillRect(0,0,w,h);mx.globalCompositeOperation=out;
+    c.save();c.beginPath();c.rect(0,0,w,gy);c.clip();c.globalAlpha=.55;c.setTransform(1,0,0,1,0,0);c.drawImage(mask,0,0);c.restore();c.setTransform(dpr,0,0,dpr,0,0)}
+  // 平行光线：只画到受遮处为止
+  if(up){const q=rcv.getContext('2d');q.setTransform(dpr,0,0,dpr,0,0);q.clearRect(0,0,w,h);q.lineWidth=.8;q.strokeStyle=rgb(warm,.6);q.beginPath();const nx=-dz,nz=dx;
+    for(let i=-40;i<40;i++){const o=i*2.4,bx=30+nx*o,bz=8+nz*o;q.moveTo(X(bx+dx*80),Z(bz+dz*80));q.lineTo(X(bx-dx*80),Z(bz-dz*80))}q.stroke();
+    q.globalCompositeOperation='destination-out';q.setTransform(1,0,0,1,0,0);q.drawImage(mask,0,0);q.globalCompositeOperation='source-over';
+    c.save();c.beginPath();c.rect(0,0,w,gy);c.clip();c.setTransform(1,0,0,1,0,0);c.drawImage(rcv,0,0);c.restore();c.setTransform(dpr,0,0,dpr,0,0)}
+  // 地、台、墙、柱、屋面
+  const stone=dark?[70,76,88]:mix([214,204,184],bg,.25),wood=dark?[122,84,72]:[134,62,44],tile=dark?[84,94,110]:[74,80,84];
+  c.fillStyle=rgb(dark?mix(bg,[12,16,22],.35):mix(TH.paper,[150,136,110],.16));c.fillRect(0,gy,w,h-gy);
+  c.fillStyle=rgb(stone);poly(c,rect(PF.x0,0,PF.x1,PF.h));c.fill();c.strokeStyle=rgb(ink,.6);c.lineWidth=.8;c.stroke();
+  c.fillStyle=rgb(dark?[88,86,86]:[232,224,206]);poly(c,rect(ROOM.wall-.7,1.2,ROOM.wall,12.1));c.fill();c.stroke();
+  c.fillStyle=rgb(wood);poly(c,rect(ROOM.col-.32,1.2,ROOM.col+.32,12));c.fill();
+  c.fillStyle=rgb(wood);poly(c,rect(ROOM.wall-.7,11.2,ROOM.col+.35,11.9));c.fill(); // 梁枋
+  poly(c,rect(ROOF.c-.25,11.9,ROOF.c+.25,17.8));c.fill();poly(c,rect(ROOF.c-4.2,13.2,ROOF.c+4.2,13.6));c.fill();
+  c.beginPath();for(const s of [1,-1])for(const y of [0,1,2]){const bx=(s>0?ROOM.col:ROOM.wall-.35)+s*(.5+y*.75),bz=11.9-.0+y*.16;c.rect(X(bx-.5),Z(bz),k,k*.38)}c.fill(); // 斗栱出跳
+  c.fillStyle=rgb(tile);c.beginPath();const hf=ROOF.half;
+  const top=[...hf].reverse().map(a=>[ROOF.c-a[0],a[1]]).concat(hf.slice(1).map(a=>[ROOF.c+a[0],a[1]])),bot=hf.slice(1).reverse().map(a=>[ROOF.c+a[0],a[2]]).concat(hf.map(a=>[ROOF.c-a[0],a[2]]));
+  poly(c,top.concat(bot));c.fill();poly(c,rect(ROOF.c-1,18.5,ROOF.c+1,19.5));c.fill();
+  // 受光面描金：逐点向日追线
+  const surf=[[[0,0],[PF.x0,0]],[[PF.x0,PF.h],[ROOM.wall-.7,PF.h]],[[ROOM.wall,PF.h],[PF.x1,PF.h]],[[PF.x1,0],[WX,0]],[[ROOM.wall,PF.h],[ROOM.wall,11.2]],[[PF.x1,0],[PF.x1,PF.h]],...top.slice(1).map((q,i)=>[top[i],q])];
+  const gold=mix(warm,[255,214,120],.35);
+  for(const [a,b] of surf){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.ceil(L*8),nx=-(b[1]-a[1])/L,nz=(b[0]-a[0])/L,vert=Math.abs(nx)>.9,ex=vert?1:nx,ez=vert?0:nz;
+    for(const pass of [0,1]){c.beginPath();let on=false;for(let i=0;i<m;i++){const f=(i+.5)/m,q=[a[0]+(b[0]-a[0])*f+ex*.02,a[1]+(b[1]-a[1])*f+ez*.02],lit=up&&(dx*ex+dz*ez)>.002&&!blocked(q,dx,dz);
+        if(lit===!!pass){const g0=i/m,g1=(i+1)/m,O=ex*.12,Oz=ez*.12;if(!on)c.moveTo(X(a[0]+(b[0]-a[0])*g0+O),Z(a[1]+(b[1]-a[1])*g0+Oz));c.lineTo(X(a[0]+(b[0]-a[0])*g1+O),Z(a[1]+(b[1]-a[1])*g1+Oz));on=true}else on=false}
+      c.lineWidth=pass?Math.max(2.4,k*.34):Math.max(1.4,k*.2);c.strokeStyle=pass?rgb(gold):rgb(dark?[96,104,120]:[92,100,116],.75);c.stroke()}}
+  // 临界光线：经檐口下缘
+  let sh=null;const tanP=v.S>1e-6?dz/dx:Infinity;
+  if(up&&v.S>0){let best=null,bz=1e9;for(const q of ROOF.q)for(const p of q)if(p[0]>ROOM.col){const z=p[1]-(p[0]-ROOM.col)*(isFinite(tanP)?tanP:1e6);if(z<bz){bz=z;best=p}}
+    let e=[best[0]-(best[1]-ROOM.floor)/tanP,ROOM.floor];if(e[0]<ROOM.wall)e=[ROOM.wall,best[1]-(best[0]-ROOM.wall)*tanP];if(e[0]>PF.x1)e=[best[0]-best[1]/tanP,0];
+    sh=e;c.strokeStyle=rgb(dark?gold:mix(warm,INK,.3));c.lineWidth=1.3;c.beginPath();const far=Math.min(9,(ZT-best[1])/Math.max(dz,.01));c.moveTo(X(best[0]+dx*far),Z(best[1]+dz*far));c.lineTo(X(e[0]),Z(e[1]));c.stroke();
+    c.fillStyle=c.strokeStyle;c.beginPath();c.arc(X(best[0]),Z(best[1]),2.2,0,7);c.fill()}
+  // 圭（嵌于地面）与表
+  const gz=6;c.fillStyle=rgb(dark?[86,96,92]:[150,158,138]);c.fillRect(X(GUI),gy,X(GN.x+1)-X(GUI),gz);
+  c.strokeStyle=rgb(ink,.75);c.lineWidth=.7;c.beginPath();for(let i=0;GN.x-i>=GUI;i++){c.moveTo(X(GN.x-i),gy);c.lineTo(X(GN.x-i),gy+(i%5?gz*.5:gz))}c.rect(X(GUI),gy,X(GN.x+1)-X(GUI),gz);c.stroke();
+  const nL=v.S/(v.U||1e-9)*8,wL=v.W/(v.U||1e-9)*8; // 影尖：北向 nL 尺，东向 wL 尺
+  if(up){let tipx=GN.x-nL,tz=0;if(tipx<PF.x1&&v.S>0){const z=8-(GN.x-PF.x1)*tanP;if(z<=PF.h){tipx=PF.x1;tz=Math.max(0,z)}else{tipx=GN.x-(8-PF.h)/tanP;tz=PF.h}}
+    c.fillStyle=rgb(dark?[10,14,20]:[60,66,84],.13);c.beginPath();c.moveTo(ax,Z(8));c.lineTo(ax,gy);c.lineTo(X(tipx),tz?Z(tz):gy);c.closePath();c.save();c.clip();c.fillRect(0,0,w,gy);c.restore();
+    c.strokeStyle=rgb(dark?gold:mix(warm,INK,.3));c.lineWidth=1.1;c.beginPath();c.moveTo(sx,sy);c.lineTo(ax,Z(8));c.lineTo(X(tipx),Z(tz));c.stroke();
+    c.strokeStyle=rgb([24,26,34],dark?.95:.9);c.lineWidth=Math.max(3,k*.4);c.beginPath();c.moveTo(ax,gy-1.5);c.lineTo(X(Math.max(tipx,v.S>0?PF.x1:tipx)),gy-1.5);if(tz>=PF.h){c.moveTo(X(PF.x1),Z(PF.h)-1);c.lineTo(X(tipx),Z(PF.h)-1)}c.stroke()}
+  const bz=c.createLinearGradient(ax-k*.3,0,ax+k*.3,0);bz.addColorStop(0,'#3f5a50');bz.addColorStop(.5,dark?'#7f9c8c':'#86a392');bz.addColorStop(1,'#38504a');c.fillStyle=bz;c.fillRect(ax-k*GN.w/2,Z(8),k*GN.w,8*k);c.fillRect(ax-k*.7,gy-k*.45,k*1.4,k*.45);
+  // 日轮
+  if(V.alt>-1){c.fillStyle=rgb(warm);c.beginPath();c.arc(sx,sy,mb?6:8,0,7);c.fill()}
+  c.strokeStyle=rgb(ink,.8);c.lineWidth=1;c.beginPath();c.moveTo(0,gy+.5);c.lineTo(X(GUI),gy+.5);c.moveTo(X(GN.x+1),gy+.5);c.lineTo(w,gy+.5);c.stroke();
+  // 注字
+  c.lineWidth=4;c.lineJoin='round';c.strokeStyle=rgb(bg,.85);c.font=`${mb?10:11}px ${FS}`;c.textAlign='left';c.strokeText('八尺表',ax+k*1.2,Z(3.2)+4);T('八尺表',ax+k*1.2,Z(3.2)+4,{s:mb?10:11});
+  T('北',5,14,{s:11,c:mut});T('南',w-5,14,{s:11,a:'right',c:mut});
+  const ps=A.shadow(A.noonAltitude(S.lat,A.EPS)),pw=A.shadow(A.noonAltitude(S.lat,-A.EPS)),y1=gy+gz;
+  // 圭下：二至极值与当日正午影
+  const mark=(L,s,col,b)=>{if(!isFinite(L))return null;const x=X(Math.max(GN.x-L,GUI-9));c.strokeStyle=rgb(col);c.lineWidth=b?2:1;c.beginPath();c.moveTo(x,y1);c.lineTo(x,y1+5);c.stroke();return x};
+  const xs=mark(ps,'',mut),xw=mark(pw,'',mut),sgn=S.lat<A.EPS&&V.dec>S.lat;
+  const ls=mb?10:11,near=Math.min(Math.abs(V.lam-90),1e9)<3?'s':Math.abs(V.lam-270)<3?'w':'';
+  const cxn=GN.x-V.shadow; if(isFinite(V.shadow))mark(V.shadow,'',acc,true);
+  c.font=`${ls}px ${FS}`;const sl=`夏至 ${ps.toFixed(2)}`,wl=isFinite(pw)?`冬至 ${pw.toFixed(2)}`:'冬至 无影',nl=isFinite(V.shadow)?`${near?TERMS[V.idx===17?18:V.idx===5?6:V.idx].name:''}正午影 ${V.shadow.toFixed(2)} 尺`:'正午无影';
+  const yL=y1+16;let sX=w-5,wsw=c.measureText(sl).width,wX=xw==null?X(GUI)-30:xw,ww=c.measureText(wl).width;wX=xw==null?wX:clamp(wX+5-ww/2,ww/2+4,w);
+  if(near!=='s')T(sl,sX,yL,{s:ls,a:'right',c:mut});if(near!=='w')T(wl,wX,yL,{s:ls,a:'center',c:mut});
+  c.font=`700 ${ls}px ${FS}`;const nw=c.measureText(nl).width;let lo=near==='w'?4:wX+ww/2+10,hi=near==='s'?w-5:sX-wsw-10,nx=isFinite(cxn)?X(cxn):X(GUI);
+  if(!near&&isFinite(V.shadow)&&hi-lo<nw){lo=4;hi=wX-ww/2-10}
+  T(nl,clamp(nx,lo+nw/2,Math.max(lo+nw/2,hi-nw/2)),yL,{s:ls,b:1,a:'center',c:acc});
+  // 俯视：影尖一日轨迹
+  const py=h-(mb?25:24),ph=mb?20:21;c.strokeStyle=rgb(ink,.22);c.lineWidth=1;c.beginPath();c.moveTo(0,py-ph-4.5);c.lineTo(w,py-ph-4.5);c.stroke();
+  c.save();c.beginPath();c.rect(0,py-ph-4,w,ph*2+8);c.clip();
+  c.fillStyle=rgb(dark?[86,96,92]:[150,158,138],.45);c.fillRect(X(GUI),py-k*.55,X(GN.x+1)-X(GUI),k*1.1);c.strokeStyle=rgb(ink,.5);c.lineWidth=.6;c.strokeRect(X(GUI),py-k*.55,X(GN.x+1)-X(GUI),k*1.1);
+  c.strokeStyle=rgb(acc);c.lineWidth=1.3;c.beginPath();let on=false;const dots=[];
+  for(let i=0;i<=480;i++){const u=A.sunVector(S.lat,V.dec,i/20);if(u.U>.03){const x=X(GN.x-u.S/u.U*8),y=py-u.W/u.U*8*k;on?c.lineTo(x,y):c.moveTo(x,y);on=true;if(i%20===0)dots.push([x,y])}else on=false}c.stroke();
+  c.fillStyle=rgb(acc);for(const d of dots){c.beginPath();c.arc(d[0],d[1],1.9,0,7);c.fill()}
+  if(up){c.strokeStyle=rgb([24,26,34],dark?.95:.85);c.lineWidth=2.6;c.beginPath();c.moveTo(ax,py);c.lineTo(X(GN.x-nL),py-wL*k);c.stroke()}
+  c.fillStyle=dark?'#7f9c8c':'#3f5a50';c.fillRect(ax-3,py-3,6,6);c.restore();
+  T('俯视',5,py-7,{s:ls,c:mut});T('影尖日迹',5,py+8,{s:ls,c:mut});T('东',w-5,py-9,{s:ls,a:'right',c:mut});T('西',w-5,py+15,{s:ls,a:'right',c:mut});
+  // 右上事实
+  const I=insolation(S.lat,V.dec,S.t),room=ROOM.col-ROOM.wall;V.room=I;
+  const say=I.night?'日在地平下':I.floor<.05&&I.wall<.05?(v.S<=0?'日在北，前檐全荫':'室内全荫'):I.floor<.05?`斜照北墙 ${N(I.wall.toFixed(1)+' 尺')}`:I.depth>room-.1?`日光满室，上北墙 ${N(I.wall.toFixed(1)+' 尺')}`:`日光入室 ${N(I.depth.toFixed(1)+' 尺')}`;
+  put('stageFact',`日高 ${N((V.alt<0?'−':'')+Math.abs(V.alt).toFixed(1)+'°')}　${say}`);
+  put('clk',clock(S.t===24?0:S.t));if(S.t===24)put('clk','24:00');put('clk2',`北京时间 ${bj(S.t)}`);
+}
+const ticks=$('#ticks');
+let TK=null;
+function buildTicks(){const w=ticks.clientWidth;ticks.textContent='';TK=null;if(!w)return;const x=t=>t/24*w,y=11;
+  el('line',{x1:0,x2:w,y1:y,y2:y,stroke:'var(--ink)','stroke-width':1,opacity:.45},ticks);
+  TK={x,bar:el('line',{y1:y,y2:y,stroke:'var(--accent)','stroke-width':4},ticks)};
+  for(let i=0;i<=24;i++)el('line',{x1:x(i),x2:x(i),y1:y+4,y2:y+(i%6?6:9),stroke:'var(--ink)','stroke-width':.8,opacity:.6},ticks);
+  for(const i of [0,6,12,18,24])el('text',{x:x(i),y:31,'font-size':10,'text-anchor':'middle',fill:'var(--mute)',style:'font-family:var(--mono)'},ticks,i)}
+function drawTicks(){if(!TK)return;TK.bar.setAttribute('x1',f1(TK.x(V.rise)));TK.bar.setAttribute('x2',f1(TK.x(V.set)))}
+
+/* ---------- 图三 曲线 ---------- */
+const chart=$('#chart'),X0=270;let C=null; // 横轴自冬至起，合“岁实”之义
+const refCity=()=>CITIES.find(c=>c.name===S.ref);
+function buildChart(){
+  const w=chart.clientWidth,h=chart.clientHeight;if(!w||h<60)return;chart.setAttribute('viewBox',`0 0 ${w} ${h}`);chart.textContent='';
+  const l=27,r=4,ax=28,gap=15,ph=h-ax-gap-6,h1=Math.round(ph*.6),h2=ph-h1,top=6,t2=top+h1+gap,X=a=>l+(a-X0)/360*(w-l-r);
+  const rf=refCity(),days=p=>{const o=[];for(let i=0;i<=360;i+=1)o.push(A.dayHours(p,A.declination(X0+i),S.h0));return o},a=days(S.lat),b=days(rf.lat);
+  let mn=Math.min(...a,...b),mx2=Math.max(...a,...b);let half=Math.min(12,Math.max(3,Math.ceil(Math.max(12-mn,mx2-12)+.2)));const y0=12-half,y1=12+half;
+  const Y=v=>top+(y1-v)/(y1-y0)*h1,Q=v=>t2+(90-Math.max(0,v))/90*h2;
+  C={w,h,l,r,X,Y,Q,top,h1,t2,h2,a,b};
+  const step=half<=3?1:half<=6?2:half<=9?3:6;let grid='';
+  for(let v=12-Math.floor(half/step)*step;v<=y1;v+=step){grid+=`M${l} ${f1(Y(v))}H${w-r}`;const tx=el('text',{x:l-5,y:f1(Y(v)),'font-size':10,'text-anchor':'end','dominant-baseline':'central',class:'m'},chart,v)}
+  for(const v of [0,45,90]){grid+=`M${l} ${f1(Q(v))}H${w-r}`;el('text',{x:l-5,y:f1(Q(v)),'font-size':10,'text-anchor':'end','dominant-baseline':'central',class:'m'},chart,v)}
+  for(let i=0;i<=24;i++){const x=f1(X(X0+i*15));if(i%6===0)grid+=`M${x} ${top}V${top+h1}M${x} ${t2}V${t2+h2}`}
+  el('path',{d:grid,stroke:'var(--ink)','stroke-width':.6,opacity:.22},chart);el('path',{d:`M${l} ${f1(Y(12))}H${w-r}`,stroke:'var(--ink)','stroke-width':.9,opacity:.65},chart);
+  const pathOf=(o,F)=>o.map((v,i)=>(i?'L':'M')+f1(X(X0+i))+' '+f1(F(v))).join('');
+  const back=b.map((v,i)=>[i,v]).reverse().map(q=>'L'+f1(X(X0+q[0]))+' '+f1(Y(q[1]))).join('');
+  el('path',{d:pathOf(a,Y)+back+'Z',fill:'var(--accent)',opacity:.13},chart);
+  const alt=p=>a.map((_,i)=>A.noonAltitude(p,A.declination(X0+i)));
+  const main={fill:'none',stroke:'var(--accent)','stroke-width':2},sub={fill:'none',stroke:'var(--ink)','stroke-width':1.2,'stroke-dasharray':'4 3',opacity:.8};
+  el('path',{d:pathOf(b,Y),...sub,id:'curveB'},chart);el('path',{d:pathOf(a,Y),...main,id:'curveA'},chart);el('path',{d:pathOf(alt(rf.lat),Q),...sub},chart);el('path',{d:pathOf(alt(S.lat),Q),...main},chart);
+  const lab=(s,x,y)=>{el('text',{x,y,'font-size':10.5,stroke:'var(--paper)','stroke-width':3,'paint-order':'stroke','dominant-baseline':'central'},chart,s)};
+  lab('昼长 时',l+6,top+6);lab('正午日高 度',l+6,t2+7);
+  C.ax=[];for(let i=0;i<24;i++){const t=TERMS[(18+i)%24],x=X(X0+i*15)+(i?0:w>480?3:1),g=el('g',{class:'axt'},chart);[...t.name].forEach((ch,j)=>el('text',{x:f1(x),y:t2+h2+10+j*11,'font-size':10,'text-anchor':'middle','dominant-baseline':'central'},g,ch));C.ax.push(g)}
+  C.cur=el('line',{y1:top-4,y2:t2+h2+2,stroke:'var(--ink)','stroke-width':1},chart);
+  C.d=[0,1,2,3].map(i=>el('circle',{r:i%2?3:4,fill:i%2?'var(--paper)':'var(--accent)',stroke:i%2?'var(--ink)':'var(--paper)','stroke-width':1.3},chart));
+}
+const chartX=l=>{let a=A.norm(l-X0);return C.X(X0+a)};
+function drawChart(){if(!C)return;const x=chartX(V.lam),rf=refCity(),rd=A.dayHours(rf.lat,V.dec,S.h0),rh=A.noonAltitude(rf.lat,V.dec);
+  C.cur.setAttribute('x1',f1(x));C.cur.setAttribute('x2',f1(x));[[C.Y(V.day)],[C.Y(rd)],[C.Q(V.hmax)],[C.Q(rh)]].forEach((q,i)=>{C.d[i].setAttribute('cx',f1(x));C.d[i].setAttribute('cy',f1(q[0]))});
+  C.ax.forEach((g,i)=>{const on=(18+i)%24===V.idx;if(g._on!==on){g._on=on;g.querySelectorAll('text').forEach(t=>{t.style.fill=on?'var(--accent-ink)':'';t.style.fontWeight=on?'900':''})}});
+  put('lgA',`${S.city} ${N(hm(V.day))}`);put('lgB',N(hm(rd)));const d=Math.round(V.day*60)-Math.round(rd*60);put('lgD',`差 ${N((d<0?'−':'+')+Math.abs(d)+'m')}`)}
+$('#leg').innerHTML=`<span class="key-a"></span><span id="lgA"></span>　<span class="key-b"></span><select id="ref" aria-label="对照城市">${CITIES.map(c=>`<option>${c.name}</option>`).join('')}</select> <span id="lgB"></span>　<span id="lgD"></span>`;
+$('#ref').addEventListener('change',e=>{S.ref=e.target.value;buildChart();dirty()});
+let cdrag=null;const chartLam=e=>{const b=chart.getBoundingClientRect(),x=(e.clientX-b.left)*C.w/b.width;return X0+clamp((x-C.l)/(C.w-C.l-C.r),0,.99999)*360};
+chart.addEventListener('pointerdown',e=>{if(e.button||!C)return;stopPlay();const b=chart.getBoundingClientRect(),y=e.clientY-b.top;if(y>C.t2+C.h2+3){const k=Math.round((chartLam(e)-X0)/15)%24;glide(X0+k*15);return}tween=null;cdrag=e.pointerId;chart.setPointerCapture(e.pointerId);setLam(chartLam(e))});
+chart.addEventListener('pointermove',e=>{if(cdrag===e.pointerId)setLam(chartLam(e))});['pointerup','pointercancel'].forEach(n=>chart.addEventListener(n,()=>cdrag=null));
+function drawPentads(){const t=TERMS[V.idx],key=V.idx+'/'+V.pen,box=$('#pentads');if(box._k===key)return;box._k=key;
+  box.innerHTML=t.hou.map((h,j)=>`<section class="${j===V.pen?'on':''}${h[0].length>6?' long':''}"><small><span>${['初候','二候','三候'][j]}</span><span class="num">${t.lam+j*5}–${t.lam+j*5+5}°</span></small><h3>${h[0]}</h3><p>${h[1]}</p></section>`).join('')}
+
+/* ---------- 琴音 ---------- */
+let AC=null,bus=null;const plucks=[];
+function audio(){if(AC){AC.resume();return}try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch{return}
+  const g=AC.createGain();g.gain.value=.16;const len=AC.sampleRate*2.4,ir=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len)**3.2}
+  const cv2=AC.createConvolver();cv2.buffer=ir;const wet=AC.createGain();wet.gain.value=.3;bus=AC.createGain();bus.connect(g);bus.connect(cv2);cv2.connect(wet);wet.connect(g);g.connect(AC.destination)}
+// 四时五音：春角 夏徵 秋商 冬羽，取泛音列近正弦，慢衰；另缀一粒风铃
+const GONG=146.83,SCALE=[[5/4,3/2,5/3],[3/2,5/3,2],[9/8,5/4,3/2],[5/3,2,9/4]];
+function pluck(i){if(!AC||!S.sound||!S.playing)return;const t=AC.currentTime+.01,ss=Math.floor(A.norm(i*15-315)/90),k=Math.floor(A.norm(i*15-315)/15)%6,f=GONG*2*SCALE[ss][k%3]*(k>2?2:1);plucks.push(i);
+  [[1,1,3.6],[2.003,.34,2.4],[3.01,.13,1.5]].forEach(([m,a,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.012);g.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.05)});
+  [[4.07,.05],[5.43,.03],[6.79,.018]].forEach(([m,a],j)=>{const o=AC.createOscillator(),g=AC.createGain(),q=t+.32+j*.07;o.frequency.value=f*m;g.gain.setValueAtTime(0,q);g.gain.linearRampToValueAtTime(a,q+.006);g.gain.exponentialRampToValueAtTime(.0003,q+1.9);o.connect(g);g.connect(bus);o.start(q);o.stop(q+2)})}
+
+/* ---------- 状态与循环 ---------- */
+let need=false,tween=null,play=null,raf=0;
+function dirty(){need=true;if(!raf)raf=requestAnimationFrame(frame)}
+function setLam(l){S.lam=A.norm(l);dirty()}
+function glide(l){stopPlay();const d=A.diff(l,S.lam);if(reduce.matches||Math.abs(d)<1e-6){tween=null;setLam(l);return}tween={a:S.lam,d,to:A.norm(l),t0:performance.now(),T:350+Math.abs(d)*3};dirty()}
+const SPEED=7.5; // 度/秒，一年 48 秒
+function startPlay(){tween=null;audio();S.playing=true;play={start:S.lam,done:0,last:performance.now(),k:Math.floor(S.lam/15+1e-9)};pluck(V.idx);syncBtn();dirty()}
+function stopPlay(){if(S.playing){S.playing=false;play=null;syncBtn();dirty()}}
+function syncBtn(){const b=$('#play');b.textContent=S.playing?'停驻':'四季流转';b.setAttribute('aria-pressed',S.playing)}
+function frame(now){raf=0;
+  if(play){const dt=clamp((now-play.last)/1000,0,.1);play.last=now;play.done+=dt*SPEED;
+    if(play.done>=360){S.lam=play.start;stopPlay()}else{S.lam=A.norm(play.start+play.done);const k=Math.floor((play.start+play.done)/15+1e-9);if(k!==play.k){play.k=k;pluck(k%24)}}need=true}
+  else if(tween){const k=clamp((now-tween.t0)/tween.T,0,1),e=k<.5?4*k*k*k:1-(-2*k+2)**3/2;S.lam=k>=1?tween.to:A.norm(tween.a+tween.d*e);if(k>=1)tween=null;need=true}
+  if(need){need=false;render()}
+  if(play||tween)dirty()}
+function render(){tick++;compute();theme(V.lam,!play&&!drag);drawReads();drawDial();drawStage();drawTicks();drawChart();drawPentads()}
+function rebuild(){compute();theme(V.lam,true);buildDial();G.fresh=true;sizeStage();buildTicks();buildChart();dirty()}
+
+/* ---------- 控件 ---------- */
+$('#cities').innerHTML=CITIES.map(c=>`<button data-c="${c.name}">${c.name}<i>${c.lat.toFixed(1)}</i></button>`).join('')+'<label>北纬<input id="lat" type="number" inputmode="decimal" min="0" max="90" step="0.1" aria-label="自定义北纬，0 至 90 度">°</label>';
+function setCity(name,lat,lon){S.city=name;S.lat=lat;S.lon=lon;$$('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===name));
+  if(document.activeElement!==$('#lat'))$('#lat').value=lat.toFixed(1);if(S.ref===name){S.ref=name==='广州'?'北京':'广州'}$('#ref').value=S.ref;buildChart();dirty()}
+$('#cities').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){const c=CITIES.find(c=>c.name===b.dataset.c);setCity(c.name,c.lat,c.lon)}});
+const customLat=commit=>{const i=$('#lat'),v=parseFloat(i.value);if(isFinite(v)&&(commit||(v>=0&&v<=90))){const x=clamp(v,0,90),c=CITIES.find(c=>Math.abs(c.lat-x)<.001);c?setCity(c.name,c.lat,c.lon):setCity('此纬度',x,120)}if(commit)i.value=S.lat.toFixed(1)};
+$('#lat').addEventListener('input',()=>customLat(false));$('#lat').addEventListener('change',()=>customLat(true));
+$('#hour').addEventListener('input',e=>{S.t=+e.target.value;dirty()});
+$$('[data-j]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.j==='noon'||V.polar?12:b.dataset.j==='rise'?V.rise:V.set;S.t=t;$('#hour').value=t;dirty()}));
+$$('[data-h]').forEach(b=>b.addEventListener('click',()=>{S.h0=b.dataset.h==='geo'?A.H_GEO:A.H_STD;buildChart();dirty()}));
+$('#play').addEventListener('click',()=>S.playing?stopPlay():startPlay());
+const todayLam=()=>A.sunLongitude(A.jdFromMs(Date.now()));$('#today').addEventListener('click',()=>glide(todayLam()));
+$('#sound').addEventListener('click',e=>{S.sound=!S.sound;e.target.textContent='琴音 '+(S.sound?'开':'关');e.target.setAttribute('aria-pressed',S.sound)});
+function pure(){document.body.classList.toggle('pure');rebuild()}
+$('#pure').addEventListener('click',pure);$('.exit').addEventListener('click',pure);
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.id==='lat'||e.target.tagName==='SELECT')return;const k=e.key.toLowerCase();
+  if(k==='h')pure();else if(k==='escape'&&document.body.classList.contains('pure'))pure();
+  else if(k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();S.playing?stopPlay():startPlay()}
+  else if(k===']')glide((Math.floor(S.lam/15+1e-6)+1)*15);else if(k==='[')glide((Math.ceil(S.lam/15-1e-6)-1)*15)});
+let rz=0,ro=new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(rebuild)});
+S.lam=todayLam();rebuild();setCity('北京',39.9,116.4);render();['#dialBox','#chartBox','.plates'].forEach(s=>ro.observe($(s)));
+window.Almanac={S,insolation,ROOM,TERMS,CITIES,plucks,get V(){return V},get audio(){return AC&&AC.state}}; // 供 qa 读取
+})();
+</script>
+</body>
+</html>

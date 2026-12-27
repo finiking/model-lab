@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1111"><link rel="icon" href="data:,">
+<title>液氧甲烷火箭发动机 · 推进工程馆</title>
+</head>
+<body data-view="hero" data-weather="staticfire">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-fire" viewBox="0 0 24 24"><path d="M13 2c1 5-2 5-1 9 1-2 3-3 4-5 2 3 4 6 3 10-1 3-3 5-7 5-5 0-8-3-8-7 0-3 2-6 4-8 0 3 0 4 1 5 1-4 4-5 4-9Z"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4m10 14-1-4 4-1M4 14l4 1-1 4m10-14-1 4 4 1"/></symbol>
+<symbol id="i-thermal" viewBox="0 0 24 24"><path d="M3 8V3h5m13 5V3h-5M3 16v5h5m13-5v5h-5M4 14h4l2-6 3 9 2-6 2 3h3"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-15v12m4-8v4"/></symbol>
+<symbol id="i-hero" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10L3 7m9 5 9-5m-9 5v10"/></symbol>
+<symbol id="i-detail" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="11" cy="11" r="4"/><path d="m14 14 3 3"/></symbol>
+<symbol id="i-explode" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-ignite" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-14h-7l1-6Z"/></symbol>
+<symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 5v5"/></symbol>
+</defs></svg>
+<header class="mast">
+  <div class="brand"><svg class="mark" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="2" fill="#f3ae64"/><g fill="none" stroke="#151818" stroke-linecap="square"><path d="M7 29 20.5 7h2.3l12 22M12 27l9.5-15 7.5 13M16 28l5.2-8.1 4 7.4" stroke-width="2.1"/><path d="M8 32h26" stroke-width="1.3"/></g></svg>
+    <div><strong>推进工程馆</strong><small>PROPULSION ARCHIVE</small></div>
+  </div>
+  <div class="collection"><span>藏品编号</span><b>PA — 012</b></div>
+  <div class="mast-tools"><div class="climates" role="group" aria-label="试车工况 · 快捷键 3">
+    <button data-mode="staticfire" aria-pressed="true"><svg><use href="#i-fire"/></svg><span>静态试车</span></button>
+    <button data-mode="chilldown" aria-pressed="false"><svg><use href="#i-snow"/></svg><span>冷流预冷</span></button>
+    <button data-mode="thermal" aria-pressed="false"><svg><use href="#i-thermal"/></svg><span>极速热检</span></button>
+  </div><button id="audioBtn" class="audio" aria-pressed="false" title="切换试车原声 (M)"><svg><use href="#i-sound"/></svg><span>试车原声</span><kbd>M</kbd></button></div>
+</header>
+<main id="stage" aria-label="交互式三维发动机剖视展台">
+  <div class="ground-grid"></div><canvas id="model" aria-label="旋转和缩放三维模型"></canvas>
+  <div class="stage-border" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+  <section class="left-sheet">
+    <div class="kicker"><i></i><span>METHALOX FFSC ENGINE</span></div>
+    <h1>液氧甲烷<br>火箭发动机</h1>
+    <p class="subtitle">全流量分级燃烧<span></span>工程剖视</p>
+    <div class="spec-line"><strong>1:8</strong><span>AEROSPACE CUTAWAY</span></div>
+    <section class="telemetry"><div class="section-label"><span>实时遥测</span><small>TELEMETRY</small></div>
+    <div class="metrics">
+      <div><label>燃烧室压力</label><p><b id="pval">300</b><em>bar</em></p></div>
+      <div><label>推力</label><p><b id="tval">230</b><em>tf</em></p></div>
+      <div><label>涡轮泵转速</label><p><b id="rval">36,000</b><em>RPM</em></p></div>
+      <div><label>节流开度</label><p><b id="vval">100</b><em>%</em></p></div>
+    </div>
+    <div class="pressure-trace"><div><span>室压波动</span><small>ΔP · ±0.4 bar</small></div>
+    <svg viewBox="0 0 260 26" preserveAspectRatio="none" aria-label="燃烧室压力波动曲线"><path d="M0 13h260" class="trace-datum"/><path id="tracePath"/><circle id="traceTip" r="1.7"/></svg></div>
+    </section>
+  </section>
+  <aside class="right-sheet">
+    <div class="section-label"><span>观察手记</span><small>FIELD NOTES</small></div>
+    <figure id="diagram"><svg id="figureSvg" viewBox="0 0 220 86" aria-label="工况观察示意图"></svg><figcaption><span id="figNumber">FIG. 01</span><i></i><span id="figLabel">SHOCK CELLS</span></figcaption></figure>
+    <h2 id="noteTitle">尾焰中的马赫环</h2><p id="noteBody">燃气离开喷管后交替膨胀、压缩，在蓝紫色尾焰中留下六道明亮的激波节点。</p>
+    <div class="heat-key"><span>相对壁温</span><i></i><span>高</span></div>
+    <div class="legend"><div class="section-label"><span>流路图例</span><small>FLOW KEY</small></div>
+    <p><i class="lox"></i><span>液氧</span><code>LOX</code></p><p><i class="fuel"></i><span>液甲烷</span><code>CH₄</code></p><p><i class="gas"></i><span>高温燃气</span><code id="gasState">HOT GAS</code></p></div>
+  </aside>
+  <div class="cad-heading"><div class="kicker"><i></i>EXPLODED AXONOMETRIC</div><h2>全流量工程拆解</h2></div>
+  <label class="separation"><span>部件分离</span><input type="range" min="0" max="100" value="100" step="1" id="separate"><output id="sepValue">100%</output></label>
+  <svg id="pathLabels" aria-hidden="true"></svg>
+  <svg class="leaders" id="leaders" aria-hidden="true"></svg><div id="callouts"></div>
+  <div class="specimen-label"><span class="status-light"></span><span id="runStatus">静态点火</span><i></i><small id="runCode">STATIC FIRE</small></div>
+  <div class="axis-stamp" aria-hidden="true"><svg viewBox="0 0 64 50"><g fill="none" stroke-width="1.3"><path d="M25 28V6" stroke="#a6c9c7"/><path d="m25 28 22 8" stroke="#d69c68"/><path d="m25 28-16 9" stroke="#859fab"/></g><g font-family="monospace" font-size="8" fill="#a4aba9"><text x="22" y="6">Y</text><text x="50" y="39">X</text><text x="1" y="42">Z</text></g><circle cx="25" cy="28" r="2" fill="#bbc7c2"/></svg></div>
+</main>
+<footer>
+  <div class="controls"><div class="dock-title"><span>观察视图</span><small>VIEWPORT</small></div>
+    <nav class="views" aria-label="观察视图">
+      <button data-cam="hero" aria-pressed="true" title="发动机全景 (1)"><kbd>1</kbd><svg><use href="#i-hero"/></svg><span>发动机全景</span></button>
+      <button data-cam="detail" aria-pressed="false" title="涡轮泵与燃烧室特写 (2)"><kbd>2</kbd><svg><use href="#i-detail"/></svg><span>涡轮泵与燃烧室特写</span></button>
+      <button data-cam="explode" aria-pressed="false" title="全流量工程拆解 (4)"><kbd>4</kbd><svg><use href="#i-explode"/></svg><span>全流量工程拆解</span></button>
+    </nav>
+    <button id="ignition" class="ignition"><svg><use href="#i-ignite"/></svg><span>满推力点火与摆动</span><kbd>SPACE</kbd></button>
+  </div>
+  <div class="footnote"><div><span><svg><use href="#i-orbit"/></svg>拖动旋转</span><span><svg><use href="#i-zoom"/></svg>滚轮缩放</span><span><kbd>3</kbd>切换工况</span></div><span id="plateTitle">图版 01 <i>/</i> 发动机全景</span></div>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+</body></html>

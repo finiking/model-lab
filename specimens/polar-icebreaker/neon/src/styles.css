@@ -1,0 +1,402 @@
+:root {
+  --bg-glass: rgba(7, 17, 29, 0.62);
+  --bg-glass-strong: rgba(8, 20, 34, 0.8);
+  --border-subtle: rgba(160, 212, 245, 0.22);
+  --border-active: rgba(114, 214, 255, 0.72);
+  --text-primary: #eef6ff;
+  --text-secondary: rgba(196, 222, 244, 0.78);
+  --text-muted: rgba(154, 186, 214, 0.64);
+  --accent-dusk: #f5a451;
+  --accent-ram: #ff543e;
+  --accent-aurora: #32f2a6;
+  --accent-ice: #72d6ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #06111e;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.sim-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.sim-canvas-host {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+
+.sim-canvas-host:active {
+  cursor: grabbing;
+}
+
+/* HUD overlay layer - passes pointer events through to 3D orbit canvas except on controls */
+.hud-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px;
+}
+
+.hud-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.hud-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.glass-panel {
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0, 8, 18, 0.36);
+}
+
+/* Brand & Telemetry Card */
+.brand-card {
+  padding: 12px 16px;
+  min-width: 280px;
+  max-width: 440px;
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.vessel-pip {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-dusk);
+  box-shadow: 0 0 10px var(--accent-dusk);
+  flex-shrink: 0;
+}
+
+.vessel-pip.ramming {
+  background: var(--accent-ram);
+  box-shadow: 0 0 12px var(--accent-ram);
+  animation: pulse-pip 0.7s ease-in-out infinite;
+}
+
+.vessel-pip.aurora {
+  background: var(--accent-aurora);
+  box-shadow: 0 0 12px var(--accent-aurora);
+}
+
+@keyframes pulse-pip {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+.brand-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+}
+
+.brand-sub {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(74px, 1fr));
+  gap: 8px 12px;
+  border-top: 1px solid rgba(160, 212, 245, 0.14);
+  padding-top: 9px;
+}
+
+.tel-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tel-label {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tel-value {
+  font-family: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tel-value.hot {
+  color: var(--accent-ram);
+}
+
+.tel-value.ice {
+  color: var(--accent-ice);
+}
+
+.ridge-banner {
+  margin-top: 9px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: rgba(255, 74, 52, 0.18);
+  border: 1px solid rgba(255, 102, 78, 0.48);
+  font-family: 'SF Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #ffc5bc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Top-right Audio & Attitude */
+.top-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.audio-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-secondary);
+  font-family: 'SF Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.audio-btn:hover {
+  border-color: var(--border-active);
+  color: var(--text-primary);
+}
+
+.audio-btn.active {
+  border-color: rgba(50, 242, 166, 0.65);
+  color: var(--accent-aurora);
+  background: rgba(12, 34, 42, 0.72);
+}
+
+/* Bottom-left Helm & Controls */
+.helm-panel {
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 245px;
+}
+
+.helm-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.helm-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mini-btn {
+  width: 28px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(160, 212, 245, 0.24);
+  background: rgba(18, 36, 56, 0.65);
+  color: var(--text-primary);
+  font-family: 'SF Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.mini-btn:hover {
+  background: rgba(42, 82, 120, 0.75);
+  border-color: var(--border-active);
+}
+
+.mini-btn:active {
+  transform: scale(0.94);
+}
+
+.helm-readout {
+  font-family: 'SF Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-width: 56px;
+  text-align: center;
+}
+
+.controls-legend {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  border-top: 1px solid rgba(160, 212, 245, 0.12);
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.controls-legend kbd {
+  font-family: 'SF Mono', ui-monospace, monospace;
+  font-size: 9.5px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(160, 212, 245, 0.14);
+  color: var(--text-primary);
+  border: 1px solid rgba(160, 212, 245, 0.24);
+}
+
+/* Bottom-center Synchronized Mode Bar */
+.mode-bar {
+  padding: 6px;
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.mode-btn {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: rgba(14, 28, 44, 0.45);
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.mode-btn:hover {
+  background: rgba(24, 48, 74, 0.72);
+  border-color: rgba(160, 212, 245, 0.32);
+  color: var(--text-primary);
+}
+
+.mode-btn.active-dusk {
+  background: rgba(245, 164, 81, 0.18);
+  border-color: rgba(245, 164, 81, 0.72);
+  color: #fff6eb;
+  box-shadow: 0 0 18px rgba(245, 164, 81, 0.2);
+}
+
+.mode-btn.active-ramming {
+  background: rgba(255, 84, 62, 0.22);
+  border-color: rgba(255, 98, 72, 0.78);
+  color: #fff1ee;
+  box-shadow: 0 0 20px rgba(255, 84, 62, 0.24);
+}
+
+.mode-btn.active-aurora {
+  background: rgba(50, 242, 166, 0.16);
+  border-color: rgba(50, 242, 166, 0.72);
+  color: #ebfff6;
+  box-shadow: 0 0 20px rgba(50, 242, 166, 0.2);
+}
+
+.mode-key {
+  font-family: 'SF Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.mode-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mode-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mode-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .hud-layer {
+    padding: 12px;
+  }
+  .mode-desc {
+    display: none;
+  }
+  .brand-card {
+    min-width: 230px;
+  }
+}

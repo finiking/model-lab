@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#181a24" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23222531'/%3E%3Cpath d='M3 16Q12 15 16 6Q20 15 29 16L25 18H7Z M9 20H23V26H9Z' fill='%23e4bc7e'/%3E%3C/svg%3E"
+    />
+    <title>大唐上元夜 · Chang'an Lantern Tower</title>
+  </head>
+  <body>
+    <canvas id="landscape" aria-hidden="true"></canvas
+    ><canvas
+      id="exhibit"
+      aria-label="Interactive three-dimensional Chang’an lantern tower and hydraulic vault"
+    ></canvas>
+    <div class="shade"></div>
+    <header class="mast">
+      <div class="brand">
+        <svg class="brandmark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="m20 1 16.5 9.5v19L20 39 3.5 29.5v-19z M20 5l13 7.5v15L20 35l-13-7.5v-15z" />
+          <path
+            d="m9 17 5-1 6-6 6 6 5 1-3 2H12z M10 23l5-2h10l5 2-3 1H13z M15 19v2m10-2v2m-10 3v5m5-5v7m5-7v5M13 28l7 4 7-4"
+          /></svg
+        ><b>长安造物</b><i></i><span>CHANG'AN ATLAS</span>
+      </div>
+      <div class="mastRight">
+        <div class="live"><b></b>实时展陈 <span>LIVE</span></div>
+        <i></i
+        ><button id="audio" type="button" aria-pressed="false">
+          <span data-icon="sound"></span><span>盛唐原声</span><kbd>M</kbd>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="identity">
+        <div class="catalog"><span></span>数字馆藏 <i>/</i> EXHIBIT 003</div>
+        <div class="title">
+          <h1>大唐上元夜</h1>
+          <b class="seal">上<br />元</b>
+        </div>
+        <div class="enTitle">CHANGAN LANTERN TOWER</div>
+        <p>巨型花灯楼与水运浑天仪</p>
+        <div class="scale" title="1:120 · 模型底座约 34.1 × 16.3 厘米">
+          <b>1:120</b><span>TANG HYDRAULIC DIORAMA</span>
+        </div>
+      </section>
+      <section class="atmos">
+        <div class="micro"><strong>气象</strong><span>ATMOSPHERE</span><kbd>3</kbd></div>
+        <div class="weathers" role="group" aria-label="气象 Atmospheres">
+          <button data-weather="lantern"><span data-icon="moon"></span>上元灯夜</button
+          ><button data-weather="day"><span data-icon="sun"></span>盛唐晴日</button
+          ><button data-weather="snow"><span data-icon="snow"></span>长安瑞雪</button>
+        </div>
+      </section>
+      <aside class="telemetry">
+        <div class="sectionTitle"><i></i><strong>机关遥测</strong><span>TELEMETRY</span></div>
+        <div class="trow">
+          <span data-icon="orbit"></span>
+          <div>浑天仪转速</div>
+          <b id="rpm">0.42</b><em>RPM</em>
+        </div>
+        <div class="trow">
+          <span data-icon="flow"></span>
+          <div>暗渠流量</div>
+          <b id="flow">18.6</b><em>L/s</em>
+        </div>
+        <div class="trow">
+          <span data-icon="miniLantern"></span>
+          <div>空中灯盏</div>
+          <b id="aloft">172</b><em>盏</em>
+        </div>
+      </aside>
+      <aside class="layers">
+        <div class="sectionTitle"><strong>分层导览</strong><span>LEVELS</span></div>
+        <button data-level="tower"><b>+1</b>浑天灯楼<i></i></button
+        ><button data-level="canal"><b>±0</b>曲江水街<i></i></button
+        ><button data-level="vault"><b>−1</b>水车暗渠<i></i></button>
+      </aside>
+      <div class="callouts" id="callouts"><svg id="leaders" aria-hidden="true"></svg></div>
+    </main>
+    <footer>
+      <div class="docktop">
+        <div class="sectionTitle"><i></i><strong>观览视角</strong><span>VIEWPOINTS</span></div>
+        <div class="gesture">
+          <span data-icon="drag"></span>拖动环视<i></i><span data-icon="scroll"></span>滚轮缩放
+        </div>
+      </div>
+      <nav class="dock" aria-label="Diorama controls">
+        <button data-view="hero">
+          <span class="dockIcon" data-icon="tower"></span
+          ><span class="btnName">盛唐全景<small>Panoramic view</small></span
+          ><kbd>1</kbd>
+        </button>
+        <button data-view="detail">
+          <span class="dockIcon" data-icon="boat"></span
+          ><span class="btnName">水街花灯特写<small>Canal close-up</small></span
+          ><kbd>2</kbd>
+        </button>
+        <button data-view="explode">
+          <span class="dockIcon" data-icon="stack"></span
+          ><span class="btnName">三层机关拆解<small>Exploded view</small></span
+          ><kbd>4</kbd>
+        </button>
+        <button id="festival">
+          <span class="dockIcon" data-icon="release"></span
+          ><span class="btnName">上元放灯高潮<small>Release lanterns</small></span
+          ><kbd>SPACE</kbd>
+        </button>
+      </nav>
+    </footer>
+    <div id="announcement" class="sr" role="status"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

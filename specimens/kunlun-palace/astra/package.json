@@ -1,0 +1,20 @@
+{
+  "name": "kunlun-celestial-palace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:wall": "tsc --noEmit && vite build",
+    "qa:wall": "python3 scripts/verify.py"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "typescript": "5.8.3",
+    "vite": "6.4.1",
+    "vite-plugin-singlefile": "2.3.0"
+  }
+}

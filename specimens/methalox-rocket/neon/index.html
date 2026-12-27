@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>METHALOX FFSC ENGINE // 液氧甲烷火箭发动机 · 全流量分级燃烧与马赫环</title>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- SVG CAD leader lines overlay -->
+    <svg id="callout-svg" aria-hidden="true"></svg>
+
+    <!-- 8 Chinese Aerospace CAD Callouts (visible during Explode mode) -->
+    <div id="callout-layer" aria-hidden="true"></div>
+
+    <!-- Top-Left Minimal Engineering Header & Live Telemetry -->
+    <header class="hud-header" id="hud-header">
+      <div class="hud-eyebrow">
+        <span class="pulse-dot" id="status-dot"></span>
+        <span>METHALOX FFSC ENGINE // 1:8 AEROSPACE CUTAWAY</span>
+      </div>
+      <h1 class="hud-title">液氧甲烷火箭发动机 · 全流量分级燃烧</h1>
+      <div class="telemetry-strip" id="telemetry-strip">
+        <div class="tele-item">
+          <span class="tele-label">室压 Pc</span>
+          <span class="tele-val" id="tele-pc">300<small> bar</small></span>
+        </div>
+        <div class="tele-sep"></div>
+        <div class="tele-item">
+          <span class="tele-label">海平面推力</span>
+          <span class="tele-val" id="tele-thrust">230<small> tf</small></span>
+        </div>
+        <div class="tele-sep"></div>
+        <div class="tele-item">
+          <span class="tele-label">涡轮泵转速</span>
+          <span class="tele-val" id="tele-rpm">36,000<small> RPM</small></span>
+        </div>
+        <div class="tele-sep"></div>
+        <div class="tele-item">
+          <span class="tele-label">节流阀</span>
+          <span class="tele-val accent-val" id="tele-throttle">100<small>%</small></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top-Right Mode Pills + Audio Toggle -->
+    <nav class="hud-modes" id="hud-modes" aria-label="试车工况切换">
+      <div class="mode-group">
+        <button class="mode-pill active" data-weather="staticfire" id="btn-staticfire" type="button">
+          <span class="pill-dot dot-fire"></span>静态试车
+        </button>
+        <button class="mode-pill" data-weather="chilldown" id="btn-chilldown" type="button">
+          <span class="pill-dot dot-chill"></span>冷流预冷
+        </button>
+        <button class="mode-pill" data-weather="thermal" id="btn-thermal" type="button">
+          <span class="pill-dot dot-thermal"></span>极速热检
+        </button>
+      </div>
+      <button class="audio-pill" id="btn-audio" type="button" title="切换试车原声 (M)">
+        <span class="audio-icon" id="audio-icon">🔇</span>
+        <span class="kbd">M</span>
+        <span>试车原声</span>
+      </button>
+    </nav>
+
+    <!-- Subtle Propellant Legend (Hidden in Explode so 0 overlap with callouts) -->
+    <aside class="flow-legend" id="flow-legend">
+      <div class="legend-item"><span class="swatch swatch-lox"></span>液氧 LOX (-183°C)</div>
+      <div class="legend-item"><span class="swatch swatch-ch4"></span>液甲烷 CH4 (-162°C)</div>
+      <div class="legend-item"><span class="swatch swatch-gas"></span>富氧/富燃高温燃气</div>
+      <div class="legend-item"><span class="swatch swatch-mach"></span>蓝紫马赫环尾焰</div>
+    </aside>
+
+    <!-- Bottom Control Dock -->
+    <footer class="hud-dock" id="hud-dock">
+      <button class="dock-btn active" data-view="hero" id="btn-hero" type="button">
+        <span class="kbd">1</span>
+        <span>发动机全景</span>
+      </button>
+      <button class="dock-btn" data-view="detail" id="btn-detail" type="button">
+        <span class="kbd">2</span>
+        <span>涡轮泵与燃烧室特写</span>
+      </button>
+      <button class="dock-btn" data-view="explode" id="btn-explode" type="button">
+        <span class="kbd">4</span>
+        <span>全流量工程拆解</span>
+      </button>
+      <div class="dock-divider"></div>
+      <button class="dock-btn dock-ignite" id="btn-ignite" type="button">
+        <span class="kbd kbd-space">Space</span>
+        <span id="ignite-label">满推力点火与摆动</span>
+      </button>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

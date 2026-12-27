@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0a1219" />
+    <title>Wandering Earth — Beijing No. 1 | UEG Engineering Archive</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body data-weather="thrust" data-view="hero">
+    <header class="mast">
+      <div class="identity">
+        <svg class="brandmark" viewBox="0 0 48 42" aria-hidden="true">
+          <path
+            d="M2 4h7l8 24h6l-9-24h7l10 31-5 5H13zM27 4h6l6 17-4 12zM39 4h7l-4 12z"
+            fill="currentColor"
+          /></svg
+        ><b>UEG</b><i></i>
+        <div class="brandname"><strong>联合政府</strong><span>UNITED EARTH GOVERNMENT</span></div>
+      </div>
+      <div class="archive"><span>ENGINEERING ARCHIVE</span><em>/</em> EXHIBITION 001</div>
+      <div class="mast-right">
+        <span class="online"><i></i>SYSTEM ONLINE</span><span class="divider"></span
+        ><button
+          id="audio"
+          aria-label="Toggle engine audio"
+          aria-pressed="false"
+          title="引擎原声 · M"
+        >
+          <span class="sound-bars"><i></i><i></i><i></i><i></i><i></i></span
+          ><span id="audio-text">AUDIO OFF</span><kbd>M</kbd>
+        </button>
+      </div>
+    </header>
+    <main
+      id="stage"
+      aria-label="Interactive three-dimensional model of Beijing No. 1 planetary engine · 北京一号转向/推进发动机与地下城"
+    >
+      <div class="ambient"></div>
+      <div id="viewport"></div>
+      <div class="paper-grid"></div>
+      <div class="frame-corner tl"></div>
+      <div class="frame-corner tr"></div>
+      <div class="frame-corner bl"></div>
+      <div class="frame-corner br"></div>
+      <div class="title-block">
+        <div class="exhibit"><i></i>EXHIBIT 001 <span>/</span> BEIJING NO. 1</div>
+        <h1>WANDERING<br />EARTH<span class="title-dot">.</span></h1>
+        <div class="english-sub">PLANETARY ENGINE &amp; UNDERGROUND CITY</div>
+        <div class="cn-title" lang="zh-CN">流浪地球 · 行星发动机与地下城剖面</div>
+      </div>
+      <section class="telemetry" aria-label="Live telemetry">
+        <div class="section-head">
+          <span><i class="ticks"></i>LIVE TELEMETRY</span><i class="live-dot"></i>
+        </div>
+        <div class="thrust-value">
+          <div>
+            <small>ENGINE THRUST</small>
+            <div class="thrust-number"><b id="thrust-num">150</b><span>亿吨</span></div>
+          </div>
+          <svg viewBox="0 0 88 31" width="82" height="32" aria-hidden="true">
+            <path class="graph-grid" d="M0 8h88M0 17h88M0 26h88" />
+            <path class="graph-fill" id="graph-fill" />
+            <path class="graph-line" id="graph-line" />
+          </svg>
+        </div>
+        <div class="temps">
+          <div>
+            <small>SURFACE</small><b id="surface-temp">−84<span>°C</span></b>
+          </div>
+          <div>
+            <small>UNDERGROUND</small><b>+22<span>°C</span></b>
+          </div>
+        </div>
+        <div class="core-status">
+          <span>REACTOR CORE</span><strong><i></i><span id="core-state">STABLE</span></strong>
+        </div>
+      </section>
+      <div class="climate">
+        <div class="climate-head">
+          <i class="ticks"></i>OPERATING CLIMATE<span><kbd>3</kbd> CYCLE</span>
+        </div>
+        <div class="climate-list">
+          <button data-climate="thrust" aria-pressed="true">
+            <i data-icon="thrust"></i><span>全功率推进<small>FULL THRUST</small></span></button
+          ><button data-climate="day" aria-pressed="false">
+            <i data-icon="day"></i><span>极寒白昼<small>POLAR DAY</small></span></button
+          ><button data-climate="festival" aria-pressed="false">
+            <i data-icon="festival"></i><span>春节十二响<small>FESTIVAL</small></span>
+          </button>
+        </div>
+      </div>
+      <svg id="leaders" aria-hidden="true"></svg>
+      <div id="annotations"></div>
+      <div class="stage-meta">
+        <div class="scale">
+          <span>MODEL SCALE</span> <b>1 : 5000</b><i id="scale-rule"></i><span>1 KM</span>
+        </div>
+        <div class="gestures"><i data-icon="mouse"></i> DRAG TO ORBIT <b>·</b> SCROLL TO ZOOM</div>
+      </div>
+      <div class="orientation">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <circle cx="15" cy="15" r="10" fill="none" stroke="#6d858e" stroke-width=".75" />
+          <path d="M15 1v5m0 18v5M1 15h5m18 0h5" stroke="#7b929c" />
+          <path id="north" d="M15 6l-3 12 3-2 3 2z" fill="#d6dddd" />
+        </svg>
+        <div><b>39°54′ N &nbsp; 116°24′ E</b><small>BEIJING &nbsp;/&nbsp; 北京</small></div>
+      </div>
+      <div id="ignition-note" role="status">
+        <i class="live-dot"></i>IGNITION SURGE <b>重核点火</b>
+      </div>
+    </main>
+    <nav class="dock" aria-label="Observation controls">
+      <div class="dock-label">
+        <div><i class="ticks"></i>OBSERVATION</div>
+        <strong>VIEW CONTROL</strong>
+      </div>
+      <div class="view-buttons">
+        <button data-mode="hero" aria-pressed="true">
+          <i class="view-icon" data-icon="section"></i
+          ><span><strong>Full section</strong><small>冰原全景剖面</small></span
+          ><kbd>1</kbd></button
+        ><button data-mode="detail" aria-pressed="false">
+          <i class="view-icon" data-icon="city"></i
+          ><span><strong>Underground</strong><small>地下城与炉芯特写</small></span
+          ><kbd>2</kbd></button
+        ><button data-mode="explode" aria-pressed="false">
+          <i class="view-icon" data-icon="layers"></i
+          ><span><strong>Exploded view</strong><small>三层工程拆解</small></span
+          ><kbd>4</kbd>
+        </button>
+      </div>
+      <button id="ignite" aria-pressed="false">
+        <i data-icon="ignite"></i
+        ><span><strong>Ignition surge</strong><small>重核点火推力</small></span
+        ><kbd>SPACE</kbd>
+      </button>
+    </nav>
+    <footer>
+      <span>UEG <b>/</b> PLANETARY ENGINE DIVISION</span
+      ><span class="foot-center"><i></i> SURFACE-TO-CRUST VERTICAL SECTION</span
+      ><span>ARCHIVE REF. <b>BJ–PE–001</b></span>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

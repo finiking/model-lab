@@ -1,0 +1,18 @@
+{
+  "name": "pocket-planet-astra",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "dependencies": {
+    "three": "0.186.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "postprocessing": "^6.39.6"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0"
+  }
+}

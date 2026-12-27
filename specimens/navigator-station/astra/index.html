@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b11"><link rel="icon" href="data:,">
+  <title>流浪地球 · 领航员号国际空间站 | UEGC-ISS</title>
+</head>
+<body>
+  <canvas id="space" aria-label="可交互的领航员号国际空间站三维模型"></canvas>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-brand" viewBox="0 0 44 32"><path d="M2 28 20 3h6L11 25h5l13-18h6L20 28zm21 0 10-14h7L30 28z" fill="currentColor"/><path d="m1 31 39-2-1 2z" fill="currentColor"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></symbol>
+    <symbol id="i-hide" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path d="M9 12h6"/></symbol>
+    <symbol id="i-jupiter" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M5.6 7.4c4.6 3.5 9.5 2 14.1 4.3m-15.6-.6c5 2.6 9 1.1 11 3.1 1 .9 2.3.9 4.2 1M6 16c3.4 1.2 5 .7 7.5 1.8"/></symbol>
+    <symbol id="i-earth" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="m8 5 2 3-1 2 3 1 1 2-2 1-1 4-3-5-3-2m13-5-3 3 2 3 4 1"/></symbol>
+    <symbol id="i-flare" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l2.5 2.5m9 9L19 19M5 19l2.5-2.5m9-9L19 5"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M17.5 3.5c-4 1-9 5-10 11l3 3c6-1 10-6 11-13zM7.5 11l-3 1-2 5 5-1m6 1-1 4 4-2 1-5M7 18l-3 3"/><circle cx="16" cy="9" r="1.5"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.7"/><ellipse cx="12" cy="12" rx="11" ry="3.7" transform="rotate(-34 12 12)"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 3v6"/></symbol>
+  </defs></svg>
+  <div id="hud">
+    <header class="mast">
+      <div class="agency"><svg class="brand"><use href="#i-brand"/></svg><b>UEGC</b><span class="brand-rule"></span><span class="agency-name">联合地球政府<small>UNITED EARTH GOVERNMENT</small></span></div>
+      <div class="mast-route"><span>航天工程档案</span><i>/</i>轨道设施</div>
+      <div class="utilities"><span class="link-status"><i class="live"></i> 遥测在线</span><button id="audioBtn" type="button" title="切换深空原声 (M)" aria-pressed="false"><svg><use href="#i-sound"/></svg><span>深空原声</span><kbd>M</kbd></button><button id="hideBtn" type="button" title="隐藏界面 (H)"><svg><use href="#i-hide"/></svg><span>隐界</span><kbd>H</kbd></button></div>
+    </header>
+    <section class="plaque" aria-label="流浪地球 · 领航员号国际空间站">
+      <div class="archive"><i class="slashes"></i> 流浪地球 <span>/</span> 轨道设施档案 <em>UEG–NAV–01</em></div>
+      <h1>领航员号国际空间站</h1>
+      <p>UEGC · NAVIGATOR INTERNATIONAL SPACE STATION</p>
+      <div class="plaque-line"></div>
+    </section>
+    <section class="weather-panel" aria-label="轨道环境">
+      <div class="panel-cap"><span><i></i>轨道环境 <small>ORBIT</small></span><kbd>3</kbd></div>
+      <button type="button" data-weather="jupiter"><svg><use href="#i-jupiter"/></svg><span>木星洛希极限</span><i></i></button>
+      <button type="button" data-weather="earth"><svg><use href="#i-earth"/></svg><span>领航低轨极光</span><i></i></button>
+      <button type="button" data-weather="flare"><svg><use href="#i-flare"/></svg><span>太阳氦闪警报</span><i></i></button>
+    </section>
+    <div id="viewMarks" aria-hidden="true"><div class="edge edge-left"></div><div class="edge edge-right"></div></div>
+    <svg id="leaders" aria-hidden="true"></svg><div id="annotations"></div>
+    <div class="viewport-info">
+      <div class="telemetry">
+        <div><small>轴向全长</small><b>2.5 <em>km</em></b></div>
+        <div><small>轨道高度</small><b>100,000 <em>km</em></b></div>
+        <div><small>重力系统</small><b class="han">双环对转</b></div>
+        <div><small>领航核心</small><b>550W</b></div>
+      </div>
+      <div class="scale"><span>模型比例 <b>1:1000</b></span><div><i id="scaleBar"></i><small>250 m</small></div></div>
+    </div>
+    <footer class="dock">
+      <div class="dock-label"><svg><use href="#i-orbit"/></svg><span>观测视角<small>VIEW CONTROL</small></span></div>
+      <nav class="views" aria-label="观测视角">
+        <button data-view="hero" type="button"><kbd>1</kbd><span>巨构全景<small>ORBITAL VIEW</small></span></button>
+        <button data-view="detail" type="button"><kbd>2</kbd><span>离心环与 MOSS 特写<small>CORE DETAIL</small></span></button>
+        <button data-view="explode" type="button"><kbd>4</kbd><span>空间站轴向拆解<small>EXPLODED VIEW</small></span></button>
+      </nav>
+      <span class="input-hint"><svg><use href="#i-mouse"/></svg><span>拖动环绕 · 滚轮缩放<br>右键平移</span></span>
+      <button id="igniteBtn" type="button"><svg><use href="#i-fire"/></svg><span>点燃木星<small>JOVIAN IGNITION</small></span><kbd>Space</kbd></button>
+    </footer>
+  </div>
+  <button type="button" id="restore" title="显示界面 (H)"><svg><use href="#i-hide"/></svg><kbd>H</kbd></button>
+  <div id="burnStatus" role="status"></div>
+  <script type="module" src="./src/main.ts"></script>
+</body></html>

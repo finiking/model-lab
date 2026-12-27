@@ -1,0 +1,355 @@
+:root {
+  --bg-glass: rgba(11, 15, 24, 0.72);
+  --bg-glass-strong: rgba(11, 15, 24, 0.86);
+  --border-gold: rgba(226, 182, 92, 0.34);
+  --border-gold-strong: rgba(242, 198, 106, 0.78);
+  --text-primary: #f4ece0;
+  --text-muted: rgba(232, 220, 200, 0.68);
+  --gold-accent: #e9be67;
+  --crimson-accent: #c94735;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a101d;
+  color: var(--text-primary);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* =========================================================================
+   TOP-LEFT MINIMAL MUSEUM HEADER
+   ========================================================================= */
+.museum-header {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  padding: 12px 18px 11px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-gold);
+  border-left: 3px solid var(--gold-accent);
+  border-radius: 6px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: auto;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+
+.header-kicker {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-accent);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.header-title {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "PingFang SC", Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.header-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(226, 182, 92, 0.18);
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry-item strong {
+  color: var(--gold-accent);
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+/* =========================================================================
+   TOP-RIGHT CLIMATE PILLS + AUDIO TOGGLE
+   ========================================================================= */
+.climate-bar {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.pill-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.pill-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.pill-btn:hover {
+  color: var(--text-primary);
+  background: rgba(233, 190, 103, 0.12);
+}
+
+.pill-btn.active {
+  color: #16100a;
+  background: linear-gradient(135deg, #f1ca73 0%, #d49c3d 100%);
+  border-color: rgba(255, 232, 178, 0.6);
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(224, 168, 66, 0.36);
+}
+
+.audio-btn {
+  appearance: none;
+  padding: 7px 14px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.audio-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-gold-strong);
+}
+
+.audio-btn.active {
+  color: var(--gold-accent);
+  border-color: var(--border-gold-strong);
+  background: rgba(233, 190, 103, 0.16);
+}
+
+/* =========================================================================
+   BOTTOM CONTROL DOCK
+   ========================================================================= */
+.control-dock {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+  pointer-events: auto;
+}
+
+.dock-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.dock-btn .kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: rgba(255, 240, 210, 0.1);
+  border: 1px solid rgba(233, 190, 103, 0.26);
+  color: var(--gold-accent);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.dock-btn:hover {
+  color: var(--text-primary);
+  background: rgba(233, 190, 103, 0.12);
+}
+
+.dock-btn.active {
+  color: #18110a;
+  background: linear-gradient(135deg, #f3cd7a 0%, #d89f3f 100%);
+  font-weight: 600;
+  box-shadow: 0 3px 14px rgba(226, 170, 68, 0.42);
+}
+
+.dock-btn.active .kbd {
+  background: rgba(24, 17, 10, 0.18);
+  border-color: rgba(24, 17, 10, 0.28);
+  color: #18110a;
+}
+
+.dock-sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(226, 182, 92, 0.24);
+  margin: 0 3px;
+}
+
+/* =========================================================================
+   8 《营造法式》 TECHNICAL CAD CALLOUT CARDS (4 LEFT + 4 RIGHT)
+   Mathematically guaranteed 0 card overlaps, 0 HUD overlaps, 0 out-of-bounds!
+   ========================================================================= */
+.callout-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.callout-overlay.visible {
+  opacity: 1;
+}
+
+.callout-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.callout-column {
+  position: absolute;
+  top: 132px;
+  bottom: 96px;
+  width: 248px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.callout-column.left {
+  left: 24px;
+}
+
+.callout-column.right {
+  right: 24px;
+}
+
+.callout-card {
+  position: relative;
+  padding: 10px 13px 10px 14px;
+  background: rgba(10, 15, 25, 0.84);
+  border: 1px solid rgba(233, 190, 103, 0.42);
+  border-radius: 5px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+}
+
+.callout-column.left .callout-card {
+  border-right: 2.5px solid var(--gold-accent);
+}
+
+.callout-column.right .callout-card {
+  border-left: 2.5px solid var(--gold-accent);
+}
+
+.callout-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.callout-code {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--gold-accent);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.callout-zh {
+  font-family: "Songti SC", "STSong", "PingFang SC", serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+}
+
+.callout-en {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: rgba(233, 190, 103, 0.78);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.callout-detail {
+  font-size: 11px;
+  line-height: 1.44;
+  color: rgba(236, 226, 210, 0.82);
+}

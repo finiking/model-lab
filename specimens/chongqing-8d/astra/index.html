@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#13151e" />
+    <link rel="icon" href="data:," />
+    <title>重庆雨盒 · Chongqing Rain Box | Strata Archive</title>
+  </head>
+  <body>
+    <main id="exhibit" aria-label="重庆 8D 山城雨夜微缩沙盘">
+      <canvas id="display" aria-label="可旋转的重庆三层建筑微缩沙盘"></canvas>
+      <header class="mast">
+        <div class="brand">
+          <svg viewBox="0 0 34 36" width="31" height="33" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">
+              <path d="m2 11 15-8 15 8-15 8z M2 16l15 8 15-8 M2 21l15 8 15-8 M2 26l15 8 15-8" />
+              <path d="m9 11 8-4 8 4-8 4z" />
+            </g></svg
+          ><strong>STRATA</strong><i></i><span>城市剖面档案</span>
+        </div>
+        <div class="topRight">
+          <div class="location">
+            <span class="pin"></span> CHONGQING, CN <b>/</b> 29°33′ N &nbsp;106°33′ E
+          </div>
+          <button id="sound" aria-pressed="false">
+            <span class="soundIcon"></span><span>山城原声</span><kbd>M</kbd>
+          </button>
+        </div>
+      </header>
+      <section class="intro">
+        <div class="eyebrow"><i></i> EXHIBIT Nº 008</div>
+        <div class="titleRow">
+          <h1>重庆雨盒</h1>
+          <span class="seal">山<br />城</span>
+        </div>
+        <div class="english">Chongqing Rain Box</div>
+        <p>重庆 8D 山城雨夜沙盘</p>
+        <div class="scaleTag">1:150 <span></span> ARCHITECTURAL DIORAMA</div>
+      </section>
+      <section class="climates">
+        <div class="sectionLabel"><span>气候模拟</span><small>CLIMATE</small><kbd>3</kbd></div>
+        <div class="climateGroup">
+          <button data-weather="rain" aria-label="巴山夜雨"><b class="wxIcon"></b>巴山夜雨</button
+          ><button data-weather="sun" aria-label="江城晴午"><b class="wxIcon"></b>江城晴午</button
+          ><button data-weather="snow" aria-label="山城初雪"><b class="wxIcon"></b>山城初雪</button>
+        </div>
+      </section>
+      <section class="levels">
+        <div class="sectionLabel"><span>垂直剖面</span><small>STRATIGRAPHY</small></div>
+        <div class="levelList">
+          <div>
+            <i></i><strong>+16<span>m</span></strong
+            ><em>单轨穿楼</em>
+          </div>
+          <div>
+            <i></i><strong>± 0<span>m</span></strong
+            ><em>梯坎老街</em>
+          </div>
+          <div>
+            <i></i><strong>−10<span>m</span></strong
+            ><em>穿山地铁</em>
+          </div>
+        </div>
+      </section>
+      <svg id="leaders" aria-hidden="true"></svg>
+      <div id="callouts"></div>
+      <div class="specimen">
+        <span></span><b id="sceneNum">FIG. 01</b><i></i><span id="sceneName">整体轴测</span>
+      </div>
+      <div class="orientation">
+        <div class="scaleRule" aria-label="实景十米比例尺"><i></i><span>0</span><span>10 m</span></div>
+        <svg width="32" height="34" viewBox="0 0 32 34" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1">
+            <path d="M16 3v20L3 29m13-6 13 6" />
+            <path d="m13 8 3-5 3 5M3 25v4l4 1m18 0 4-1v-4" />
+          </g></svg
+        ><span>1 : 150</span>
+      </div>
+      <nav class="dock" aria-label="沙盘控制">
+        <div class="viewTabs">
+          <button data-view="hero">
+            <kbd>1</kbd><span><b>微缩全景沙盘</b><small>Overview</small></span></button
+          ><button data-view="street">
+            <kbd>2</kbd><span><b>梯坎街景追踪</b><small>Street view</small></span></button
+          ><button data-view="explode">
+            <kbd>4</kbd><span><b>三层剖面拆解</b><small>Exploded view</small></span>
+          </button>
+        </div>
+        <button id="converge">
+          <span class="crossIcon"></span><span><b>魔幻三层交汇</b><small>Convergence</small></span
+          ><kbd>SPACE</kbd>
+        </button>
+      </nav>
+      <footer>
+        <span class="online"
+          ><i></i> <span id="condition">巴山夜雨</span><b>/</b
+          ><span id="climateEn">RAINY NIGHT</span></span
+        ><span class="gesture"
+          ><span class="mouseIcon"></span> 拖动环绕 <b>·</b> 滚轮缩放 <i></i> DRAG TO ORBIT</span
+        ><span class="edition">CHONGQING 8D RAIN BOX <b>/</b> PLATE 008</span>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

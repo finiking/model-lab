@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111f2b" />
+    <link rel="icon" href="data:," />
+    <title>Potala Palace · Highland Atlas</title>
+  </head>
+  <body data-weather="sunrise" data-view="hero">
+    <div id="exhibit">
+      <canvas
+        id="stage"
+        aria-label="Interactive architectural model of the Potala Palace"
+      ></canvas>
+      <div id="vignette"></div>
+      <header class="mast">
+        <div class="brand">
+          <i data-icon="brand"></i><strong>Highland Atlas</strong
+          ><span class="mast-rule"></span
+          ><span class="brand-cn">高原建筑图志</span>
+        </div>
+        <div class="mast-note">
+          <span class="diamond"></span> THE ARCHITECTURE COLLECTION <b>/</b>
+          <span>NO. 010</span>
+        </div>
+      </header>
+      <section class="identity hud">
+        <div class="eyebrow">
+          <span class="goldline"></span> TIBETAN ARCHITECTURE
+          <span class="copper">/</span> 1:250
+        </div>
+        <h1>Potala <em>Palace</em></h1>
+        <h2>布达拉宫 <span>· 日照金山与红白宫堡</span></h2>
+        <div class="stats">
+          <div>
+            <small>ALTITUDE</small><strong>3,700<span> m</span></strong>
+          </div>
+          <div>
+            <small>HEIGHT</small><strong>117<span> m</span></strong>
+          </div>
+        </div>
+      </section>
+      <section class="atmos hud" aria-label="Plateau atmosphere">
+        <div class="cap">
+          <span><i class="status-dot"></i> PLATEAU ATMOSPHERE</span><kbd>3</kbd>
+        </div>
+        <div class="weather-buttons">
+          <button data-weather="sunrise" aria-label="日照金山 Golden sunrise">
+            <i data-icon="sun"></i><span>日照金山</span></button
+          ><button data-weather="night" aria-label="酥油灯夜 Butter-lamp night">
+            <i data-icon="moon"></i><span>酥油灯夜</span></button
+          ><button data-weather="snow" aria-label="雪域飞雪 Himalayan snowfall">
+            <i data-icon="snow"></i><span>雪域飞雪</span>
+          </button>
+        </div>
+        <button id="sound" aria-pressed="false">
+          <i data-icon="audio"></i>雪域原声 <kbd>M</kbd
+          ><span class="switch"></span>
+        </button>
+      </section>
+      <div class="scene-reading hud">
+        <div class="locator"><i data-icon="pin"></i> LHASA, TIBET</div>
+        <div>29°39′ N &nbsp; 91°07′ E</div>
+        <div class="scale"><i id="scale-rule"></i>25 m</div>
+      </div>
+      <div class="orientation hud">
+        <svg width="41" height="42" viewBox="0 0 42 42">
+          <circle
+            cx="21"
+            cy="22"
+            r="13.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width=".6"
+            stroke-dasharray="1 3"
+          />
+          <g id="needle">
+            <path d="M21 8l4.1 17-4.1-3-4.1 3z" fill="#d2b084" />
+            <path d="M21 36l-4.1-12 4.1 1.2 4.1-1.2z" fill="#6a7f86" />
+          </g>
+        </svg>
+        <div>
+          <b id="orientation-name">SOUTH ELEVATION</b
+          ><span id="orientation-sub">南向立面</span>
+        </div>
+      </div>
+      <svg id="leaders" aria-hidden="true"></svg>
+      <div id="annotations"></div>
+    </div>
+    <footer>
+      <div class="dock-intro">
+        <span class="tiny-cross">⌖</span><span>VIEW<br />CONTROL</span>
+      </div>
+      <nav aria-label="Architectural views">
+        <button data-view="hero">
+          <i data-icon="hero"></i
+          ><span><small>Panorama</small><b>圣宫全景</b></span
+          ><kbd>1</kbd></button
+        ><button data-view="detail">
+          <i data-icon="detail"></i
+          ><span><small>Detail study</small><b>金顶灵塔特写</b></span
+          ><kbd>2</kbd></button
+        ><button data-view="explode">
+          <i data-icon="layers"></i
+          ><span><small>Exploded view</small><b>宫堡工程拆解</b></span
+          ><kbd>4</kbd>
+        </button>
+      </nav>
+      <div class="gesture">
+        <i data-icon="orbit"></i><span>Drag to orbit<br />Scroll to zoom</span>
+      </div>
+      <button id="sweep">
+        <i data-icon="sweep"></i
+        ><span><small>Sunrise passage</small><b>日照金山巡礼</b></span
+        ><kbd>SPACE</kbd>
+      </button>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

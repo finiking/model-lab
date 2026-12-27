@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>画龙</title>
+<meta name="claude:search" content="一部水墨飞行游戏，约两分半：你在宣纸上随手画一笔，它长成一条龙；点上眼睛，它破纸而出，由你驾着穿过群山、雷雨、青绿山水。取自成语“画龙点睛”。A 2.5-minute ink-wash dragon flight game in English and Chinese: draw one stroke, dot the eye, and ride the dragon. WebGL.">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#eee8da;color:#1b1c20;overflow:hidden;font-family:"Kaiti SC","STKaiti","KaiTi","Kaiti",serif;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-touch-callout:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:none}
+.t{position:fixed;opacity:0;transition:opacity .8s ease;pointer-events:none}.t.on{opacity:1}
+#hint{left:50%;transform:translateX(-50%);bottom:7vh;font-size:clamp(20px,2vw,30px);letter-spacing:.2em;text-indent:.2em;white-space:nowrap;padding:.45em 1.4em;border-radius:99px;background:#f3eee2d9;color:#1b1c20}
+#sub{left:50%;transform:translateX(-50%);bottom:3.4vh;font-size:16px;letter-spacing:.14em;color:#4b4a48;white-space:nowrap}
+#line{left:50%;transform:translateX(-50%);top:9vh;font-size:clamp(25px,3vw,46px);letter-spacing:.2em;text-indent:.2em;white-space:nowrap;text-shadow:0 0 14px #f3eee2,0 0 5px #f3eee2,0 0 30px #f3eee2}
+#line.v{writing-mode:vertical-rl;left:9vw;top:14vh;transform:none;text-indent:0}
+#cap{right:6vw;top:11vh;writing-mode:vertical-rl;font-size:clamp(44px,5.6vw,92px);letter-spacing:.12em;line-height:1.1;transition-duration:1.1s;text-shadow:0 0 18px #f3eee2,0 0 6px #f3eee2}#cap i{font-style:normal;display:inline-block;font-size:.34em;letter-spacing:0;color:#f7efe0;background:#a8281c;padding:.38em .28em;border-radius:.16em;margin-bottom:.6em;text-shadow:none}
+#cur{position:fixed;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;pointer-events:none;border:2px solid #1b1c20;box-shadow:0 0 0 2px #f3eee2aa;transition:opacity .4s;opacity:0}#cur.on{opacity:.75}#cur.dn{background:#1b1c2066}
+#spot{position:fixed;left:-34px;top:-34px;width:68px;height:68px;opacity:0;pointer-events:none;transition:opacity .5s}#spot.on{opacity:1}#spot::before,#spot::after{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid #a8281c;animation:sp 1.8s ease-out infinite}#spot::after{animation-delay:.9s}@keyframes sp{0%{transform:scale(1.2);opacity:0}30%{opacity:.95}100%{transform:scale(.22);opacity:0}}
+#end{position:fixed;left:0;right:0;bottom:5vh;display:flex;gap:18px;justify-content:center;opacity:0;visibility:hidden;transition:opacity 1.6s}#end.on{opacity:1;visibility:visible}
+button{cursor:pointer;background:#f3eee2;border:1.5px solid #1b1c20;color:#1b1c20;font:inherit;font-size:19px;letter-spacing:.14em;text-indent:.14em;padding:10px 26px;border-radius:99px;white-space:nowrap}button:hover,button:focus-visible{background:#1b1c20;color:#f3eee2;outline:none}
+#lang{position:fixed;top:22px;right:24px;font-size:16px;letter-spacing:.06em;text-indent:0;padding:7px 18px;opacity:0;visibility:hidden;transition:opacity .6s;font-family:"Kaiti SC","STKaiti","KaiTi",Palatino,Georgia,serif}#lang.on{opacity:1;visibility:visible}
+#cap b{font-weight:400;font-size:.27em;letter-spacing:.06em;margin-top:1em;display:inline-block}
+:lang(en) #hint,:lang(en) #line,:lang(en) #sub,:lang(en) #end button,:lang(en) #no,:lang(en) #cap b{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:.03em;text-indent:0}:lang(en) #sub{font-size:15px}
+:lang(en) #line.v{writing-mode:horizontal-tb;left:5vw;top:14vh;max-width:21vw;white-space:normal;line-height:1.3;font-size:clamp(24px,2.5vw,40px)}
+@media (max-aspect-ratio:1/1){:lang(en) #line.v{max-width:none;right:5vw;top:9vh;text-align:center}}
+#load{position:fixed;inset:0;background:#eee8da;display:grid;place-items:center;transition:opacity 1s;pointer-events:none}#load.off{opacity:0}#load div{width:120px;height:2px;background:#d8d0bd}#bar{display:block;height:2px;width:0;background:#1b1c20;transition:width .25s}
+#no{display:none}.nogl #no{display:grid;position:fixed;inset:0;place-items:center;background:#eee8da;font-size:19px;padding:30px;text-align:center}
+</style></head><body><canvas id="c"></canvas>
+<div id="cap" class="t"></div><div id="line" class="t"></div><div id="hint" class="t"></div><div id="sub" class="t"></div><button id="lang"></button><div id="spot"></div><div id="cur"></div>
+<div id="end"><button id="save"></button><button id="again"></button></div>
+<div id="load"><div><i id="bar"></i></div></div><div id="no"></div>
+<script>/*__JS__*/</script></body></html>

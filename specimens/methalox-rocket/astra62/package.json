@@ -1,0 +1,8 @@
+{
+  "name": "propulsion-atlas-methalox",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev":"vite","build":"tsc --noEmit && vite build","build:wall":"npm run build","verify":"python3 scripts/verify.py"},
+  "dependencies":{"three":"0.182.0"},
+  "devDependencies":{"@types/three":"0.182.0","typescript":"5.9.3","vite":"7.3.8","vite-plugin-singlefile":"2.3.4"}
+}

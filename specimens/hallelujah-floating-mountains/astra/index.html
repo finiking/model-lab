@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b10"><link rel="icon" href="data:,">
+<title>Hallelujah Mountains · 潘多拉自然图志</title>
+</head>
+<body>
+<main id="atlas">
+<canvas id="world" aria-label="可拖动环绕、滚轮缩放的哈利路亚悬浮群山三维场景"></canvas>
+<div class="rim"></div>
+<header>
+  <div class="identity"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20.3"/><circle cx="24" cy="24" r="16.8" stroke-dasharray="1 3"/><path d="m9.3 31 9.4-14.6 5.6 9.3 4.1-7 10.2 14.1M14 29l5-6 3.4 5.3M21.3 14.5l2.8-4.7 2.6 4.6M8.3 34.2h31.3"/></svg><div><b>PANDORA</b><small>NATURAL ATLAS</small></div></div>
+  <div class="compass" aria-hidden="true"><span id="bearL">NW</span><i></i><b id="bearing">N</b><i></i><span id="bearR">NE</span></div>
+  <div class="utilities"><button id="sound" aria-label="开关环境声" aria-pressed="false" title="环境声 · M"><svg viewBox="0 0 20 20"><path d="M2 9v2m4-5v8m4-11v14m4-11v8m4-5v2"/></svg><span>环境声</span></button><button id="hide" title="隐藏界面 · H" aria-label="隐藏界面"><svg viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button></div>
+</header>
+<section class="lower">
+  <div class="caption"><div class="kicker"><i></i> 潘多拉自然图志 <span>/</span> FIELD ATLAS</div><h1>Hallelujah <em>Mountains</em></h1><div class="zh-title">哈利路亚悬浮群山<span></span><small id="viewEn">ARCHIPELAGO PANORAMA</small></div></div>
+  <div class="climate"><div class="climate-heading"><i></i><b id="moodName">晨雾云海飞瀑</b><span>ATMOSPHERE</span></div><div class="mood-list" role="group" aria-label="观测氛围 · Shift+3"><button data-mood="morning" aria-label="晨雾云海飞瀑" title="晨雾云海飞瀑"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.2"/><path d="M10 1.7v3m0 10.6v3M1.7 10h3m10.6 0h3M4 4l2 2m8 8 2 2M16 4l-2 2m-8 8-2 2"/></svg>晨雾</button><button data-mood="night" aria-label="潘多拉荧光夜幕" title="潘多拉荧光夜幕"><svg viewBox="0 0 20 20"><path d="M15.9 12.2A6.8 6.8 0 0 1 8 3.2a6.9 6.9 0 1 0 7.9 9Z"/><path d="M14 3v3m-1.5-1.5h3"/></svg>荧夜</button><button data-mood="sunset" aria-label="暮金风暴霞光" title="暮金风暴霞光"><svg viewBox="0 0 20 20"><path d="M2 13h16M4 16h12M6.2 11.3a4 4 0 0 1 7.6 0M10 2v3M3 6l2.1 1.5M17 6l-2.1 1.5"/></svg>暮金</button></div></div>
+  <nav aria-label="观测机位"><div class="views"><button data-view="hero"><i>01</i><b>悬浮峰林全景</b></button><button data-view="arch"><i>02</i><b>飞瀑石拱巡游</b></button><button data-view="abyss"><i>03</i><b>云海仰望巨峰</b></button><button data-view="summit"><i>04</i><b>峰顶环游俯瞰</b></button></div>
+  <button id="pulse" title="荧光脉动潮汐 · 空格"><svg viewBox="0 0 25 18"><path d="M1 9h5l3-6 5 12 3-6h7"/></svg><b>荧光脉动潮汐</b><kbd>SPACE</kbd></button></nav>
+</section>
+<button id="reveal" aria-label="显示界面" title="显示界面 · H">显示界面 <kbd>H</kbd></button>
+</main><script type="module" src="/src/main.ts"></script></body></html>

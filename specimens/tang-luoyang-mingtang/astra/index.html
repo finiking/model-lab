@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>盛唐洛阳 · 万象神宫明堂天堂与上元千帆灯海</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<canvas id="view" aria-label="Luoyang at the Shangyuan festival. Drag to orbit, use the wheel to zoom."></canvas>
+<div id="hud">
+<header>
+  <div id="identity">
+    <svg id="seal" viewBox="0 0 40 46" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+      <path fill="#a72e1b" stroke="#e36942" d="M3 2L36 1Q39 1 38 7L39 42Q39 45 35 44L3 45Q1 44 1 41V5Q1 2 3 2Z"/>
+      <g stroke-width="1.8">
+        <path d="M6 8l5 3M6 16l5 2M6 32l5-9v15M15 15l5-9M18 10h14q-4 11-17 14M17 13q4 8 16 11M17 28h14v11H17zM21 31v5h6v-5"/>
+      </g>
+    </svg>
+    <div><h1 lang="zh-Hans">盛唐洛阳</h1><div class="latin">LUOYANG <span>·</span> HIGH TANG</div></div>
+  </div>
+  <div class="tools">
+    <button id="audio" title="Sound (M)" aria-label="Toggle sound" aria-pressed="false">
+      <svg viewBox="0 0 26 24"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-9v4"/></svg><span>Sound off</span>
+    </button>
+    <i></i>
+    <button id="release" title="Release sky lanterns (L)" aria-label="Release sky lanterns" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M6 5Q12 2 18 5L16.4 15H7.6ZM8 18h8M12 18v3M10 12l2-3 2 3"/></svg>
+    </button>
+    <button id="pause" title="Pause (Space)" aria-label="Pause" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2.1"/></svg>
+    </button>
+    <button id="full" title="Fullscreen (F)" aria-label="Fullscreen">
+      <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+    </button>
+  </div>
+</header>
+<footer>
+  <nav aria-label="Camera presets" id="presets">
+    <button title="1 · Imperial Axis Panorama" aria-pressed="true"><b>01</b><span>Imperial Axis</span></button>
+    <button title="2 · Mingtang Eaves Macro"><b>02</b><span>Mingtang Eaves</span></button>
+    <button title="3 · Canal Lantern Fleet"><b>03</b><span>Lantern Fleet</span></button>
+    <button title="4 · Sky-Lantern Summit"><b>04</b><span>Sky Summit</span></button>
+  </nav>
+  <div class="season">
+    <span id="season-name">Shangyuan Lantern Night</span>
+    <nav id="seasons" aria-label="Atmosphere">
+      <button title="Shangyuan Lantern Night" aria-label="Shangyuan Lantern Night" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M19.8 14.7A8.5 8.5 0 0 1 9.3 4.2a8.5 8.5 0 1 0 10.5 10.5Z"/><path d="M17 3v6m-3-3h6"/></svg>
+      </button>
+      <button title="Tang Golden Sunset" aria-label="Tang Golden Sunset">
+        <svg viewBox="0 0 24 24"><path d="M2 16h20M6 20h12M6 16a6 6 0 0 1 12 0M12 3v3M3.5 7l2.2 2M20.5 7l-2.2 2"/></svg>
+      </button>
+      <button title="First Snow Dawn" aria-label="First Snow Dawn">
+        <svg viewBox="0 0 24 24"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l3-1.3-.2-3.6M20 13.5l-3 1.3.2 3.6M4 13.5l3 1.3-.2 3.6M20 10.5l-3-1.3.2-3.6"/></svg>
+      </button>
+    </nav>
+  </div>
+</footer>
+</div>
+<div id="veil"><div lang="zh-Hans">万 象 神 宫</div><small>LUOYANG</small></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

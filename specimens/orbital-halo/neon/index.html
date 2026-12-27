@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070a10'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2352c4ff' stroke-width='2.6'/%3E%3C/svg%3E"
+    />
+    <title>HALO RINGWORLD HORIZON // 光环 · 万里星环穹顶</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas" aria-label="Halo Ringworld Horizon 3D Scene"></canvas>
+      <div id="hud-root" class="hud-root">
+        <header class="hud-header">
+          <div class="title-plaque">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>HALO RINGWORLD HORIZON · INSTALLATION 00-Ω</span>
+            </div>
+            <h1 class="main-title">光环 · 万里星环穹顶</h1>
+            <p class="subtitle">冰川峡湾 · 古文明尖塔 · 巨行星日蚀</p>
+          </div>
+          <div class="utility-strip">
+            <div class="status-pill" id="status-pill">
+              <span class="status-indicator" id="status-dot"></span>
+              <span id="status-label">星环晴昼</span>
+            </div>
+            <button type="button" class="util-btn" id="audio-toggle" title="切换环境声景 (M)">
+              <span class="util-icon" id="audio-icon">♪</span>
+              <span id="audio-label">声景关闭</span>
+            </button>
+            <button type="button" class="util-btn" id="hud-toggle" title="隐藏或显示界面 (H)">
+              <span>H 隐藏</span>
+            </button>
+          </div>
+        </header>
+
+        <footer class="hud-footer">
+          <div class="control-dock" role="toolbar" aria-label="视角与天象控制">
+            <div class="dock-group" aria-label="机位视角">
+              <button type="button" class="dock-btn active" data-view="hero">
+                <span class="kbd">1</span>
+                <span>星环天穹全景</span>
+              </button>
+              <button type="button" class="dock-btn" data-view="spire">
+                <span class="kbd">2</span>
+                <span>先行者光塔仰望</span>
+              </button>
+              <button type="button" class="dock-btn" data-view="orbital">
+                <span class="kbd">3</span>
+                <span>轨道全景俯瞰</span>
+              </button>
+              <button type="button" class="dock-btn" data-view="lake">
+                <span class="kbd">4</span>
+                <span>冰湖倒影视角</span>
+              </button>
+            </div>
+
+            <div class="dock-divider" aria-hidden="true"></div>
+
+            <div class="dock-group" aria-label="天象氛围">
+              <button type="button" class="mood-btn active" data-mood="day">星环晴昼</button>
+              <button type="button" class="mood-btn" data-mood="eclipse">星环日蚀</button>
+              <button type="button" class="mood-btn" data-mood="night">极夜星穹</button>
+            </div>
+
+            <div class="dock-divider" aria-hidden="true"></div>
+
+            <div class="dock-group" aria-label="动态日蚀循环">
+              <button type="button" class="action-btn" id="eclipse-cycle-btn">
+                <span class="kbd kbd-space">Space</span>
+                <span id="eclipse-cycle-label">星环日蚀循环</span>
+                <span class="cycle-bar"><span class="cycle-fill" id="cycle-fill"></span></span>
+              </button>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      <button type="button" id="hud-restore-btn" class="hud-restore-btn hidden" title="显示界面 (H)">
+        显示界面 · H
+      </button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
