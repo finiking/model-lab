@@ -5,6 +5,8 @@
 ![Gargantua Black Hole & Cooper Station](../../previews/gargantua-observatory.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#gargantua-observatory:split) · [中文实测台](https://lab.finiyang.com/#gargantua-observatory:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2129293127714324836
+- **Comparison X Post**: https://x.com/FiniYang/status/2131605852285276391
 
 ## Overview
 

@@ -5,17 +5,19 @@
 ![Penglai Immortal Isles · Floating Peaks & 108 Spirit Swords](../../previews/penglai-immortal-isles.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#penglai-immortal-isles:split) · [中文实测台](https://lab.finiyang.com/#penglai-immortal-isles:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2137182965499089124
 
 ## Overview
 
-- **EN**: A sister Eastern xianxia spectacle to Celestial Kunlun Palace: the exact same zero-asset Penglai Immortal Isles brief handed to GPT-6.3 Astra (xhigh) and Gemini 4 Neon (XHigh) in a single pass. Astra finishes in 24m 30s, packing 1.07 million triangles into a 584 KB offline single file locked at 60 FPS—seven floating mineral-green karst peaks anchored by glowing cyan crystal roots and talisman bronze chains, cascading multi-tier waterfalls plunging into a rolling sea of clouds, crimson peach-blossom groves around a celadon-and-gold Grand Pavilion and 5-story Sword-Vault Pagoda, a giant gilded Bagua halo, and 108 orbiting spirit swords that erupt into a radiant golden lotus-spiral vortex with volumetric god-rays on Space. Gemini 4 Neon (21m 55s, 643 KB, 261K triangles) delivers a crisp stylized xianxia counterpart with dramatic crimson-pillar gate framing and bioluminescent night waterfalls.
-- **ZH**: 继《昆仑悬空天宫》之后的东方仙侠奇观姐妹篇：同一份零外部资产《蓬莱仙岛》规格书，一轮直出同台实测 GPT-6.3 Astra (xhigh) 与 Gemini 4 Neon (XHigh)。Astra 在 24 分 30 秒内用 584 KB 离线单文件雕出 107.0 万三角面（626 DC 稳锁 60 FPS），七座青绿悬浮仙峰垂挂灵脉晶根与玄铁符文灵链，三叠九天飞瀑直泻无尽云海，漫山红桃花映衬青玉鎏金主殿、五层藏剑阁与悬空八卦剑轮，按下空格触发「万剑朝宗共鸣」瞬间万道金光穿云、108 柄飞剑结成莲花剑阵盘旋升空；Neon 用 21 分 55 秒交出 26.1 万面（643 KB）的明快仙侠版本，山门朱柱仰望玉阶与月夜荧光飞瀑同样极具辨识度。
+- **EN**: A sister Eastern xianxia spectacle to Celestial Kunlun Palace: the exact same zero-asset Penglai Immortal Isles brief evaluated across GPT-6.3 Astra (xhigh), Gemini 4 Neon 2 (XHigh preview), and Gemini 4 Neon (XHigh) in a single pass. Astra finishes in 24m 30s, packing 1.07 million triangles into a 584 KB offline single file locked at 60 FPS—seven floating mineral-green karst peaks anchored by glowing cyan crystal roots and talisman bronze chains, cascading multi-tier waterfalls, crimson peach-blossom groves around a celadon-and-gold Grand Pavilion and 5-story Sword-Vault Pagoda, a giant gilded Bagua halo, and 108 orbiting spirit swords that erupt into a radiant golden god-ray vortex on Space. Gemini 4 Neon 2 (XHigh preview) finishes fastest in 20m 02s (648 KB, 328K triangles, 60 FPS), clearing the foreground gate-pillar occlusion and night waterfall blowouts of the original Neon (21m 55s, 643 KB, 261K triangles) with crisp lotus-spiral sword orbits.
+- **ZH**: 继《昆仑悬空天宫》之后的东方仙侠奇观姐妹篇：同一份零外部资产《蓬莱仙岛》规格书，一轮直出同台实测 GPT-6.3 Astra (xhigh)、Gemini 4 Neon 2 (XHigh 灰测) 与旧版 Gemini 4 Neon (XHigh)。Astra 用 24 分 30 秒在 584 KB 离线单文件里雕出 107.0 万三角面（626 DC 稳锁 60 FPS），七座青绿悬浮仙峰垂挂灵脉晶根与符文玄铁链，三叠飞瀑直泻云海，空格触发「万剑朝宗」瞬间漫天金色丁达尔光束穿云；灰测新版 Neon 2 最快收官（20 分 02 秒，648 KB，327.8K 面，60 FPS），相对旧版修掉了山门红柱遮挡机位与月夜飞瀑泛白，108 柄飞剑莲花螺旋轨更加规整；旧版 Neon（21 分 55 秒，643 KB，261K 面）则保留了明快国风与山门朱柱仰望构图。
 
 ## Model Builds
 
 | Model | Mode / Timing | Bundle | Source | Live |
 | :--- | :--- | :--- | :--- | :--- |
 | **GPT-6.3 Astra** | xhigh · 1-Pass · 1.07M Tris | 584 KB | [`astra/`](./astra/) (15 files) | [Play EN](https://lab.finiyang.com/en/#penglai-immortal-isles) · [中文](https://lab.finiyang.com/#penglai-immortal-isles) |
+| **Gemini 4 Neon 2** | XHigh preview · 1-Pass · 328K Tris | 648 KB | [`neon2/`](./neon2/) (16 files) | [Play EN](https://lab.finiyang.com/en/#penglai-immortal-isles:neon2) · [中文](https://lab.finiyang.com/#penglai-immortal-isles:neon2) |
 | **Gemini 4 Neon** | XHigh · 1-Pass · 261K Tris | 643 KB | [`neon/`](./neon/) (15 files) | [Play EN](https://lab.finiyang.com/en/#penglai-immortal-isles:neon) · [中文](https://lab.finiyang.com/#penglai-immortal-isles:neon) |
 
 ## Original Prompt

@@ -8,7 +8,7 @@
 
 [![在线实测馆](https://img.shields.io/badge/在线交互实测-lab.finiyang.com-ff4d1c?style=for-the-badge)](https://lab.finiyang.com/)
 [![实测题目](https://img.shields.io/badge/收录题型-46_组实测-1467ed?style=for-the-badge)](#全部实测标本目录)
-[![模型构建](https://img.shields.io/badge/模型成品-86_份源码-111827?style=for-the-badge)](#全部实测标本目录)
+[![模型构建](https://img.shields.io/badge/模型成品-87_份源码-111827?style=for-the-badge)](#全部实测标本目录)
 [![关注 @FiniYang](https://img.shields.io/badge/X-@FiniYang-000000?style=for-the-badge&logo=x)](https://x.com/FiniYang)
 
 [English](./README.md) · 简体中文 · [在线展馆](https://lab.finiyang.com/) · [许可与商用说明](./RIGHTS.md)
@@ -77,7 +77,7 @@
 大多数 AI 编程展示只停留在一段录屏。**模型实测馆（Model Lab）** 持续归档我在 [@FiniYang](https://x.com/FiniYang) 公开发布的纯代码前端与 3D 实测标本：
 
 - **同题横评**：覆盖 Claude、Gemini、GPT、Kimi 等前沿模型，专注检验单轮直出审美、空间几何、着色器光影与 WebAudio 合成上限。
-- **全量干净源码**：共收录 **46 组实测 / 86 份模型源码**（位于 [`specimens/`](./specimens/)），已剔除 `node_modules` 与大体积录屏。
+- **全量干净源码**：共收录 **46 组实测 / 87 份模型源码**（位于 [`specimens/`](./specimens/)），已剔除 `node_modules` 与大体积录屏。
 - **免安装在线对比**：所有作品均可在 **[lab.finiyang.com](https://lab.finiyang.com/)** 一键打开并支持 A/B 左右分屏实测。
 
 > ⭐ **如果这些实测标本和 Prompt 对你评估模型或学习 WebGL/着色器有帮助，欢迎点一颗 Star 收藏**——每逢新模型发布都会持续同步更新。
@@ -88,8 +88,8 @@
 
 | # | 日期 | 实测标本 | 参测模型源码直达 | 题型 | 在线实测与原帖 |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| 01 | `2026-12-27` | [**蓬莱仙岛 · 飞瀑灵峰与万剑云阶**](./specimens/penglai-immortal-isles/) | [`GPT-6.3 Astra`](./specimens/penglai-immortal-isles/astra/) · [`Gemini 4 Neon`](./specimens/penglai-immortal-isles/neon/) | 同题横评 | [⚖️ 同屏对比](https://lab.finiyang.com/#penglai-immortal-isles:split) |
-| 02 | `2026-12-27` | [**星际穿越 · 卡冈图雅黑洞与库珀空间站**](./specimens/gargantua-observatory/) | [`GPT-6.3 Astra`](./specimens/gargantua-observatory/astra/) · [`Gemini 4 Neon 2`](./specimens/gargantua-observatory/neon2/) · [`Gemini 4 Neon`](./specimens/gargantua-observatory/neon/) | 同题横评 | [⚖️ 同屏对比](https://lab.finiyang.com/#gargantua-observatory:split) |
+| 01 | `2026-12-27` | [**蓬莱仙岛 · 飞瀑灵峰与万剑云阶**](./specimens/penglai-immortal-isles/) | [`GPT-6.3 Astra`](./specimens/penglai-immortal-isles/astra/) · [`Gemini 4 Neon 2`](./specimens/penglai-immortal-isles/neon2/) · [`Gemini 4 Neon`](./specimens/penglai-immortal-isles/neon/) | 同题横评 | [⚖️ 同屏对比](https://lab.finiyang.com/#penglai-immortal-isles:split) · [𝕏](https://x.com/FiniYang/status/2137182965499089124) |
+| 02 | `2026-12-27` | [**星际穿越 · 卡冈图雅黑洞与库珀空间站**](./specimens/gargantua-observatory/) | [`GPT-6.3 Astra`](./specimens/gargantua-observatory/astra/) · [`Gemini 4 Neon 2`](./specimens/gargantua-observatory/neon2/) · [`Gemini 4 Neon`](./specimens/gargantua-observatory/neon/) | 同题横评 | [⚖️ 同屏对比](https://lab.finiyang.com/#gargantua-observatory:split) · [𝕏](https://x.com/FiniYang/status/2129293127714324836) |
 | 03 | `2026-12-25` | [**哈尔滨冰雪大世界 · 冰城极光与超级冰滑梯**](./specimens/harbin-ice-world/) | [`GPT-6.3 Astra`](./specimens/harbin-ice-world/astra/) | 单轮极限 | [▶ 在线试玩](https://lab.finiyang.com/#harbin-ice-world) · [𝕏](https://x.com/FiniYang/status/2136392578283286682) |
 | 04 | `2026-12-23` | [**二十四节气天文年鉴 · 黄道星盘与檐下圭表**](./specimens/solar-terms-almanac/) | [`Claude Opus 5.6`](./specimens/solar-terms-almanac/opus56/) | 多轮视觉实测 | [▶ 在线试玩](https://lab.finiyang.com/#solar-terms-almanac) · [𝕏](https://x.com/FiniYang/status/2135633960105660488) |
 | 05 | `2026-12-22` | [**画龙 · Draw a Dragon（水墨点睛飞行短片游戏）**](./specimens/dragon/) | [`Claude Opus 5.6`](./specimens/dragon/opus56/) | 多轮视觉实测 | [▶ 在线试玩](https://lab.finiyang.com/#dragon) · [𝕏](https://x.com/FiniYang/status/2135577981745864758) |

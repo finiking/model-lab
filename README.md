@@ -8,7 +8,7 @@
 
 [![Live Model Lab](https://img.shields.io/badge/Live_Demo-lab.finiyang.com-ff4d1c?style=for-the-badge)](https://lab.finiyang.com/en/)
 [![Topics](https://img.shields.io/badge/Benchmarks-46_Topics-1467ed?style=for-the-badge)](#benchmark-catalog)
-[![Builds](https://img.shields.io/badge/Model_Builds-86_Playable-111827?style=for-the-badge)](#benchmark-catalog)
+[![Builds](https://img.shields.io/badge/Model_Builds-87_Playable-111827?style=for-the-badge)](#benchmark-catalog)
 [![Follow @FiniYang](https://img.shields.io/badge/X-@FiniYang-000000?style=for-the-badge&logo=x)](https://x.com/FiniYang)
 
 English · [简体中文](./README.zh-CN.md) · [Interactive Gallery](https://lab.finiyang.com/en/) · [Rights & Commercial Use](./RIGHTS.md)
@@ -77,7 +77,7 @@ Click any preview to launch the live 3D benchmark on **[lab.finiyang.com](https:
 Most AI coding demos stop at a compressed screen recording. **Model Lab** archives the complete, verifiable artifacts behind my public benchmarks on [@FiniYang](https://x.com/FiniYang):
 
 - **Same-prompt A/B head-to-head comparisons** across Claude, Gemini, GPT, Kimi, and more — testing single-pass spatial reasoning, WebGL shaders, procedural geometry, kinematics, and synthesized WebAudio.
-- **Clean, readable source code** for all **46 topics / 86 builds** under [`specimens/`](./specimens/), stripped of `node_modules` and multi-megabyte video bloat.
+- **Clean, readable source code** for all **46 topics / 87 builds** under [`specimens/`](./specimens/), stripped of `node_modules` and multi-megabyte video bloat.
 - **Zero-install live playback** with side-by-side split-screen comparison at **[lab.finiyang.com/en/](https://lab.finiyang.com/en/)**.
 
 > ⭐ **If these benchmarks help you evaluate models or study procedural WebGL / shaders, consider starring the repo** — new frontier model releases are added here as soon as they drop.
@@ -88,8 +88,8 @@ Most AI coding demos stop at a compressed screen recording. **Model Lab** archiv
 
 | # | Date | Benchmark Specimen | Model Builds (Source) | Type | Live & Post |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| 01 | `2026-12-27` | [**Penglai Immortal Isles · Floating Peaks & 108 Spirit Swords**](./specimens/penglai-immortal-isles/) | [`GPT-6.3 Astra`](./specimens/penglai-immortal-isles/astra/) · [`Gemini 4 Neon`](./specimens/penglai-immortal-isles/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#penglai-immortal-isles:split) |
-| 02 | `2026-12-27` | [**Gargantua Black Hole & Cooper Station**](./specimens/gargantua-observatory/) | [`GPT-6.3 Astra`](./specimens/gargantua-observatory/astra/) · [`Gemini 4 Neon 2`](./specimens/gargantua-observatory/neon2/) · [`Gemini 4 Neon`](./specimens/gargantua-observatory/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#gargantua-observatory:split) |
+| 01 | `2026-12-27` | [**Penglai Immortal Isles · Floating Peaks & 108 Spirit Swords**](./specimens/penglai-immortal-isles/) | [`GPT-6.3 Astra`](./specimens/penglai-immortal-isles/astra/) · [`Gemini 4 Neon 2`](./specimens/penglai-immortal-isles/neon2/) · [`Gemini 4 Neon`](./specimens/penglai-immortal-isles/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#penglai-immortal-isles:split) · [𝕏](https://x.com/FiniYang/status/2137182965499089124) |
+| 02 | `2026-12-27` | [**Gargantua Black Hole & Cooper Station**](./specimens/gargantua-observatory/) | [`GPT-6.3 Astra`](./specimens/gargantua-observatory/astra/) · [`Gemini 4 Neon 2`](./specimens/gargantua-observatory/neon2/) · [`Gemini 4 Neon`](./specimens/gargantua-observatory/neon/) | Same-prompt comparison | [⚖️ Compare](https://lab.finiyang.com/en/#gargantua-observatory:split) · [𝕏](https://x.com/FiniYang/status/2129293127714324836) |
 | 03 | `2026-12-25` | [**Harbin Ice-Snow World · Crystal Kingdom & 500m Ice Slide**](./specimens/harbin-ice-world/) | [`GPT-6.3 Astra`](./specimens/harbin-ice-world/astra/) | Single-pass build | [▶ Play](https://lab.finiyang.com/en/#harbin-ice-world) · [𝕏](https://x.com/FiniYang/status/2136392578283286682) |
 | 04 | `2026-12-23` | [**24 Solar Terms Astronomical Almanac · Ecliptic Dial & Gnomon Shadows**](./specimens/solar-terms-almanac/) | [`Claude Opus 5.6`](./specimens/solar-terms-almanac/opus56/) | Iterative visual study | [▶ Play](https://lab.finiyang.com/en/#solar-terms-almanac) · [𝕏](https://x.com/FiniYang/status/2135633960105660488) |
 | 05 | `2026-12-22` | [**Draw a Dragon · Ink-Wash 3D Flight & Calligraphy Twist**](./specimens/dragon/) | [`Claude Opus 5.6`](./specimens/dragon/opus56/) | Iterative visual study | [▶ Play](https://lab.finiyang.com/en/#dragon) · [𝕏](https://x.com/FiniYang/status/2135577981745864758) |
@@ -141,7 +141,7 @@ Most AI coding demos stop at a compressed screen recording. **Model Lab** archiv
 
 ```text
 model-lab/
-├── specimens/              # All 46 topics (86 clean source builds + per-topic README & prompts)
+├── specimens/              # All 46 topics (87 clean source builds + per-topic README & prompts)
 │   └── <topic-id>/
 │       ├── README.md       # Prompt, model roster, live links & run instructions
 │       └── <model-key>/    # Clean TypeScript / Vite / HTML source files
