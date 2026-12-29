@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>醉翁亭 · 琅琊落龙 — Zuiweng Pavilion & Celestial Dragon</title>
+  </head>
+  <body>
+    <div id="canvas-root"></div>
+
+    <div id="hud-root" class="hud-root">
+      <!-- Top-Left Classical Title & Seal -->
+      <header class="hud-title-card" aria-label="Scene Title">
+        <div class="seal-stamp" aria-hidden="true">皖</div>
+        <div class="title-stack">
+          <h1 class="scene-title">醉翁亭 · 琅琊落龙</h1>
+          <p class="scene-subtitle">环滁皆山 · 酿泉秋枫与云雾落神龙</p>
+        </div>
+      </header>
+
+      <!-- Top-Right Atmosphere Pills & Audio Toggle -->
+      <div class="hud-top-right">
+        <div class="pill-group mood-group" role="tablist" aria-label="Atmosphere Presets">
+          <button class="hud-pill active" data-mood="0" type="button">琅琊秋雾落龙</button>
+          <button class="hud-pill" data-mood="1" type="button">暮霞醉枫晚照</button>
+          <button class="hud-pill" data-mood="2" type="button">月下仙雾龙吟</button>
+        </div>
+        <button
+          id="audio-toggle"
+          class="hud-icon-btn"
+          type="button"
+          title="切换山水古琴音效 (A)"
+          aria-label="Toggle Sound"
+          aria-pressed="false"
+        >
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <line x1="22" y1="9" x2="16" y2="15"></line>
+            <line x1="16" y1="9" x2="22" y2="15"></line>
+          </svg>
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Bottom-Center Pure Camera & Ceremonial Descent Dock -->
+      <nav class="hud-bottom-dock" aria-label="Camera Views and Ceremonial Action">
+        <div class="dock-views">
+          <button class="dock-btn active" data-view="1" type="button">
+            <span class="key-cap">1</span>
+            <span>醉翁亭落龙全景</span>
+          </button>
+          <button class="dock-btn" data-view="2" type="button">
+            <span class="key-cap">2</span>
+            <span>酿泉石桥仰望</span>
+          </button>
+          <button class="dock-btn" data-view="3" type="button">
+            <span class="key-cap">3</span>
+            <span>亭檐神龙近景</span>
+          </button>
+          <button class="dock-btn" data-view="4" type="button">
+            <span class="key-cap">4</span>
+            <span>环滁群山俯瞰</span>
+          </button>
+        </div>
+
+        <div class="dock-divider" aria-hidden="true"></div>
+
+        <button id="descent-btn" class="dock-btn dock-action" type="button">
+          <span class="key-cap key-space">Space</span>
+          <span class="action-label">神龙破雾落亭</span>
+          <span class="descent-progress-track" aria-hidden="true">
+            <span id="descent-progress-fill" class="descent-progress-fill"></span>
+          </span>
+        </button>
+      </nav>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

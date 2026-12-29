@@ -2,10 +2,54 @@
   "repo": "https://github.com/finiking/model-lab",
   "liveZh": "https://lab.finiyang.com/",
   "liveEn": "https://lab.finiyang.com/en/",
-  "updatedAt": "2026-12-28",
-  "topicCount": 46,
-  "buildCount": 87,
+  "updatedAt": "2026-12-29",
+  "topicCount": 47,
+  "buildCount": 89,
   "demos": [
+    {
+      "id": "zuiweng-pavilion-dragon",
+      "date": "2026-12-29",
+      "title_zh": "醉翁亭 · 琅琊秋枫酿泉与云雾落神龙",
+      "title_en": "Zuiweng Pavilion · Mount Langya Mist & Celestial Dragon",
+      "category_zh": "同题横评",
+      "category_en": "Same-prompt comparison",
+      "summary_zh": "为点亮《山河造物志》安徽省并还愿访客许愿 #24「看神龙从山中烟雾落在亭旁」，用同一份零外部资产《醉翁亭》规格书单轮同台实测 GPT-6.3 Astra (xhigh) 与 Gemini 4 Neon (XHigh)。Astra 耗时 31 分 02 秒在 578 KB 离线单文件里雕出 231.7 万三角面（649 DC 稳锁 60 FPS），摒弃桌面底座感，铺展环滁琅琊秋枫红谷、潺潺酿泉与石桥、青瓦飞檐醉翁亭与烫金匾额、曲廊二贤堂与碑亭，以及从山雾破云盘旋落于亭檐旁的 64 节青金神龙，经空间净空验算零穿模；Neon 耗时 28 分 05 秒交出 678 KB / 94.8 万面 / 68 节翠金神龙版本，同样稳锁 60 FPS，两版均支持琅琊秋雾、暮霞醉枫、月下仙雾三境与空格「神龙破雾落亭」十秒降临演出。",
+      "summary_en": "Built to light up Anhui Province on Shanhe Atlas and fulfill visitor wish #24 (“watch a celestial dragon descend from mountain mist beside Zuiweng Pavilion”), the exact same zero-asset brief was tested in a single pass across GPT-6.3 Astra (xhigh) and Gemini 4 Neon (XHigh). Astra finishes in 31m 02s, packing 2.32 million triangles into a 578 KB offline single file locked at 60 FPS with zero tabletop plinth—a blazing autumn-maple Mount Langya ravine, rushing Niangquan brook and stone bridge, double-eaved celadon-tile Zuiweng Pavilion with gilded calligraphy plaque, covered corridor, Erxian Hall, stele pavilion, and a clearance-verified 64-segment iridescent azure-gold Eastern dragon coiling out of the fog beside the eaves. Gemini 4 Neon finishes in 28m 05s (678 KB, 948K triangles, 68 dragon segments, 60 FPS) with an articulated emerald-gold dragon and crisp autumn valley. Both support three atmospheres and a Space-triggered 10-second dragon descent.",
+      "fanTribute": false,
+      "preview": "previews/zuiweng-pavilion-dragon.jpg",
+      "liveUrlZh": "https://lab.finiyang.com/#zuiweng-pavilion-dragon:split",
+      "liveUrlEn": "https://lab.finiyang.com/en/#zuiweng-pavilion-dragon:split",
+      "xPostUrl": null,
+      "specimenPath": "specimens/zuiweng-pavilion-dragon",
+      "variants": [
+        {
+          "key": "astra",
+          "label": "GPT-6.3 Astra",
+          "tier_zh": "xhigh · 1-Pass · 2.32M Tris",
+          "tier_en": "xhigh · 1-Pass · 2.32M Tris",
+          "elapsed_zh": "31m 02s",
+          "elapsed_en": "31m 02s",
+          "bundleSize": "578 KB",
+          "path": "specimens/zuiweng-pavilion-dragon/astra",
+          "fileCount": 15,
+          "liveUrlZh": "https://lab.finiyang.com/#zuiweng-pavilion-dragon",
+          "liveUrlEn": "https://lab.finiyang.com/en/#zuiweng-pavilion-dragon"
+        },
+        {
+          "key": "neon",
+          "label": "Gemini 4 Neon",
+          "tier_zh": "XHigh · 1-Pass · 948K Tris",
+          "tier_en": "XHigh · 1-Pass · 948K Tris",
+          "elapsed_zh": "28m 05s",
+          "elapsed_en": "28m 05s",
+          "bundleSize": "678 KB",
+          "path": "specimens/zuiweng-pavilion-dragon/neon",
+          "fileCount": 16,
+          "liveUrlZh": "https://lab.finiyang.com/#zuiweng-pavilion-dragon:neon",
+          "liveUrlEn": "https://lab.finiyang.com/en/#zuiweng-pavilion-dragon:neon"
+        }
+      ]
+    },
     {
       "id": "penglai-immortal-isles",
       "date": "2026-12-27",
