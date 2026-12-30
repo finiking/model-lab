@@ -5,6 +5,7 @@
 ![Zuiweng Pavilion · Mount Langya Mist & Celestial Dragon](../../previews/zuiweng-pavilion-dragon.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#zuiweng-pavilion-dragon:split) · [中文实测台](https://lab.finiyang.com/#zuiweng-pavilion-dragon:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2137913044806353233
 
 ## Overview
 

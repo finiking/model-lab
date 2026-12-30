@@ -2,7 +2,7 @@
   "repo": "https://github.com/finiking/model-lab",
   "liveZh": "https://lab.finiyang.com/",
   "liveEn": "https://lab.finiyang.com/en/",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "topicCount": 47,
   "buildCount": 89,
   "demos": [
@@ -19,7 +19,7 @@
       "preview": "previews/zuiweng-pavilion-dragon.jpg",
       "liveUrlZh": "https://lab.finiyang.com/#zuiweng-pavilion-dragon:split",
       "liveUrlEn": "https://lab.finiyang.com/en/#zuiweng-pavilion-dragon:split",
-      "xPostUrl": null,
+      "xPostUrl": "https://x.com/FiniYang/status/2137913044806353233",
       "specimenPath": "specimens/zuiweng-pavilion-dragon",
       "variants": [
         {
