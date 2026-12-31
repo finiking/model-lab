@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>天然寺 · 许愿池钓灵龟 — 湖北浠水青狮山</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+
+      <div id="hud-root" class="hud-root">
+        <header class="hud-top">
+          <div class="brand-badge">
+            <span class="vermilion-seal" aria-hidden="true">鄂</span>
+            <div class="brand-text">
+              <h1>天然寺 · 许愿池钓龟</h1>
+              <p>湖北浠水 · 青狮山三祖天然禅寺</p>
+            </div>
+          </div>
+
+          <div class="top-controls">
+            <div class="mood-group" role="group" aria-label="时辰意境">
+              <button class="pill mood-btn active" data-mood="0" type="button">青狮晓雾禅院</button>
+              <button class="pill mood-btn" data-mood="1" type="button">暮鼓秋晖晚照</button>
+              <button class="pill mood-btn" data-mood="2" type="button">月下禅池灯影</button>
+            </div>
+            <button id="audio-btn" class="pill icon-pill" type="button" title="开关禅音与垂钓音效">
+              <span class="dot"></span>
+              <span id="audio-label">禅音</span>
+            </button>
+          </div>
+        </header>
+
+        <div id="catch-banner" class="catch-banner" aria-live="polite">
+          <span class="banner-seal">吉</span>
+          <span id="catch-order" class="banner-order">第 1 只</span>
+          <span class="banner-sep">·</span>
+          <strong id="catch-name" class="banner-name">金甲功德龟</strong>
+          <span class="banner-sep">·</span>
+          <span id="catch-blessing" class="banner-blessing">功德 +1 · 诸事顺遂</span>
+        </div>
+
+        <footer class="hud-bottom">
+          <nav class="camera-group" aria-label="视角切换">
+            <button class="pill cam-btn active" data-view="1" type="button"><kbd>1</kbd>禅院许愿池全景</button>
+            <button class="pill cam-btn" data-view="2" type="button"><kbd>2</kbd>池畔钓竿特写</button>
+            <button class="pill cam-btn" data-view="3" type="button"><kbd>3</kbd>龟背莲池微距</button>
+            <button class="pill cam-btn" data-view="4" type="button"><kbd>4</kbd>青狮山寺俯瞰</button>
+          </nav>
+
+          <div class="action-group">
+            <button id="cast-btn" class="cta-btn" type="button">
+              <span class="cta-label">甩竿钓龟</span>
+              <kbd>Space</kbd>
+            </button>
+            <div class="caught-badge" title="累计钓获并功德放生">
+              <span>已钓</span>
+              <strong id="caught-count">0</strong>
+              <span>只</span>
+            </div>
+            <button id="hide-hud-btn" class="pill subtle-pill" type="button" title="按 H 切换界面">
+              <kbd>H</kbd>隐
+            </button>
+          </div>
+        </footer>
+      </div>
+
+      <button id="restore-hud-btn" class="restore-hud-btn" type="button" title="显示界面 (H)">
+        <kbd>H</kbd> 显示界面
+      </button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

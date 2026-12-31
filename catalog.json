@@ -2,10 +2,54 @@
   "repo": "https://github.com/finiking/model-lab",
   "liveZh": "https://lab.finiyang.com/",
   "liveEn": "https://lab.finiyang.com/en/",
-  "updatedAt": "2026-12-30",
-  "topicCount": 47,
-  "buildCount": 89,
+  "updatedAt": "2026-12-31",
+  "topicCount": 48,
+  "buildCount": 91,
   "demos": [
+    {
+      "id": "tianran-temple-turtle",
+      "date": "2026-12-31",
+      "title_zh": "天然寺 · 青狮山禅院与许愿池钓灵龟",
+      "title_en": "Tianran Zen Temple · Wishing Pond Turtle Fishing",
+      "category_zh": "同题横评",
+      "category_en": "Same-prompt comparison",
+      "summary_zh": "为点亮《山河造物志》湖北省（17/34）并还愿访客许愿 #21「钓出许愿池里面的乌龟」，用同一份零外部资产《湖北浠水 · 天然寺》规格书单轮同台实测 GPT-6.3 Astra (xhigh) 与 Gemini 4 Neon (XHigh)。Astra 耗时 29 分 04 秒在 597 KB 离线单文件里雕出 262.9 万三角面（521–783 DC 稳锁 60 FPS），摒弃桌面底座感，铺展青狮山三祖天然禅寺古建群、烫金「天然禅寺」「三祖殿」匾额、青铜香炉烟雾、千年古银杏与透明翠绿许愿池，按空格或点水面可甩竿钓起金甲功德龟、摸鱼晒背龟、锦鲤附体龟、百岁玄武老龟与叠罗汉发财龟 5 种彩蛋灵龟并功德放生；Neon 耗时 18 分 44 秒交出 682 KB / 25.1 万面 / 60 FPS 的手绘萌系版本，三层叠龟晒背与聚宝莲台古铜钱讨喜可爱，双模型同屏质感反差极具看点。",
+      "summary_en": "Built to light up Hubei Province (17/34) on Shanhe Atlas and fulfill real visitor wish #21 (“fish a turtle out of the wishing pond at Tianran Temple”), the exact same zero-asset brief was tested in a single pass across GPT-6.3 Astra (xhigh) and Gemini 4 Neon (XHigh). Astra finishes in 29m 04s, packing 2.63 million triangles into a 597 KB offline single file locked at 60 FPS with zero tabletop plinth—Mount Qingshi’s Sui-Tang Tianran Zen Temple courtyard, gilded calligraphy plaques, smoking bronze incense cauldron, golden autumn ginkgo canopy, crystal-clear caustic emerald wishing pond with stacked sunbathing turtles and koi, and an interactive bamboo fishing rod (Space or click water) that hoists five distinct comedic collector turtles—including a coin-bearing Golden Merit Turtle, lotus-hat Zen Slacker Turtle, and piggybacking Double-Stack Fortune Turtles—before gently releasing them back. Gemini 4 Neon finishes over 10 minutes faster in 18m 44s (682 KB, 251K triangles, 60 FPS) with charming stylized hand-painted turtles, three-tier stacked sunbathers, and a coin-piled lotus basin.",
+      "fanTribute": false,
+      "preview": "previews/tianran-temple-turtle.jpg",
+      "liveUrlZh": "https://lab.finiyang.com/#tianran-temple-turtle:split",
+      "liveUrlEn": "https://lab.finiyang.com/en/#tianran-temple-turtle:split",
+      "xPostUrl": null,
+      "specimenPath": "specimens/tianran-temple-turtle",
+      "variants": [
+        {
+          "key": "astra",
+          "label": "GPT-6.3 Astra",
+          "tier_zh": "xhigh · 1-Pass · 2.63M Tris",
+          "tier_en": "xhigh · 1-Pass · 2.63M Tris",
+          "elapsed_zh": "29m 04s",
+          "elapsed_en": "29m 04s",
+          "bundleSize": "597 KB",
+          "path": "specimens/tianran-temple-turtle/astra",
+          "fileCount": 15,
+          "liveUrlZh": "https://lab.finiyang.com/#tianran-temple-turtle",
+          "liveUrlEn": "https://lab.finiyang.com/en/#tianran-temple-turtle"
+        },
+        {
+          "key": "neon",
+          "label": "Gemini 4 Neon",
+          "tier_zh": "XHigh · 1-Pass · 251K Tris",
+          "tier_en": "XHigh · 1-Pass · 251K Tris",
+          "elapsed_zh": "18m 44s",
+          "elapsed_en": "18m 44s",
+          "bundleSize": "682 KB",
+          "path": "specimens/tianran-temple-turtle/neon",
+          "fileCount": 16,
+          "liveUrlZh": "https://lab.finiyang.com/#tianran-temple-turtle:neon",
+          "liveUrlEn": "https://lab.finiyang.com/en/#tianran-temple-turtle:neon"
+        }
+      ]
+    },
     {
       "id": "zuiweng-pavilion-dragon",
       "date": "2026-12-29",
