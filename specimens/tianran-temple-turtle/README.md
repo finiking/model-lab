@@ -5,6 +5,7 @@
 ![Tianran Zen Temple · Wishing Pond Turtle Fishing](../../previews/tianran-temple-turtle.jpg)
 
 - **Live Interactive Demo**: [Play in English](https://lab.finiyang.com/en/#tianran-temple-turtle:split) · [中文实测台](https://lab.finiyang.com/#tianran-temple-turtle:split) (Side-by-side A/B comparison)
+- **Original X Post**: https://x.com/FiniYang/status/2138971769331679410
 
 ## Overview
 

@@ -2,7 +2,7 @@
   "repo": "https://github.com/finiking/model-lab",
   "liveZh": "https://lab.finiyang.com/",
   "liveEn": "https://lab.finiyang.com/en/",
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "topicCount": 48,
   "buildCount": 91,
   "demos": [
@@ -19,7 +19,7 @@
       "preview": "previews/tianran-temple-turtle.jpg",
       "liveUrlZh": "https://lab.finiyang.com/#tianran-temple-turtle:split",
       "liveUrlEn": "https://lab.finiyang.com/en/#tianran-temple-turtle:split",
-      "xPostUrl": null,
+      "xPostUrl": "https://x.com/FiniYang/status/2138971769331679410",
       "specimenPath": "specimens/tianran-temple-turtle",
       "variants": [
         {
