@@ -2,10 +2,41 @@
   "repo": "https://github.com/finiking/model-lab",
   "liveZh": "https://lab.finiyang.com/",
   "liveEn": "https://lab.finiyang.com/en/",
-  "updatedAt": "2027-01-01",
-  "topicCount": 48,
-  "buildCount": 91,
+  "updatedAt": "2027-01-03",
+  "topicCount": 49,
+  "buildCount": 92,
   "demos": [
+    {
+      "id": "hk-victoria-drones-2027",
+      "date": "2027-01-03",
+      "title_zh": "香港维港 · 2027 五千架跨年无人机大秀",
+      "title_en": "Victoria Harbour 2027 · 5,000-Drone & Pyro-Drone NYE Spectacular",
+      "category_zh": "单轮极限",
+      "category_en": "Single-pass build",
+      "summary_zh": "纯代码复刻香港维多利亚港 2027 跨年/元旦史上最大规模 5,000 架无人机 + 200 架冷焰火烟花无人机大秀：GPT-6.3 Astra (xhigh) 首轮 30 分 49 秒零外部素材直出完整维港天际线（中银大厦、IFC 二期、会展中心海鸥顶、中环广场、中环中心、摩天轮、太平山凌霄阁）、绿白天星小轮与红帆张保仔号及 5 幕实时演出，随后经 1 轮 15 分 42 秒定向精修（将双侧实心火花幕升级为 8 道通透冷焰火雨 + 5 朵金色柳丝礼花、为五幕补齐立体点阵与敦煌飞天造型、压实中环中心霓虹并外扩天星小轮甲板构图）。最终 571 KB 离线单文件在仅 88–107 个 Draw Calls 下稳推 61.7 万–66.2 万三角面满帧 60 FPS，支持 4 电影机位、5 幕平滑 3D 编队切换与霓虹夜/紫霞暮色/海雾星夜三境，展示成片另由 Codex 离线编排原创配乐《潮生万盏》与空间音效。",
+      "summary_en": "A pure-code 3D recreation of Hong Kong’s record-breaking 2027 New Year 5,000-drone and 200 pyro-drone spectacular over Victoria Harbour. GPT-6.3 Astra (xhigh) delivered the complete zero-asset harbour skyline (Bank of China Tower, IFC Two, HKCEC gull-wing roof, Central Plaza, The Center, Observation Wheel, Victoria Peak Tower), gliding Star Ferry, crimson-sail Aqua Luna junk, and all five choreographed acts in an initial 30m 49s pass, followed by one focused 15m 42s visual polish round replacing dense spark curtains with 8 airy cold-spark arcs and 5 golden willow starbursts, enriching all five formations with volumetric dot-matrix interiors (including a redesigned crowned Dunhuang Flying Apsara), refining The Center’s LED palette, and widening the Star Ferry deck framing. The final 571 KB offline single file pushes 617K–662K triangles in just 88–107 draw calls locked at 60 FPS across 4 camera presets, 5 smooth 3D morphing acts, and 3 atmospheres.",
+      "fanTribute": false,
+      "preview": "previews/hk-victoria-drones-2027.jpg",
+      "liveUrlZh": "https://lab.finiyang.com/#hk-victoria-drones-2027",
+      "liveUrlEn": "https://lab.finiyang.com/en/#hk-victoria-drones-2027",
+      "xPostUrl": null,
+      "specimenPath": "specimens/hk-victoria-drones-2027",
+      "variants": [
+        {
+          "key": "astra",
+          "label": "GPT-6.3 Astra",
+          "tier_zh": "xhigh · 1-Pass + 1 Polish · 617K Tris",
+          "tier_en": "xhigh · 1-Pass + 1 Polish · 617K Tris",
+          "elapsed_zh": "30m 49s + 15m 42s",
+          "elapsed_en": "30m 49s + 15m 42s",
+          "bundleSize": "571 KB",
+          "path": "specimens/hk-victoria-drones-2027/astra",
+          "fileCount": 16,
+          "liveUrlZh": "https://lab.finiyang.com/#hk-victoria-drones-2027",
+          "liveUrlEn": "https://lab.finiyang.com/en/#hk-victoria-drones-2027"
+        }
+      ]
+    },
     {
       "id": "tianran-temple-turtle",
       "date": "2026-12-31",
